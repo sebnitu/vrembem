@@ -14,7 +14,8 @@ $default: (
   // @type map
   "color": (
     "defaults": (
-      "color-mix-percent": 12%
+      "color-mix-percent": 12%,
+      "color-contrast": white
     ),
     "primary": tokens.get("palette", "primary"),
     "secondary": tokens.get("palette", "secondary"),
