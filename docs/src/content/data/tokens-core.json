@@ -288,11 +288,11 @@
     "light": "var(--vb-neutral-300)",
     "dark": "var(--vb-neutral-400)"
   },
-  "--vb-foreground-accent": {
+  "--vb-foreground-action": {
     "light": "var(--vb-primary-300)",
     "dark": "var(--vb-primary-200)"
   },
-  "--vb-foreground-accent-alt": {
+  "--vb-foreground-alt": {
     "light": "var(--vb-secondary)",
     "dark": "var(--vb-secondary-200)"
   },

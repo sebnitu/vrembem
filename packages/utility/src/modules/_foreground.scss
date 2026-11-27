@@ -27,11 +27,11 @@
   }
 
   #{fun.selector("foreground", "accent")} {
-    color: fun.maybe-important(tokens.get("foreground-accent"));
+    color: fun.maybe-important(tokens.get("foreground-action"));
   }
 
   #{fun.selector("foreground", "accent-alt")} {
-    color: fun.maybe-important(tokens.get("foreground-accent-alt"));
+    color: fun.maybe-important(tokens.get("foreground-alt"));
   }
 
   // Palette CSS variable output

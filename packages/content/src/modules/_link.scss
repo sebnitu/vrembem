@@ -5,13 +5,13 @@
   @include tokens.register("link");
 
   #{fun.selector("link")} {
-    color: tokens.get("link", "foreground", tokens.get("foreground-accent"));
+    color: tokens.get("link", "foreground", tokens.get("foreground-action"));
     text-decoration: tokens.get("link", "decoration", underline);
     text-decoration-thickness: tokens.get("link", "decoration-thickness", 1px);
     text-underline-offset: tokens.get("link", "underline-offset", 2px);
 
     code {
-      color: tokens.get("link", "foreground", tokens.get("foreground-accent"));
+      color: tokens.get("link", "foreground", tokens.get("foreground-action"));
       background-color: tokens.get("background-alt");
     }
 
@@ -19,15 +19,15 @@
     &:hover,
     &:focus-visible {
       color: tokens.get("link", "foreground-hover", light-dark(
-        oklch(from tokens.get("foreground-accent") calc(l - 0.1) c h),
-        oklch(from tokens.get("foreground-accent") calc(l + 0.1) c h),
+        oklch(from tokens.get("foreground-action") calc(l - 0.1) c h),
+        oklch(from tokens.get("foreground-action") calc(l + 0.1) c h),
       ));
       text-decoration: tokens.get("link", "decoration-hover", none);
 
       code {
         color: tokens.get("link", "foreground-hover", light-dark(
-          oklch(from tokens.get("foreground-accent") calc(l - 0.1) c h),
-          oklch(from tokens.get("foreground-accent") calc(l + 0.1) c h)
+          oklch(from tokens.get("foreground-action") calc(l - 0.1) c h),
+          oklch(from tokens.get("foreground-action") calc(l + 0.1) c h)
         ));
       }
     }
