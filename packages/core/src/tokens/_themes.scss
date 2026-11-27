@@ -14,7 +14,6 @@
       "background-shift": tokens.get("palette", "neutral", "75"),
 
       "foreground": tokens.get("palette", "neutral", "900"),
-      "foreground-subtle": tokens.get("palette", "neutral", "300"),
       "foreground-accent": tokens.get("palette", "primary", "300"),
       "foreground-accent-alt": tokens.get("palette", "secondary"),
 
@@ -32,10 +31,6 @@
 
       "important-background": tokens.get("palette", "important", "75"),
       "important-foreground": tokens.get("palette", "important", "600"),
-
-      "border-color": oklch(0 0 0 / 10%),
-      "border-color-strong": oklch(0 0 0 / 20%),
-      "border-color-stronger": oklch(0 0 0 / 30%),
     ),
     "dark": (
       "type": "mode",
@@ -46,7 +41,6 @@
       "background-shift": tokens.get("palette", "neutral", "800"),
 
       "foreground": tokens.get("palette", "neutral", "50"),
-      "foreground-subtle": tokens.get("palette", "neutral", "400"),
       "foreground-accent": tokens.get("palette", "primary", "200"),
       "foreground-accent-alt": tokens.get("palette", "secondary", "200"),
 
@@ -64,10 +58,16 @@
 
       "important-background": tokens.get("palette", "important", "600"),
       "important-foreground": tokens.get("palette", "important", "75"),
-
-      "border-color": oklch(100% 0 0 / 10%),
-      "border-color-strong": oklch(100% 0 0 / 20%),
-      "border-color-stronger": oklch(100% 0 0 / 30%),
     )
+  )
+);
+
+@include tokens.set(
+  "core",
+  (
+    "foreground-subtle": color-mix(in oklch, currentcolor 40%, transparent),
+    "border-color": color-mix(in oklch, tokens.get("foreground") 10%, transparent),
+    "border-color-strong": color-mix(in oklch, tokens.get("foreground") 20%, transparent),
+    "border-color-stronger": color-mix(in oklch, tokens.get("foreground") 30%, transparent),
   )
 );
