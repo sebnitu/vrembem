@@ -296,14 +296,6 @@
     "light": "var(--vb-secondary)",
     "dark": "var(--vb-secondary-200)"
   },
-  "--vb-body-background": {
-    "light": "var(--vb-white)",
-    "dark": "var(--vb-neutral-950)"
-  },
-  "--vb-body-foreground": {
-    "light": "var(--vb-neutral-600)",
-    "dark": "var(--vb-neutral-200)"
-  },
   "--vb-primary-background": {
     "light": "var(--vb-primary-75)",
     "dark": "var(--vb-primary-600)"

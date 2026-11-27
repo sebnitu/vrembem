@@ -17,9 +17,6 @@
       "foreground-accent": tokens.get("palette", "primary", "300"),
       "foreground-accent-alt": tokens.get("palette", "secondary"),
 
-      "body-background": tokens.get("palette", "white"),
-      "body-foreground": tokens.get("palette", "neutral", "600"),
-
       "primary-background": tokens.get("palette", "primary", "75"),
       "primary-foreground": tokens.get("palette", "primary", "600"),
 
@@ -43,9 +40,6 @@
       "foreground": tokens.get("palette", "neutral", "50"),
       "foreground-accent": tokens.get("palette", "primary", "200"),
       "foreground-accent-alt": tokens.get("palette", "secondary", "200"),
-
-      "body-background": tokens.get("palette", "neutral", "950"),
-      "body-foreground": tokens.get("palette", "neutral", "200"),
 
       "primary-background": tokens.get("palette", "primary", "600"),
       "primary-foreground": tokens.get("palette", "primary", "75"),
