@@ -20,10 +20,6 @@
   // Remove the palette component before building
   @include tokens.remove("palette");
 
-  // Set the black and white tokens
-  @include tokens.set("palette", "black", oklch(0% 0 0));
-  @include tokens.set("palette", "white", oklch(100% 0 0));
-
   $decimal: config.get(li("palette-round-decimal"), 4);
   $variants: map.keys(config.get(li("palette-variants"), empty-map()));
 
@@ -31,9 +27,6 @@
   @each $name, $value in config.get(li("palette"), empty-map()) {
     // Store if this is an alias
     $alias: meta.type-of($value) == "string";
-
-    // Set the raw value
-    @include tokens.set("palette", "#{$name}", if(sass($alias): tokens.get("palette", $value); else: $value));
 
     // A string value means this is an alias
     @if $alias {
@@ -44,6 +37,7 @@
       @include tokens.set("palette", "#{$name}-l", round-to(color.channel($value, "lightness", $space: oklch), $decimal));
       @include tokens.set("palette", "#{$name}-c", round-to(color.channel($value, "chroma", $space: oklch), $decimal));
       @include tokens.set("palette", "#{$name}-h", round-to(color.channel($value, "hue", $space: oklch), $decimal));
+      @include tokens.set("palette", $name, oklch(tokens.reference("palette", "#{$name}-l") tokens.reference("palette", "#{$name}-c") tokens.reference("palette", "#{$name}-h")));
     }
 
     // Set the variants
@@ -102,7 +96,6 @@
       $map: -remap($a, $b, $map);
     }
   } @else {
-    $map: map.set($map, "#{$alias}", tokens.get("palette", $base));
     $map: map.set($map, "#{$alias}-l", tokens.get("palette", "#{$base}-l"));
     $map: map.set($map, "#{$alias}-c", tokens.get("palette", "#{$base}-c"));
     $map: map.set($map, "#{$alias}-h", tokens.get("palette", "#{$base}-h"));
@@ -154,15 +147,16 @@
 ///   // => oklch(from var(--vb-primary) l c h/50%)
 ///
 @function -get($name, $l: null, $c: null, $a: null) {
-  // Check if the color name exists in the palette map
-  @if not tokens.has("palette", $name) {
+  // Ensure that the color or palette exists before proceeding
+  @if not tokens.has("palette", $name) and not tokens.has("palette", "#{$name}-l") {
     @error 'Palette value could not be found: "#{$name}"';
   }
 
   // Initialize the color var
   $color: null;
 
-  // Set color as the seed value if lightness or chroma are not provided
+  // Set color as the theme's token if lightness or chroma are not provided. This is
+  // intentionally not a fallback to the seed, a theme is expected to define it.
   @if not $l and not $c {
     $color: tokens.reference("palette", $name);
   }

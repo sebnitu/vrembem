@@ -1,7 +1,6 @@
 @use "../modules/tokens";
 
 // Initialize core light/dark modes.
-// prettier-ignore
 @include tokens.set(
   "core",
   (
@@ -9,7 +8,7 @@
       "type": "mode",
       "color-scheme": light,
 
-      "background": tokens.get("palette", "white"),
+      "background": white,
       "background-alt": tokens.get("palette", "neutral", "50"),
       "background-shift": tokens.get("palette", "neutral", "75"),
 
@@ -17,17 +16,20 @@
       "foreground-alt": tokens.get("palette", "secondary"),
       "foreground-action": tokens.get("palette", "primary", "300"),
 
+      "primary": tokens.get("palette", "primary", "300"),
       "primary-background": tokens.get("palette", "primary", "75"),
-      "primary-foreground": tokens.get("palette", "primary", "600"),
+      "primary-foreground": tokens.get("palette", "primary", "800"),
+      "primary-foreground-action": tokens.get("palette", "primary", "400"),
 
+      "secondary": tokens.get("palette", "secondary", "300"),
       "secondary-background": tokens.get("palette", "secondary", "75"),
-      "secondary-foreground": tokens.get("palette", "secondary", "600"),
+      "secondary-foreground": tokens.get("palette", "secondary", "800"),
+      "secondary-foreground-action": tokens.get("palette", "secondary", "400"),
 
-      "neutral-background": tokens.get("palette", "neutral", "75"),
-      "neutral-foreground": tokens.get("palette", "neutral", "600"),
-
+      "important": tokens.get("palette", "important", "300"),
       "important-background": tokens.get("palette", "important", "75"),
-      "important-foreground": tokens.get("palette", "important", "600"),
+      "important-foreground": tokens.get("palette", "important", "800"),
+      "important-foreground-action": tokens.get("palette", "important", "400")
     ),
     "dark": (
       "type": "mode",
@@ -41,27 +43,40 @@
       "foreground-alt": tokens.get("palette", "secondary", "200"),
       "foreground-action": tokens.get("palette", "primary", "200"),
 
-      "primary-background": tokens.get("palette", "primary", "600"),
+      "primary": tokens.get("palette", "primary", "400"),
+      "primary-background": tokens.get("palette", "primary", "700"),
       "primary-foreground": tokens.get("palette", "primary", "75"),
+      "primary-foreground-action": tokens.get("palette", "primary", "200"),
 
-      "secondary-background": tokens.get("palette", "secondary", "600"),
+      "secondary": tokens.get("palette", "secondary", "400"),
+      "secondary-background": tokens.get("palette", "secondary", "700"),
       "secondary-foreground": tokens.get("palette", "secondary", "75"),
+      "secondary-foreground-action": tokens.get("palette", "secondary", "200"),
 
-      "neutral-background": tokens.get("palette", "neutral", "600"),
-      "neutral-foreground": tokens.get("palette", "neutral", "75"),
-
-      "important-background": tokens.get("palette", "important", "600"),
+      "important": tokens.get("palette", "important", "400"),
+      "important-background": tokens.get("palette", "important", "700"),
       "important-foreground": tokens.get("palette", "important", "75"),
+      "important-foreground-action": tokens.get("palette", "important", "200")
     )
   )
 );
-
 @include tokens.set(
   "core",
   (
     "foreground-subtle": color-mix(in oklch, currentcolor 40%, transparent),
     "border-color": color-mix(in oklch, tokens.get("foreground") 10%, transparent),
     "border-color-strong": color-mix(in oklch, tokens.get("foreground") 20%, transparent),
-    "border-color-stronger": color-mix(in oklch, tokens.get("foreground") 30%, transparent),
+    "border-color-stronger": color-mix(in oklch, tokens.get("foreground") 30%, transparent)
+  )
+);
+@include tokens.set(
+  "core",
+  (
+    "primary-contrast": white,
+    "primary-foreground-subtle": tokens.get("foreground-subtle"),
+    "secondary-contrast": white,
+    "secondary-foreground-subtle": tokens.get("foreground-subtle"),
+    "important-contrast": white,
+    "important-foreground-subtle": tokens.get("foreground-subtle")
   )
 );
