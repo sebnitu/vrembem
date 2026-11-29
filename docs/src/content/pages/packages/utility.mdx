@@ -20,6 +20,30 @@ export const UtilityProps = {
   valueLabel: "Styles"
 };
 
+export const range = [50, 75, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+
+export const palette = ["neutral", "green", "blue", "purple", "red", "orange", "yellow", "primary", "danger"];
+
+export const background = ((palette, range) => {
+  return palette.reduce((acc, pal) => {
+    acc[`background-${pal}`] = `background-color: var(--vb-${pal});`
+    range.forEach(val => {
+      acc[`background-${pal}-${val}`] = `background-color: var(--vb-${pal}-${val});`;
+    });
+    return acc;
+  }, {});
+})(palette, range);
+
+export const foreground = (() => {
+  return palette.reduce((acc, pal) => {
+    acc[`foreground-${pal}`] = `color: var(--vb-${pal});`
+    range.forEach(val => {
+      acc[`foreground-${pal}-${val}`] = `color: var(--vb-${pal}-${val});`;
+    });
+    return acc;
+  }, {});
+})(palette, range);
+
 <CodeExample tabs tabsSyncKey="config-import" tabsLabel="Select your preferred import method">
   <TabsPanel label="Package">
     ```sh
@@ -162,22 +186,10 @@ Below is a list of each utility module, their available variants and intended us
 
 Utilities for setting the background-color property of an element. Variants are built from both the core `palette` as well as the `palette-variants` configuration options.
 
-export const background = (() => {
-  const range = [50, 75, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
-  const palette = ["primary", "neutral", "danger"];
-  return palette.reduce((acc, pal) => {
-    acc[`background-${pal}`] = `background-color: var(--vb-${pal});`
-    if (pal !== "neutral") acc[`background-${pal}-auto`] = `background-color: var(--vb-${pal}-background);`;
-    range.forEach(val => {
-      acc[`background-${pal}-${val}`] = `background-color: var(--vb-${pal}-${val});`;
-    });
-    return acc;
-  }, {});
-})();
-
 <ReferenceTable 
   id="background-color" 
   {...UtilityProps}
+  filter={true}
   data={{
   // Miscellaneous
   "background-black": "background-color: black;",
@@ -221,22 +233,10 @@ The background utility module also includes options for setting the background-c
 
 Utilities for setting the color property of an element. Variants are built from both the core `palette` as well as the `palette-variants` configuration options.
 
-export const foreground = (() => {
-  const range = [50, 75, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
-  const palette = ["primary", "neutral", "danger"];
-  return palette.reduce((acc, pal) => {
-    acc[`foreground-${pal}`] = `color: var(--vb-${pal});`
-    if (pal !== "neutral") acc[`foreground-${pal}-auto`] = `color: var(--vb-${pal}-foreground);`;
-    range.forEach(val => {
-      acc[`foreground-${pal}-${val}`] = `color: var(--vb-${pal}-${val});`;
-    });
-    return acc;
-  }, {});
-})();
-
 <ReferenceTable 
   id="foreground-color"
   {...UtilityProps}
+  filter={true}
   data={{
   // Miscellaneous
   "foreground-black": "color: black;",
@@ -284,8 +284,8 @@ Utilities for setting the border property with optional sides variants of an ele
   "border-left-none": "border-left: 0;",
   "border-right-none": "border-right: 0;",
 
-  "border-color-dark": "border-color: var(--vb-border-color-dark);",
-  "border-color-darker": "border-color: var(--vb-border-color-darker);",
+  "border-color-strong": "border-color: var(--vb-border-color-strong);",
+  "border-color-stronger": "border-color: var(--vb-border-color-stronger);",
   "border-color-transparent": "border-color: transparent;",
   "border-color-current": "border-color: currentcolor;",
 
