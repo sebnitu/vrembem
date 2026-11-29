@@ -17,16 +17,19 @@
       "foreground-action": tokens.get("palette", "primary", "300"),
 
       "primary": tokens.get("palette", "primary", "300"),
+      "primary-contrast": white,
       "primary-background": tokens.get("palette", "primary", "75"),
       "primary-foreground": tokens.get("palette", "primary", "800"),
       "primary-foreground-action": tokens.get("palette", "primary", "400"),
 
       "secondary": tokens.get("palette", "secondary", "300"),
+      "secondary-contrast": white,
       "secondary-background": tokens.get("palette", "secondary", "75"),
       "secondary-foreground": tokens.get("palette", "secondary", "800"),
       "secondary-foreground-action": tokens.get("palette", "secondary", "400"),
 
       "important": tokens.get("palette", "important", "300"),
+      "important-contrast": white,
       "important-background": tokens.get("palette", "important", "75"),
       "important-foreground": tokens.get("palette", "important", "800"),
       "important-foreground-action": tokens.get("palette", "important", "400")
@@ -43,17 +46,20 @@
       "foreground-alt": tokens.get("palette", "secondary", "200"),
       "foreground-action": tokens.get("palette", "primary", "200"),
 
-      "primary": tokens.get("palette", "primary", "400"),
+      "primary": tokens.get("palette", "primary", "200"),
+      "primary-contrast": tokens.get("palette", "primary", "900"),
       "primary-background": tokens.get("palette", "primary", "700"),
       "primary-foreground": tokens.get("palette", "primary", "75"),
       "primary-foreground-action": tokens.get("palette", "primary", "200"),
 
-      "secondary": tokens.get("palette", "secondary", "400"),
+      "secondary": tokens.get("palette", "secondary", "200"),
+      "secondary-contrast": tokens.get("palette", "secondary", "900"),
       "secondary-background": tokens.get("palette", "secondary", "700"),
       "secondary-foreground": tokens.get("palette", "secondary", "75"),
       "secondary-foreground-action": tokens.get("palette", "secondary", "200"),
 
-      "important": tokens.get("palette", "important", "400"),
+      "important": tokens.get("palette", "important", "200"),
+      "important-contrast": tokens.get("palette", "important", "900"),
       "important-background": tokens.get("palette", "important", "700"),
       "important-foreground": tokens.get("palette", "important", "75"),
       "important-foreground-action": tokens.get("palette", "important", "200")
@@ -72,11 +78,8 @@
 @include tokens.set(
   "core",
   (
-    "primary-contrast": white,
     "primary-foreground-subtle": tokens.get("foreground-subtle"),
-    "secondary-contrast": white,
     "secondary-foreground-subtle": tokens.get("foreground-subtle"),
-    "important-contrast": white,
     "important-foreground-subtle": tokens.get("foreground-subtle")
   )
 );
