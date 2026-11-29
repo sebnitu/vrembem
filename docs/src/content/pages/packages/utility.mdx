@@ -257,15 +257,13 @@ export const foreground = (() => {
     <div class="flex gap">
       <button class="button border-color-current foreground-primary">Button 1</button>
       <button class="button border-color-current foreground-neutral">Button 2</button>
-      <button class="button border-color-current foreground-neutral">Button 3</button>
-      <button class="button border-color-current foreground-danger">Button 4</button>
+      <button class="button border-color-current foreground-danger">Button 3</button>
     </div>
   </Fragment>
 ```html
 <button class="foreground-primary ...">Button 1</button>
 <button class="foreground-neutral ...">Button 2</button>
-<button class="foreground-neutral ...">Button 3</button>
-<button class="foreground-danger ...">Button 4</button>
+<button class="foreground-danger ...">Button 3</button>
 ```
 </CodeExample>
 
@@ -446,7 +444,7 @@ Display utilities also come with breakpoint modifiers. These can be used by pref
       <p>This is only visible for mobile users</p>
     </div>
   </div>
-  <div class="notice notice--color-neutral display-none md:display-block">
+  <div class="notice notice--color-primary display-none md:display-block">
     <div class="flex gap align-items-center">
       <Icon name="monitor" />
       <p>This is only visible for desktop users</p>
