@@ -13,5 +13,5 @@
 
 .box-alt {
   color: tokens.get("foreground");
-  background: tokens.get("background-shift");
+  background: light-dark(tokens.get("palette", "blue", "75"), tokens.get("palette", "blue", "600"));
 }
