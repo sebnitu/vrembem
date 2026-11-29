@@ -58,7 +58,7 @@
     }
 
     &:last-child {
-      @include tokens.override("pre", "foreground", tokens.get("foreground-action"));
+      @include tokens.override("pre", "foreground", tokens.get("primary"));
     }
   }
 
