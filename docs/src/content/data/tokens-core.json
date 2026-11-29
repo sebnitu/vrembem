@@ -141,21 +141,21 @@
   "--vb-secondary-800": "var(--vb-blue-800)",
   "--vb-secondary-900": "var(--vb-blue-900)",
   "--vb-secondary-950": "var(--vb-blue-950)",
-  "--vb-important-l": "var(--vb-red-l)",
-  "--vb-important-c": "var(--vb-red-c)",
-  "--vb-important-h": "var(--vb-red-h)",
-  "--vb-important-50": "var(--vb-red-50)",
-  "--vb-important-75": "var(--vb-red-75)",
-  "--vb-important-100": "var(--vb-red-100)",
-  "--vb-important-200": "var(--vb-red-200)",
-  "--vb-important-300": "var(--vb-red-300)",
-  "--vb-important-400": "var(--vb-red-400)",
-  "--vb-important-500": "var(--vb-red-500)",
-  "--vb-important-600": "var(--vb-red-600)",
-  "--vb-important-700": "var(--vb-red-700)",
-  "--vb-important-800": "var(--vb-red-800)",
-  "--vb-important-900": "var(--vb-red-900)",
-  "--vb-important-950": "var(--vb-red-950)",
+  "--vb-danger-l": "var(--vb-red-l)",
+  "--vb-danger-c": "var(--vb-red-c)",
+  "--vb-danger-h": "var(--vb-red-h)",
+  "--vb-danger-50": "var(--vb-red-50)",
+  "--vb-danger-75": "var(--vb-red-75)",
+  "--vb-danger-100": "var(--vb-red-100)",
+  "--vb-danger-200": "var(--vb-red-200)",
+  "--vb-danger-300": "var(--vb-red-300)",
+  "--vb-danger-400": "var(--vb-red-400)",
+  "--vb-danger-500": "var(--vb-red-500)",
+  "--vb-danger-600": "var(--vb-red-600)",
+  "--vb-danger-700": "var(--vb-red-700)",
+  "--vb-danger-800": "var(--vb-red-800)",
+  "--vb-danger-900": "var(--vb-red-900)",
+  "--vb-danger-950": "var(--vb-red-950)",
   "--vb-prefix-tokens": "vb",
   "--vb-breakpoint-xs": "480px",
   "--vb-breakpoint-sm": "620px",
@@ -166,12 +166,9 @@
   "--vb-border-color": "color-mix(in oklch, var(--vb-foreground) 10%, transparent)",
   "--vb-border-color-strong": "color-mix(in oklch, var(--vb-foreground) 20%, transparent)",
   "--vb-border-color-stronger": "color-mix(in oklch, var(--vb-foreground) 30%, transparent)",
-  "--vb-primary-contrast": "white",
   "--vb-primary-foreground-subtle": "var(--vb-foreground-subtle)",
-  "--vb-secondary-contrast": "white",
   "--vb-secondary-foreground-subtle": "var(--vb-foreground-subtle)",
-  "--vb-important-contrast": "white",
-  "--vb-important-foreground-subtle": "var(--vb-foreground-subtle)",
+  "--vb-danger-foreground-subtle": "var(--vb-foreground-subtle)",
   "--vb-backdrop-color": "oklch(22% var(--vb-neutral-c) var(--vb-neutral-h))",
   "--vb-backdrop-opacity": "80%",
   "--vb-spacing-xs": "0.25rem",
@@ -299,7 +296,11 @@
   },
   "--vb-primary": {
     "light": "oklch(70% var(--vb-primary-c) var(--vb-primary-h))",
-    "dark": "oklch(60% var(--vb-primary-c) var(--vb-primary-h))"
+    "dark": "oklch(80% calc(var(--vb-primary-c) * 0.8) var(--vb-primary-h))"
+  },
+  "--vb-primary-contrast": {
+    "light": "white",
+    "dark": "oklch(24% var(--vb-primary-c) var(--vb-primary-h))"
   },
   "--vb-primary-background": {
     "light": "oklch(96% calc(var(--vb-primary-c) * 0.2) var(--vb-primary-h))",
@@ -315,7 +316,11 @@
   },
   "--vb-secondary": {
     "light": "oklch(70% var(--vb-secondary-c) var(--vb-secondary-h))",
-    "dark": "oklch(60% var(--vb-secondary-c) var(--vb-secondary-h))"
+    "dark": "oklch(80% calc(var(--vb-secondary-c) * 0.8) var(--vb-secondary-h))"
+  },
+  "--vb-secondary-contrast": {
+    "light": "white",
+    "dark": "oklch(24% var(--vb-secondary-c) var(--vb-secondary-h))"
   },
   "--vb-secondary-background": {
     "light": "oklch(96% calc(var(--vb-secondary-c) * 0.2) var(--vb-secondary-h))",
@@ -329,21 +334,25 @@
     "light": "oklch(60% var(--vb-secondary-c) var(--vb-secondary-h))",
     "dark": "oklch(80% calc(var(--vb-secondary-c) * 0.8) var(--vb-secondary-h))"
   },
-  "--vb-important": {
-    "light": "oklch(70% var(--vb-important-c) var(--vb-important-h))",
-    "dark": "oklch(60% var(--vb-important-c) var(--vb-important-h))"
+  "--vb-danger": {
+    "light": "oklch(70% var(--vb-danger-c) var(--vb-danger-h))",
+    "dark": "oklch(80% calc(var(--vb-danger-c) * 0.8) var(--vb-danger-h))"
   },
-  "--vb-important-background": {
-    "light": "oklch(96% calc(var(--vb-important-c) * 0.2) var(--vb-important-h))",
-    "dark": "oklch(30% var(--vb-important-c) var(--vb-important-h))"
+  "--vb-danger-contrast": {
+    "light": "white",
+    "dark": "oklch(24% var(--vb-danger-c) var(--vb-danger-h))"
   },
-  "--vb-important-foreground": {
-    "light": "oklch(26% var(--vb-important-c) var(--vb-important-h))",
-    "dark": "oklch(96% calc(var(--vb-important-c) * 0.2) var(--vb-important-h))"
+  "--vb-danger-background": {
+    "light": "oklch(96% calc(var(--vb-danger-c) * 0.2) var(--vb-danger-h))",
+    "dark": "oklch(30% var(--vb-danger-c) var(--vb-danger-h))"
   },
-  "--vb-important-foreground-action": {
-    "light": "oklch(60% var(--vb-important-c) var(--vb-important-h))",
-    "dark": "oklch(80% calc(var(--vb-important-c) * 0.8) var(--vb-important-h))"
+  "--vb-danger-foreground": {
+    "light": "oklch(26% var(--vb-danger-c) var(--vb-danger-h))",
+    "dark": "oklch(96% calc(var(--vb-danger-c) * 0.2) var(--vb-danger-h))"
+  },
+  "--vb-danger-foreground-action": {
+    "light": "oklch(60% var(--vb-danger-c) var(--vb-danger-h))",
+    "dark": "oklch(80% calc(var(--vb-danger-c) * 0.8) var(--vb-danger-h))"
   },
   "--vb-shadow-color": {
     "light": "oklch(40% var(--vb-neutral-c) var(--vb-neutral-h) / 8%)",

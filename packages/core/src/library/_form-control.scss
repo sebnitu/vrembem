@@ -75,14 +75,14 @@
   &:user-invalid,
   &[aria-invalid="true"],
   &.is-invalid {
-    @include tokens.override($component, "accent", tokens.get("palette", "important"));
+    @include tokens.override($component, "accent", tokens.get("palette", "danger"));
 
     @if $component == "input" or $component == "select" {
-      @include tokens.override($component, "border-color", tokens.get("palette", "important"));
+      @include tokens.override($component, "border-color", tokens.get("palette", "danger"));
     }
 
     @if $component == "checkbox" or $component == "radio" or $component == "switch" {
-      @include tokens.override($component, "color", tokens.get("palette", "important"));
+      @include tokens.override($component, "color", tokens.get("palette", "danger"));
     }
   }
 }

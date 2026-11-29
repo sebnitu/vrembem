@@ -164,7 +164,7 @@ Utilities for setting the background-color property of an element. Variants are 
 
 export const background = (() => {
   const range = [50, 75, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
-  const palette = ["primary", "secondary", "neutral", "important"];
+  const palette = ["primary", "secondary", "neutral", "danger"];
   return palette.reduce((acc, pal) => {
     acc[`background-${pal}`] = `background-color: var(--vb-${pal});`
     if (pal !== "neutral") acc[`background-${pal}-auto`] = `background-color: var(--vb-${pal}-background);`;
@@ -223,7 +223,7 @@ Utilities for setting the color property of an element. Variants are built from 
 
 export const foreground = (() => {
   const range = [50, 75, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
-  const palette = ["primary", "secondary", "neutral", "important"];
+  const palette = ["primary", "secondary", "neutral", "danger"];
   return palette.reduce((acc, pal) => {
     acc[`foreground-${pal}`] = `color: var(--vb-${pal});`
     if (pal !== "neutral") acc[`foreground-${pal}-auto`] = `color: var(--vb-${pal}-foreground);`;
@@ -259,14 +259,14 @@ export const foreground = (() => {
       <button class="button border-color-current foreground-primary">Button 1</button>
       <button class="button border-color-current foreground-secondary">Button 2</button>
       <button class="button border-color-current foreground-neutral">Button 3</button>
-      <button class="button border-color-current foreground-important">Button 4</button>
+      <button class="button border-color-current foreground-danger">Button 4</button>
     </div>
   </Fragment>
 ```html
 <button class="foreground-primary ...">Button 1</button>
 <button class="foreground-secondary ...">Button 2</button>
 <button class="foreground-neutral ...">Button 3</button>
-<button class="foreground-important ...">Button 4</button>
+<button class="foreground-danger ...">Button 4</button>
 ```
 </CodeExample>
 

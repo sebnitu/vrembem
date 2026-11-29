@@ -20,9 +20,9 @@ $default: (
       color: tokens.get("primary"),
       color-contrast: tokens.get("primary-contrast"),
     ),
-    "important": (
-      color: tokens.get("important"),
-      color-contrast: tokens.get("important-contrast"),
+    "danger": (
+      color: tokens.get("danger"),
+      color-contrast: tokens.get("danger-contrast"),
     )
   )
 );

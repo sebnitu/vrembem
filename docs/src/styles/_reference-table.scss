@@ -205,12 +205,12 @@
 
 .table-anchor-clear {
   display: none;
-  color: tokens.get("palette", "important");
-  background-color: tokens.get("palette", "important", $a: 0%);
+  color: tokens.get("palette", "danger");
+  background-color: tokens.get("palette", "danger", $a: 0%);
 
   &:focus,
   &:hover {
-    background-color: tokens.get("palette", "important", $a: 10%);
+    background-color: tokens.get("palette", "danger", $a: 10%);
   }
 }
 

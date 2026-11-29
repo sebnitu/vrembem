@@ -28,11 +28,11 @@
       "secondary-foreground": tokens.get("palette", "secondary", "800"),
       "secondary-foreground-action": tokens.get("palette", "secondary", "400"),
 
-      "important": tokens.get("palette", "important", "300"),
-      "important-contrast": white,
-      "important-background": tokens.get("palette", "important", "75"),
-      "important-foreground": tokens.get("palette", "important", "800"),
-      "important-foreground-action": tokens.get("palette", "important", "400")
+      "danger": tokens.get("palette", "danger", "300"),
+      "danger-contrast": white,
+      "danger-background": tokens.get("palette", "danger", "75"),
+      "danger-foreground": tokens.get("palette", "danger", "800"),
+      "danger-foreground-action": tokens.get("palette", "danger", "400")
     ),
     "dark": (
       "type": "mode",
@@ -58,11 +58,11 @@
       "secondary-foreground": tokens.get("palette", "secondary", "75"),
       "secondary-foreground-action": tokens.get("palette", "secondary", "200"),
 
-      "important": tokens.get("palette", "important", "200"),
-      "important-contrast": tokens.get("palette", "important", "900"),
-      "important-background": tokens.get("palette", "important", "700"),
-      "important-foreground": tokens.get("palette", "important", "75"),
-      "important-foreground-action": tokens.get("palette", "important", "200")
+      "danger": tokens.get("palette", "danger", "200"),
+      "danger-contrast": tokens.get("palette", "danger", "900"),
+      "danger-background": tokens.get("palette", "danger", "700"),
+      "danger-foreground": tokens.get("palette", "danger", "75"),
+      "danger-foreground-action": tokens.get("palette", "danger", "200")
     )
   )
 );
@@ -80,6 +80,6 @@
   (
     "primary-foreground-subtle": tokens.get("foreground-subtle"),
     "secondary-foreground-subtle": tokens.get("foreground-subtle"),
-    "important-foreground-subtle": tokens.get("foreground-subtle")
+    "danger-foreground-subtle": tokens.get("foreground-subtle")
   )
 );
