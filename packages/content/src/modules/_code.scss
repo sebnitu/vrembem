@@ -10,8 +10,8 @@
     border-radius: tokens.get("code", "border-radius", tokens.get("border-radius"));
     font-family: tokens.get("font-family-mono");
     font-size: tokens.get("code", "font-size", tokens.get("font-size-sm"));
-    color: tokens.get("code", "foreground", tokens.get("foreground-alt"));
+    color: tokens.get("code", "foreground", inherit);
     overflow-wrap: break-word;
-    background: tokens.get("code", "background", color-mix(in oklch, currentcolor 10%, transparent));
+    background: tokens.get("code", "background", color-mix(in oklch, currentcolor 6%, transparent));
   }
 }

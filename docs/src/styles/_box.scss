@@ -12,6 +12,6 @@
 }
 
 .box-alt {
-  color: tokens.get("secondary-foreground");
-  background: tokens.get("secondary-background");
+  color: tokens.get("foreground");
+  background: tokens.get("background-shift");
 }

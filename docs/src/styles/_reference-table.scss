@@ -54,8 +54,6 @@
     padding: 0;
 
     &:first-child {
-      @include tokens.override("pre", "foreground", tokens.get("foreground-alt"));
-
       text-wrap: nowrap;
     }
 

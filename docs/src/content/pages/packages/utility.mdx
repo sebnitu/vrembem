@@ -164,7 +164,7 @@ Utilities for setting the background-color property of an element. Variants are 
 
 export const background = (() => {
   const range = [50, 75, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
-  const palette = ["primary", "secondary", "neutral", "danger"];
+  const palette = ["primary", "neutral", "danger"];
   return palette.reduce((acc, pal) => {
     acc[`background-${pal}`] = `background-color: var(--vb-${pal});`
     if (pal !== "neutral") acc[`background-${pal}-auto`] = `background-color: var(--vb-${pal}-background);`;
@@ -197,13 +197,13 @@ export const background = (() => {
   <Fragment slot="output">
     <div class="flex gap">
       <button class="button foreground-white background-primary">Button 1</button>
-      <button class="button foreground-black background-secondary-100">Button 2</button>
+      <button class="button foreground-black background-neutral-100">Button 2</button>
       <button class="button foreground-white background-neutral-600">Button 3</button>
     </div>
   </Fragment>
 ```html
 <button class="background-primary ...">Button 1</button>
-<button class="background-secondary-100 ...">Button 2</button>
+<button class="background-neutral-100 ...">Button 2</button>
 <button class="background-neutral-600 ...">Button 3</button>
 ```
 </CodeExample>
@@ -223,7 +223,7 @@ Utilities for setting the color property of an element. Variants are built from 
 
 export const foreground = (() => {
   const range = [50, 75, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
-  const palette = ["primary", "secondary", "neutral", "danger"];
+  const palette = ["primary", "neutral", "danger"];
   return palette.reduce((acc, pal) => {
     acc[`foreground-${pal}`] = `color: var(--vb-${pal});`
     if (pal !== "neutral") acc[`foreground-${pal}-auto`] = `color: var(--vb-${pal}-foreground);`;
@@ -247,7 +247,6 @@ export const foreground = (() => {
   "foreground": "color: var(--vb-foreground);",
   "foreground-subtle": "color: var(--vb-foreground-subtle);",
   "foreground-action": "color: var(--vb-foreground-action);",
-  "foreground-alt": "color: var(--vb-foreground-alt);",
 
   // Palette utilities
   ...foreground
@@ -257,14 +256,14 @@ export const foreground = (() => {
   <Fragment slot="output">
     <div class="flex gap">
       <button class="button border-color-current foreground-primary">Button 1</button>
-      <button class="button border-color-current foreground-secondary">Button 2</button>
+      <button class="button border-color-current foreground-neutral">Button 2</button>
       <button class="button border-color-current foreground-neutral">Button 3</button>
       <button class="button border-color-current foreground-danger">Button 4</button>
     </div>
   </Fragment>
 ```html
 <button class="foreground-primary ...">Button 1</button>
-<button class="foreground-secondary ...">Button 2</button>
+<button class="foreground-neutral ...">Button 2</button>
 <button class="foreground-neutral ...">Button 3</button>
 <button class="foreground-danger ...">Button 4</button>
 ```
@@ -447,7 +446,7 @@ Display utilities also come with breakpoint modifiers. These can be used by pref
       <p>This is only visible for mobile users</p>
     </div>
   </div>
-  <div class="notice notice--color-secondary display-none md:display-block">
+  <div class="notice notice--color-neutral display-none md:display-block">
     <div class="flex gap align-items-center">
       <Icon name="monitor" />
       <p>This is only visible for desktop users</p>

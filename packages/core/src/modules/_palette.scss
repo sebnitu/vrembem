@@ -49,8 +49,8 @@
 
 /// Generates a theme-compatible map that remaps one or more palette aliases to
 /// different base colors. The returned map includes the `"type": "theme"` key
-/// and all necessary token overrides (lightness, chroma, hue, and variants) for 
-/// each alias to reference its provided base color. Accepts either a single 
+/// and all necessary token overrides (lightness, chroma, hue, and variants) for
+/// each alias to reference its provided base color. Accepts either a single
 /// alias/base pair or a map of alias/base pairs.
 ///
 /// @param {string | map} $alias

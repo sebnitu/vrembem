@@ -30,10 +30,6 @@
     color: fun.maybe-important(tokens.get("foreground-action"));
   }
 
-  #{fun.selector("foreground", "alt")} {
-    color: fun.maybe-important(tokens.get("foreground-alt"));
-  }
-
   // Palette CSS variable output
 
   @each $name in map.keys(config.get("palette")) {

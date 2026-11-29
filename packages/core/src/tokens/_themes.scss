@@ -13,7 +13,6 @@
       "background-shift": tokens.get("palette", "neutral", "75"),
 
       "foreground": tokens.get("palette", "neutral", "900"),
-      "foreground-alt": tokens.get("palette", "secondary"),
       "foreground-action": tokens.get("palette", "primary", "300"),
 
       "primary": tokens.get("palette", "primary", "300"),
@@ -21,12 +20,6 @@
       "primary-background": tokens.get("palette", "primary", "75"),
       "primary-foreground": tokens.get("palette", "primary", "800"),
       "primary-foreground-action": tokens.get("palette", "primary", "400"),
-
-      "secondary": tokens.get("palette", "secondary", "300"),
-      "secondary-contrast": white,
-      "secondary-background": tokens.get("palette", "secondary", "75"),
-      "secondary-foreground": tokens.get("palette", "secondary", "800"),
-      "secondary-foreground-action": tokens.get("palette", "secondary", "400"),
 
       "danger": tokens.get("palette", "danger", "300"),
       "danger-contrast": white,
@@ -43,7 +36,6 @@
       "background-shift": tokens.get("palette", "neutral", "800"),
 
       "foreground": tokens.get("palette", "neutral", "50"),
-      "foreground-alt": tokens.get("palette", "secondary", "200"),
       "foreground-action": tokens.get("palette", "primary", "200"),
 
       "primary": tokens.get("palette", "primary", "200"),
@@ -51,12 +43,6 @@
       "primary-background": tokens.get("palette", "primary", "700"),
       "primary-foreground": tokens.get("palette", "primary", "75"),
       "primary-foreground-action": tokens.get("palette", "primary", "200"),
-
-      "secondary": tokens.get("palette", "secondary", "200"),
-      "secondary-contrast": tokens.get("palette", "secondary", "900"),
-      "secondary-background": tokens.get("palette", "secondary", "700"),
-      "secondary-foreground": tokens.get("palette", "secondary", "75"),
-      "secondary-foreground-action": tokens.get("palette", "secondary", "200"),
 
       "danger": tokens.get("palette", "danger", "200"),
       "danger-contrast": tokens.get("palette", "danger", "900"),
@@ -79,7 +65,6 @@
   "core",
   (
     "primary-foreground-subtle": tokens.get("foreground-subtle"),
-    "secondary-foreground-subtle": tokens.get("foreground-subtle"),
     "danger-foreground-subtle": tokens.get("foreground-subtle")
   )
 );
