@@ -49,9 +49,9 @@
 
 /// Generates a theme-compatible map that remaps one or more palette aliases to
 /// different base colors. The returned map includes the `"type": "theme"` key
-/// and all necessary token overrides (seed, lightness, chroma, hue, and
-/// variants) for each alias to reference its provided base color. Accepts
-/// either a single alias/base pair or a map of alias/base pairs.
+/// and all necessary token overrides (lightness, chroma, hue, and variants) for 
+/// each alias to reference its provided base color. Accepts either a single 
+/// alias/base pair or a map of alias/base pairs.
 ///
 /// @param {string | map} $alias
 ///   The palette alias name to remap (e.g., "primary", "secondary"), or a map
@@ -122,7 +122,7 @@
 ///   An oklch color value using CSS custom properties for dynamic theming.
 ///
 /// @example scss
-///   // Return the seeded palette color
+///   // Return the palette color token
 ///   palette.get("primary");
 ///   // => var(--vb-primary)
 ///

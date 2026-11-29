@@ -167,7 +167,7 @@ export const background = (() => {
   const palette = ["primary", "secondary", "neutral", "important"];
   return palette.reduce((acc, pal) => {
     acc[`background-${pal}`] = `background-color: var(--vb-${pal});`
-    acc[`background-${pal}-auto`] = `background-color: var(--vb-${pal}-background);`
+    if (pal !== "neutral") acc[`background-${pal}-auto`] = `background-color: var(--vb-${pal}-background);`;
     range.forEach(val => {
       acc[`background-${pal}-${val}`] = `background-color: var(--vb-${pal}-${val});`;
     });
@@ -226,7 +226,7 @@ export const foreground = (() => {
   const palette = ["primary", "secondary", "neutral", "important"];
   return palette.reduce((acc, pal) => {
     acc[`foreground-${pal}`] = `color: var(--vb-${pal});`
-    acc[`foreground-${pal}-auto`] = `color: var(--vb-${pal}-foreground);`
+    if (pal !== "neutral") acc[`foreground-${pal}-auto`] = `color: var(--vb-${pal}-foreground);`;
     range.forEach(val => {
       acc[`foreground-${pal}-${val}`] = `color: var(--vb-${pal}-${val});`;
     });

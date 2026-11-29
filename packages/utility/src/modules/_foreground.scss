@@ -26,11 +26,11 @@
     color: fun.maybe-important(tokens.get("foreground-subtle"));
   }
 
-  #{fun.selector("foreground", "accent")} {
+  #{fun.selector("foreground", "action")} {
     color: fun.maybe-important(tokens.get("foreground-action"));
   }
 
-  #{fun.selector("foreground", "accent-alt")} {
+  #{fun.selector("foreground", "alt")} {
     color: fun.maybe-important(tokens.get("foreground-alt"));
   }
 

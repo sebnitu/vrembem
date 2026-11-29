@@ -1,10 +1,8 @@
 {
-  "--vb-black": "oklch(0% 0 0deg)",
-  "--vb-white": "oklch(100% 0 0deg)",
-  "--vb-neutral": "oklch(74% 0.016 236deg)",
   "--vb-neutral-l": "74%",
   "--vb-neutral-c": "0.016",
   "--vb-neutral-h": "236deg",
+  "--vb-neutral": "oklch(var(--vb-neutral-l) var(--vb-neutral-c) var(--vb-neutral-h))",
   "--vb-neutral-50": "oklch(98% calc(var(--vb-neutral-c) * 0.1) var(--vb-neutral-h))",
   "--vb-neutral-75": "oklch(96% calc(var(--vb-neutral-c) * 0.2) var(--vb-neutral-h))",
   "--vb-neutral-100": "oklch(90% calc(var(--vb-neutral-c) * 0.4) var(--vb-neutral-h))",
@@ -17,10 +15,10 @@
   "--vb-neutral-800": "oklch(26% var(--vb-neutral-c) var(--vb-neutral-h))",
   "--vb-neutral-900": "oklch(24% var(--vb-neutral-c) var(--vb-neutral-h))",
   "--vb-neutral-950": "oklch(22% var(--vb-neutral-c) var(--vb-neutral-h))",
-  "--vb-green": "oklch(74% 0.16 158deg)",
   "--vb-green-l": "74%",
   "--vb-green-c": "0.16",
   "--vb-green-h": "158deg",
+  "--vb-green": "oklch(var(--vb-green-l) var(--vb-green-c) var(--vb-green-h))",
   "--vb-green-50": "oklch(98% calc(var(--vb-green-c) * 0.1) var(--vb-green-h))",
   "--vb-green-75": "oklch(96% calc(var(--vb-green-c) * 0.2) var(--vb-green-h))",
   "--vb-green-100": "oklch(90% calc(var(--vb-green-c) * 0.4) var(--vb-green-h))",
@@ -33,10 +31,10 @@
   "--vb-green-800": "oklch(26% var(--vb-green-c) var(--vb-green-h))",
   "--vb-green-900": "oklch(24% var(--vb-green-c) var(--vb-green-h))",
   "--vb-green-950": "oklch(22% var(--vb-green-c) var(--vb-green-h))",
-  "--vb-blue": "oklch(62% 0.16 244deg)",
   "--vb-blue-l": "62%",
   "--vb-blue-c": "0.16",
   "--vb-blue-h": "244deg",
+  "--vb-blue": "oklch(var(--vb-blue-l) var(--vb-blue-c) var(--vb-blue-h))",
   "--vb-blue-50": "oklch(98% calc(var(--vb-blue-c) * 0.1) var(--vb-blue-h))",
   "--vb-blue-75": "oklch(96% calc(var(--vb-blue-c) * 0.2) var(--vb-blue-h))",
   "--vb-blue-100": "oklch(90% calc(var(--vb-blue-c) * 0.4) var(--vb-blue-h))",
@@ -49,10 +47,10 @@
   "--vb-blue-800": "oklch(26% var(--vb-blue-c) var(--vb-blue-h))",
   "--vb-blue-900": "oklch(24% var(--vb-blue-c) var(--vb-blue-h))",
   "--vb-blue-950": "oklch(22% var(--vb-blue-c) var(--vb-blue-h))",
-  "--vb-purple": "oklch(58% 0.16 305deg)",
   "--vb-purple-l": "58%",
   "--vb-purple-c": "0.16",
   "--vb-purple-h": "305deg",
+  "--vb-purple": "oklch(var(--vb-purple-l) var(--vb-purple-c) var(--vb-purple-h))",
   "--vb-purple-50": "oklch(98% calc(var(--vb-purple-c) * 0.1) var(--vb-purple-h))",
   "--vb-purple-75": "oklch(96% calc(var(--vb-purple-c) * 0.2) var(--vb-purple-h))",
   "--vb-purple-100": "oklch(90% calc(var(--vb-purple-c) * 0.4) var(--vb-purple-h))",
@@ -65,10 +63,10 @@
   "--vb-purple-800": "oklch(26% var(--vb-purple-c) var(--vb-purple-h))",
   "--vb-purple-900": "oklch(24% var(--vb-purple-c) var(--vb-purple-h))",
   "--vb-purple-950": "oklch(22% var(--vb-purple-c) var(--vb-purple-h))",
-  "--vb-red": "oklch(60% 0.16 28deg)",
   "--vb-red-l": "60%",
   "--vb-red-c": "0.16",
   "--vb-red-h": "28deg",
+  "--vb-red": "oklch(var(--vb-red-l) var(--vb-red-c) var(--vb-red-h))",
   "--vb-red-50": "oklch(98% calc(var(--vb-red-c) * 0.1) var(--vb-red-h))",
   "--vb-red-75": "oklch(96% calc(var(--vb-red-c) * 0.2) var(--vb-red-h))",
   "--vb-red-100": "oklch(90% calc(var(--vb-red-c) * 0.4) var(--vb-red-h))",
@@ -81,10 +79,10 @@
   "--vb-red-800": "oklch(26% var(--vb-red-c) var(--vb-red-h))",
   "--vb-red-900": "oklch(24% var(--vb-red-c) var(--vb-red-h))",
   "--vb-red-950": "oklch(22% var(--vb-red-c) var(--vb-red-h))",
-  "--vb-orange": "oklch(70% 0.16 55deg)",
   "--vb-orange-l": "70%",
   "--vb-orange-c": "0.16",
   "--vb-orange-h": "55deg",
+  "--vb-orange": "oklch(var(--vb-orange-l) var(--vb-orange-c) var(--vb-orange-h))",
   "--vb-orange-50": "oklch(98% calc(var(--vb-orange-c) * 0.1) var(--vb-orange-h))",
   "--vb-orange-75": "oklch(96% calc(var(--vb-orange-c) * 0.2) var(--vb-orange-h))",
   "--vb-orange-100": "oklch(90% calc(var(--vb-orange-c) * 0.4) var(--vb-orange-h))",
@@ -97,10 +95,10 @@
   "--vb-orange-800": "oklch(26% var(--vb-orange-c) var(--vb-orange-h))",
   "--vb-orange-900": "oklch(24% var(--vb-orange-c) var(--vb-orange-h))",
   "--vb-orange-950": "oklch(22% var(--vb-orange-c) var(--vb-orange-h))",
-  "--vb-yellow": "oklch(85% 0.152 92deg)",
   "--vb-yellow-l": "85%",
   "--vb-yellow-c": "0.152",
   "--vb-yellow-h": "92deg",
+  "--vb-yellow": "oklch(var(--vb-yellow-l) var(--vb-yellow-c) var(--vb-yellow-h))",
   "--vb-yellow-50": "oklch(98% calc(var(--vb-yellow-c) * 0.1) var(--vb-yellow-h))",
   "--vb-yellow-75": "oklch(96% calc(var(--vb-yellow-c) * 0.2) var(--vb-yellow-h))",
   "--vb-yellow-100": "oklch(90% calc(var(--vb-yellow-c) * 0.4) var(--vb-yellow-h))",
@@ -113,7 +111,6 @@
   "--vb-yellow-800": "oklch(26% var(--vb-yellow-c) var(--vb-yellow-h))",
   "--vb-yellow-900": "oklch(24% var(--vb-yellow-c) var(--vb-yellow-h))",
   "--vb-yellow-950": "oklch(22% var(--vb-yellow-c) var(--vb-yellow-h))",
-  "--vb-primary": "var(--vb-green)",
   "--vb-primary-l": "var(--vb-green-l)",
   "--vb-primary-c": "var(--vb-green-c)",
   "--vb-primary-h": "var(--vb-green-h)",
@@ -129,7 +126,6 @@
   "--vb-primary-800": "var(--vb-green-800)",
   "--vb-primary-900": "var(--vb-green-900)",
   "--vb-primary-950": "var(--vb-green-950)",
-  "--vb-secondary": "var(--vb-blue)",
   "--vb-secondary-l": "var(--vb-blue-l)",
   "--vb-secondary-c": "var(--vb-blue-c)",
   "--vb-secondary-h": "var(--vb-blue-h)",
@@ -145,7 +141,6 @@
   "--vb-secondary-800": "var(--vb-blue-800)",
   "--vb-secondary-900": "var(--vb-blue-900)",
   "--vb-secondary-950": "var(--vb-blue-950)",
-  "--vb-important": "var(--vb-red)",
   "--vb-important-l": "var(--vb-red-l)",
   "--vb-important-c": "var(--vb-red-c)",
   "--vb-important-h": "var(--vb-red-h)",
@@ -167,7 +162,17 @@
   "--vb-breakpoint-md": "760px",
   "--vb-breakpoint-lg": "990px",
   "--vb-breakpoint-xl": "1380px",
-  "--vb-backdrop-color": "var(--vb-neutral-950)",
+  "--vb-foreground-subtle": "color-mix(in oklch, currentcolor 40%, transparent)",
+  "--vb-border-color": "color-mix(in oklch, var(--vb-foreground) 10%, transparent)",
+  "--vb-border-color-strong": "color-mix(in oklch, var(--vb-foreground) 20%, transparent)",
+  "--vb-border-color-stronger": "color-mix(in oklch, var(--vb-foreground) 30%, transparent)",
+  "--vb-primary-contrast": "white",
+  "--vb-primary-foreground-subtle": "var(--vb-foreground-subtle)",
+  "--vb-secondary-contrast": "white",
+  "--vb-secondary-foreground-subtle": "var(--vb-foreground-subtle)",
+  "--vb-important-contrast": "white",
+  "--vb-important-foreground-subtle": "var(--vb-foreground-subtle)",
+  "--vb-backdrop-color": "oklch(22% var(--vb-neutral-c) var(--vb-neutral-h))",
   "--vb-backdrop-opacity": "80%",
   "--vb-spacing-xs": "0.25rem",
   "--vb-spacing-sm": "0.5rem",
@@ -269,76 +274,76 @@
   "--vb-form-control-padding-sm": "var(--vb-form-control-padding-y-sm) var(--vb-form-control-padding-x-sm)",
   "--vb-form-control-padding-lg": "var(--vb-form-control-padding-y-lg) var(--vb-form-control-padding-x-lg)",
   "--vb-background": {
-    "light": "var(--vb-white)",
-    "dark": "var(--vb-neutral-950)"
+    "light": "white",
+    "dark": "oklch(22% var(--vb-neutral-c) var(--vb-neutral-h))"
   },
   "--vb-background-alt": {
-    "light": "var(--vb-neutral-50)",
-    "dark": "var(--vb-neutral-900)"
+    "light": "oklch(98% calc(var(--vb-neutral-c) * 0.1) var(--vb-neutral-h))",
+    "dark": "oklch(24% var(--vb-neutral-c) var(--vb-neutral-h))"
   },
   "--vb-background-shift": {
-    "light": "var(--vb-neutral-75)",
-    "dark": "var(--vb-neutral-800)"
+    "light": "oklch(96% calc(var(--vb-neutral-c) * 0.2) var(--vb-neutral-h))",
+    "dark": "oklch(26% var(--vb-neutral-c) var(--vb-neutral-h))"
   },
   "--vb-foreground": {
-    "light": "var(--vb-neutral-900)",
-    "dark": "var(--vb-neutral-50)"
-  },
-  "--vb-foreground-subtle": {
-    "light": "var(--vb-neutral-300)",
-    "dark": "var(--vb-neutral-400)"
-  },
-  "--vb-foreground-action": {
-    "light": "var(--vb-primary-300)",
-    "dark": "var(--vb-primary-200)"
+    "light": "oklch(24% var(--vb-neutral-c) var(--vb-neutral-h))",
+    "dark": "oklch(98% calc(var(--vb-neutral-c) * 0.1) var(--vb-neutral-h))"
   },
   "--vb-foreground-alt": {
     "light": "var(--vb-secondary)",
-    "dark": "var(--vb-secondary-200)"
+    "dark": "oklch(80% calc(var(--vb-secondary-c) * 0.8) var(--vb-secondary-h))"
+  },
+  "--vb-foreground-action": {
+    "light": "oklch(70% var(--vb-primary-c) var(--vb-primary-h))",
+    "dark": "oklch(80% calc(var(--vb-primary-c) * 0.8) var(--vb-primary-h))"
+  },
+  "--vb-primary": {
+    "light": "oklch(70% var(--vb-primary-c) var(--vb-primary-h))",
+    "dark": "oklch(60% var(--vb-primary-c) var(--vb-primary-h))"
   },
   "--vb-primary-background": {
-    "light": "var(--vb-primary-75)",
-    "dark": "var(--vb-primary-600)"
+    "light": "oklch(96% calc(var(--vb-primary-c) * 0.2) var(--vb-primary-h))",
+    "dark": "oklch(30% var(--vb-primary-c) var(--vb-primary-h))"
   },
   "--vb-primary-foreground": {
-    "light": "var(--vb-primary-600)",
-    "dark": "var(--vb-primary-75)"
+    "light": "oklch(26% var(--vb-primary-c) var(--vb-primary-h))",
+    "dark": "oklch(96% calc(var(--vb-primary-c) * 0.2) var(--vb-primary-h))"
+  },
+  "--vb-primary-foreground-action": {
+    "light": "oklch(60% var(--vb-primary-c) var(--vb-primary-h))",
+    "dark": "oklch(80% calc(var(--vb-primary-c) * 0.8) var(--vb-primary-h))"
+  },
+  "--vb-secondary": {
+    "light": "oklch(70% var(--vb-secondary-c) var(--vb-secondary-h))",
+    "dark": "oklch(60% var(--vb-secondary-c) var(--vb-secondary-h))"
   },
   "--vb-secondary-background": {
-    "light": "var(--vb-secondary-75)",
-    "dark": "var(--vb-secondary-600)"
+    "light": "oklch(96% calc(var(--vb-secondary-c) * 0.2) var(--vb-secondary-h))",
+    "dark": "oklch(30% var(--vb-secondary-c) var(--vb-secondary-h))"
   },
   "--vb-secondary-foreground": {
-    "light": "var(--vb-secondary-600)",
-    "dark": "var(--vb-secondary-75)"
+    "light": "oklch(26% var(--vb-secondary-c) var(--vb-secondary-h))",
+    "dark": "oklch(96% calc(var(--vb-secondary-c) * 0.2) var(--vb-secondary-h))"
   },
-  "--vb-neutral-background": {
-    "light": "var(--vb-neutral-75)",
-    "dark": "var(--vb-neutral-600)"
+  "--vb-secondary-foreground-action": {
+    "light": "oklch(60% var(--vb-secondary-c) var(--vb-secondary-h))",
+    "dark": "oklch(80% calc(var(--vb-secondary-c) * 0.8) var(--vb-secondary-h))"
   },
-  "--vb-neutral-foreground": {
-    "light": "var(--vb-neutral-600)",
-    "dark": "var(--vb-neutral-75)"
+  "--vb-important": {
+    "light": "oklch(70% var(--vb-important-c) var(--vb-important-h))",
+    "dark": "oklch(60% var(--vb-important-c) var(--vb-important-h))"
   },
   "--vb-important-background": {
-    "light": "var(--vb-important-75)",
-    "dark": "var(--vb-important-600)"
+    "light": "oklch(96% calc(var(--vb-important-c) * 0.2) var(--vb-important-h))",
+    "dark": "oklch(30% var(--vb-important-c) var(--vb-important-h))"
   },
   "--vb-important-foreground": {
-    "light": "var(--vb-important-600)",
-    "dark": "var(--vb-important-75)"
+    "light": "oklch(26% var(--vb-important-c) var(--vb-important-h))",
+    "dark": "oklch(96% calc(var(--vb-important-c) * 0.2) var(--vb-important-h))"
   },
-  "--vb-border-color": {
-    "light": "oklch(0% 0 0deg / 0.1)",
-    "dark": "oklch(100% 0 0deg / 0.1)"
-  },
-  "--vb-border-color-strong": {
-    "light": "oklch(0% 0 0deg / 0.2)",
-    "dark": "oklch(100% 0 0deg / 0.2)"
-  },
-  "--vb-border-color-stronger": {
-    "light": "oklch(0% 0 0deg / 0.3)",
-    "dark": "oklch(100% 0 0deg / 0.3)"
+  "--vb-important-foreground-action": {
+    "light": "oklch(60% var(--vb-important-c) var(--vb-important-h))",
+    "dark": "oklch(80% calc(var(--vb-important-c) * 0.8) var(--vb-important-h))"
   },
   "--vb-shadow-color": {
     "light": "oklch(40% var(--vb-neutral-c) var(--vb-neutral-h) / 8%)",
