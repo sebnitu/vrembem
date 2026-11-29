@@ -9,7 +9,7 @@
       "color": tokens.get("foreground"),
       "color-contrast": tokens.get("background"),
       "color-mix": transparent,
-      "color-mix-percent": 4%
+      "color-mix-percent": 6%
     )
   );
   @include mix.base;
