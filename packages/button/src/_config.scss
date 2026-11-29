@@ -20,10 +20,6 @@ $default: (
       color: tokens.get("primary"),
       color-contrast: tokens.get("primary-contrast"),
     ),
-    "secondary": (
-      color: tokens.get("secondary"),
-      color-contrast: tokens.get("secondary-contrast"),
-    ),
     "important": (
       color: tokens.get("important"),
       color-contrast: tokens.get("important-contrast"),
