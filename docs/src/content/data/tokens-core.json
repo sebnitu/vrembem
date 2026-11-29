@@ -153,8 +153,6 @@
   "--vb-border-color-stronger": "color-mix(in oklch, var(--vb-foreground) 30%, transparent)",
   "--vb-primary-foreground-subtle": "var(--vb-foreground-subtle)",
   "--vb-danger-foreground-subtle": "var(--vb-foreground-subtle)",
-  "--vb-backdrop-color": "oklch(22% var(--vb-neutral-c) var(--vb-neutral-h))",
-  "--vb-backdrop-opacity": "80%",
   "--vb-spacing-xs": "0.25rem",
   "--vb-spacing-sm": "0.5rem",
   "--vb-spacing": "1rem",
@@ -314,16 +312,24 @@
     "light": "oklch(60% var(--vb-danger-c) var(--vb-danger-h))",
     "dark": "oklch(80% calc(var(--vb-danger-c) * 0.8) var(--vb-danger-h))"
   },
+  "--vb-backdrop-color": {
+    "light": "oklch(24% var(--vb-neutral-c) var(--vb-neutral-h))",
+    "dark": "black"
+  },
+  "--vb-backdrop-opacity": {
+    "light": "80%",
+    "dark": "72%"
+  },
   "--vb-shadow-color": {
     "light": "oklch(40% var(--vb-neutral-c) var(--vb-neutral-h) / 8%)",
-    "dark": "oklch(22% var(--vb-neutral-c) var(--vb-neutral-h) / 80%)"
+    "dark": "color-mix(in oklch, black 8%, transparent)"
   },
   "--vb-box-shadow-outline-color": {
     "light": "oklch(40% var(--vb-neutral-c) var(--vb-neutral-h) / 8%)",
-    "dark": "oklch(98% calc(var(--vb-neutral-c) * 0.1) var(--vb-neutral-h) / 8%)"
+    "dark": "color-mix(in oklch, black 32%, transparent)"
   },
   "--vb-drop-shadow-outline-color": {
     "light": "oklch(40% var(--vb-neutral-c) var(--vb-neutral-h) / 32%)",
-    "dark": "oklch(98% calc(var(--vb-neutral-c) * 0.1) var(--vb-neutral-h) / 32%)"
+    "dark": "color-mix(in oklch, black 32%, transparent)"
   }
 }
