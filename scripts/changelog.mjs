@@ -75,9 +75,25 @@ if (commit) {
 
 function generate(version) {
   const token = process.env.GITHUB_AUTH || run("gh", ["auth", "token"]).trim();
-  return run("npx", ["lerna-changelog", "--next-version", version], {
-    env: { ...process.env, GITHUB_AUTH: token }
-  });
+  const from = latestStableTag();
+  return run(
+    "npx",
+    [
+      "lerna-changelog",
+      ...(from ? ["--from", from] : []),
+      "--next-version",
+      version
+    ],
+    { env: { ...process.env, GITHUB_AUTH: token } }
+  );
+}
+
+// Entries cover everything since the last stable release, so a release that
+// follows a prerelease includes the changes already in that prerelease.
+function latestStableTag() {
+  return run("git", ["tag", "--list", "v*", "--sort=-v:refname"])
+    .split("\n")
+    .find((tag) => tag && !tag.includes("-"));
 }
 
 // Match the existing changelog style: `###` headings, no author attribution

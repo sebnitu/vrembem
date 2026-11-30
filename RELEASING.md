@@ -52,11 +52,17 @@ If the script fails after the changelog commit, discard it with `git reset --har
 
 The Prepare Release workflow pushes with the `SYNC_DEPLOY_KEY` deploy key rather than `GITHUB_TOKEN`, because pushes made with `GITHUB_TOKEN` don't trigger the tag-based Release workflow. The key must have write access and be a bypass actor on the rulesets for both `main` and `next`.
 
-## Prerelease from next (optional)
+## Prereleases
 
-```sh
-npx lerna publish --canary --preid next --dist-tag next
-```
+Prereleases use a hyphenated version such as `7.1.0-beta.0`. Release them from `main` like any other release (run Prepare Release with the version, or enter it in the release PR title). The Release workflow detects the hyphen and publishes to the `next` dist-tag instead of `latest`, and marks the GitHub release as a prerelease. The changelog for the stable release that follows includes everything since the last stable tag, so changes from earlier prereleases are not lost.
+
+The Release workflow refuses tags that are not on `main` or that don't match the version in `lerna.json`.
+
+## Canary from next (optional)
+
+To publish the current state of `next` for testing, run **Actions → Release → Run workflow** with **Use workflow from** set to `next`. This builds, lints and tests, then publishes a canary version (for example `7.1.0-next.0+abc1234`) to the `next` dist-tag without tagging or committing. Install it with `npm install vrembem@next`.
+
+Canaries run from the Release workflow because NPM trusted publishing is bound to that workflow file. Publishing locally isn't possible without a token.
 
 ## Fixing issues with Lerna
 

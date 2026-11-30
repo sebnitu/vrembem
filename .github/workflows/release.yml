@@ -1,16 +1,28 @@
 name: Release
 
+# Tags (pushed by the Prepare Release workflow) publish a release. A manual run
+# from `next` publishes a canary. NPM trusted publishing is bound to this
+# workflow file, so both publish paths must stay in it. See RELEASING.md.
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
-  contents: write
-  id-token: write
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
 
 jobs:
   release:
+    if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -19,6 +31,28 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24.19.0
+
+      # Only publish tags that were released from main and match lerna.json
+      - name: Verify tag
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::$GITHUB_REF_NAME is not on main. Releases must be tagged from main."
+            exit 1
+          fi
+          version=$(node -p "require('./lerna.json').version")
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME doesn't match the lerna.json version v$version."
+            exit 1
+          fi
+
+      # Versions with a hyphen (for example 7.1.0-beta.0) are prereleases. They
+      # publish to the `next` dist-tag so they never become `latest`.
+      - name: Detect prerelease
+        run: |
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then
+            echo "PUBLISH_ARGS=--dist-tag next" >> "$GITHUB_ENV"
+            echo "RELEASE_ARGS=--prerelease" >> "$GITHUB_ENV"
+          fi
 
       # Fail before publishing if the changelog is missing this version
       - name: Extract release notes
@@ -47,7 +81,7 @@ jobs:
 
       # Authenticates via npm trusted publishing (OIDC) and adds provenance
       - name: Publish to npm
-        run: npx lerna publish from-package --yes
+        run: npx lerna publish from-package --yes $PUBLISH_ARGS
 
       - name: Create GitHub release
         env:
@@ -56,7 +90,42 @@ jobs:
           gh release create "$GITHUB_REF_NAME" \
             --title "$GITHUB_REF_NAME" \
             --notes-file "$RUNNER_TEMP/release-notes.md" \
-            --verify-tag
+            --verify-tag \
+            $RELEASE_ARGS
+
+  # Publishes the current `next` branch as a canary (for example
+  # 7.1.0-next.0+abc1234) to the `next` dist-tag. Doesn't tag or commit.
+  canary:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/next'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24.19.0
+
+      - name: Setup
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm run test
+
+      # lerna.json only allows versioning on main, so allow next for canaries
+      - name: Publish canary to npm
+        run: npx lerna publish --canary --preid next --dist-tag next --allow-branch next --yes
 
   sync:
     needs: release
