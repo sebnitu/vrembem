@@ -326,7 +326,7 @@
   },
   "--vb-box-shadow-outline-color": {
     "light": "oklch(40% var(--vb-neutral-c) var(--vb-neutral-h) / 8%)",
-    "dark": "color-mix(in oklch, black 32%, transparent)"
+    "dark": "color-mix(in oklch, black 16%, transparent)"
   },
   "--vb-drop-shadow-outline-color": {
     "light": "oklch(40% var(--vb-neutral-c) var(--vb-neutral-h) / 32%)",
