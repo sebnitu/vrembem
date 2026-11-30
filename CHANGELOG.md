@@ -16,10 +16,33 @@ This document logs all notable changes to the Vrembem project.
 
 <!-- Release process: see RELEASING.md -->
 
+## v7.0.0 (2026-11-30)
+
+### :fire: Breaking Changes
+* `button`, `card`, `content`, `core`, `menu`, `modal`, `notice`, `utility`
+  * [#3072](https://github.com/sebnitu/vrembem/pull/3072) Refactor palette and semantic color tokens and their usage
+
+### :bug: Bug Fix
+* `core`, `popover`
+  * [036b045](https://github.com/sebnitu/vrembem/commit/036b0456910318341c48542e3082c6afa9de6e5c) fix: improve default styles of dark mode popovers and shadows
+
+### :house: Refactor
+* `core`, `select`
+  * [#3062](https://github.com/sebnitu/vrembem/pull/3062) Update the padding of select to match inputs
+
+### :books: Documentation
+* [#3065](https://github.com/sebnitu/vrembem/pull/3065) Improve package install, usage and config documentation
+* [c22bd8f](https://github.com/sebnitu/vrembem/commit/c22bd8f95) docs: match button examples with variants
+* [b65c514](https://github.com/sebnitu/vrembem/commit/b65c51477) docs: rename design tokens headings to just tokens
+* [1b9ea14](https://github.com/sebnitu/vrembem/commit/1b9ea1439) docs: add small button modifier to expandable code examples
+
+### :hammer: Chore
+* [#3074](https://github.com/sebnitu/vrembem/pull/3074) Add changelog script and release checks in GitHub workflow
+
 ## v6.0.0 (2026-10-28)
 
 ### :fire: Breaking Changes
-* `button`, `card`, `content`, `core`, `menu`, `modal`,`notice`, `panel`, `table`, `utility`, `vrembem`
+* `button`, `card`, `content`, `core`, `menu`, `modal`, `notice`, `panel`, `table`, `utility`, `vrembem`
   * [#3027](https://github.com/sebnitu/vrembem/pull/3027) Audit foreground tokens
 * `button`, `core`
   * [#3026](https://github.com/sebnitu/vrembem/pull/3026) Make subtle button styles the new default
@@ -39,7 +62,6 @@ This document logs all notable changes to the Vrembem project.
 ### :bug: Bug Fix
 * `vrembem`
   * [#3019](https://github.com/sebnitu/vrembem/pull/3019) fix: add missing src dir in pkg files
-
 
 ## v5.0.0 (2026-10-01)
 
@@ -63,7 +85,7 @@ This document logs all notable changes to the Vrembem project.
 * `checkbox`, `core`, `radio`, `switch`
   * [#3018](https://github.com/sebnitu/vrembem/pull/3018) Provide better positioning styles for form-control choice components
 * `card`, `panel`
-  * [#2973](https://github.com/sebnitu/vrembem/pull/2973) Fix content container style inconsistencies 
+  * [#2973](https://github.com/sebnitu/vrembem/pull/2973) Fix content container style inconsistencies
 
 ### :house: Refactor
 * `button`, `checkbox`, `core`, `input`, `radio`, `select`, `switch`, `vrembem`
@@ -77,17 +99,9 @@ This document logs all notable changes to the Vrembem project.
 * `button`, `card`, `checkbox`, `content`, `core`, `drawer`, `grid`, `icon`, `menu`, `modal`, `notice`, `panel`, `popover`, `radio`, `section`, `select`, `switch`, `table`, `utility`
   * [#2968](https://github.com/sebnitu/vrembem/pull/2968) Add package index page
 
-
-<!-- v4.0.0 -->
-
-
 ## v4.0.0 (2026-08-20)
 
 This release promotes the v4 prerelease cycle into a production-ready major version. This includes major updates and changes to architecture, component APIs, Sass modules, package exports, and a new docs site.
-
-
-<!-- v4.0.0-next -->
-
 
 ## v4.0.0-next.52 (2026-08-18)
 
@@ -98,19 +112,16 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 ### :books: Documentation
 * [#2959](https://github.com/sebnitu/vrembem/pull/2959) Add documentation for JavaScript entries
 
-
 ## v4.0.0-next.51 (2026-08-17)
 
 ### :bug: Bug Fix
 * [#2958](https://github.com/sebnitu/vrembem/pull/2958) Add externals to vrembem barrel package
-
 
 ## v4.0.0-next.50 (2026-08-17)
 
 ### :tada: New Feature
 * `drawer`, `popover`, `vrembem`
   * [#2950](https://github.com/sebnitu/vrembem/pull/2950) Implement dual-entry pattern for JS custom element definitions
-
 
 ## v4.0.0-next.49 (2026-08-16)
 
@@ -132,7 +143,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `button`, `card`, `checkbox`, `content`, `core`, `drawer`, `flex`, `grid`, `icon`, `input`, `menu`, `modal`, `notice`, `panel`, `popover`, `radio`, `section`, `select`, `switch`, `table`, `utility`, `vrembem`
   * [#2948](https://github.com/sebnitu/vrembem/pull/2948) Add with type for json imports and use mjs ext for vite configs
 
-
 ## v4.0.0-next.48 (2026-08-12)
 
 ### :tada: New Feature
@@ -150,7 +160,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 ### :hammer: Chore
 * [#2942](https://github.com/sebnitu/vrembem/pull/2942) Bump nodejs version and package lock rebuild
 
-
 ## v4.0.0-next.47 (2026-07-21)
 
 ### :tada: New Feature
@@ -164,7 +173,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 ### :house: Refactor
 * `core`, `drawer`, `vrembem`
   * [#2905](https://github.com/sebnitu/vrembem/pull/2905) Remove unused JS from core package
-
 
 ## v4.0.0-next.46 (2026-05-26)
 
@@ -181,7 +189,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
   * [#2844](https://github.com/sebnitu/vrembem/pull/2844) Rename dialog to panel and update related components and docs
 * `core`, `utility`
   * [#2840](https://github.com/sebnitu/vrembem/pull/2840) Refactor new palette API to use token hooks
-
 
 ## v4.0.0-next.45 (2026-05-20)
 
@@ -206,10 +213,9 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
   * [#2826](https://github.com/sebnitu/vrembem/pull/2826) Add the option to set navi groups to collapsed
 * `core`
   * [#2821](https://github.com/sebnitu/vrembem/pull/2821) Remove the packages collection in favor of a universal pages
-  * [#2809](https://github.com/sebnitu/vrembem/pull/2809) Build new navigation module for rendering drawer sidebar navigation 
+  * [#2809](https://github.com/sebnitu/vrembem/pull/2809) Build new navigation module for rendering drawer sidebar navigation
 * `drawer`, `modal`, `popover`
   * [#2805](https://github.com/sebnitu/vrembem/pull/2805) Refactor documentation layout components
-
 
 ## v4.0.0-next.44 (2026-05-03)
 
@@ -224,7 +230,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 ### :books: Documentation
 * [#2796](https://github.com/sebnitu/vrembem/pull/2796) Add documentation for the get started guide page
 
-
 ## v4.0.0-next.43 (2026-04-29)
 
 ### :bug: Bug Fix
@@ -234,7 +239,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 ### :house: Refactor
 * `base`, `button`, `card`, `checkbox`, `core`, `dialog`, `drawer`, `flex`, `grid`, `icon`, `input`, `menu`, `modal`, `notice`, `popover`, `radio`, `section`, `switch`, `table`, `utility`, `vrembem`
   * [#2794](https://github.com/sebnitu/vrembem/pull/2794) Refactor package entries and remove UMD bundle
-
 
 ## v4.0.0-next.42 (2026-04-27)
 
@@ -248,14 +252,12 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `core`, `utility`
   * [#2781](https://github.com/sebnitu/vrembem/pull/2781) Improve the Vrembem docs Astro theme
 
-
 ## v4.0.0-next.41 (2026-04-21)
 
 ### :tada: New Feature
 * `base`, `button`, `card`, `checkbox`, `core`, `dialog`, `drawer`, `flex`, `grid`, `icon`, `input`, `menu`, `modal`, `notice`, `popover`, `radio`, `section`, `switch`, `table`, `utility`, `vrembem`
   * [#2778](https://github.com/sebnitu/vrembem/pull/2778) Implement CSS @layer for cascade layers
   * [#2771](https://github.com/sebnitu/vrembem/pull/2771) Migrate from using HSL to OKLCH color space
-
 
 ## v4.0.0-next.40 (2026-04-12)
 
@@ -264,7 +266,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
   * [#2759](https://github.com/sebnitu/vrembem/pull/2759) Add custom element style support to form-control choice components
 * `button`, `checkbox`, `core`, `input`, `radio`, `switch`, `table`
   * [#2758](https://github.com/sebnitu/vrembem/pull/2758) Add disabled styles to form-control choice components
-
 
 ## v4.0.0-next.39 (2026-04-09)
 
@@ -279,8 +280,7 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `base`, `core`, `section`, `vrembem`
   * [#2756](https://github.com/sebnitu/vrembem/pull/2756) Improve the section component and config module integration
 * `card`
-  * [#2750](https://github.com/sebnitu/vrembem/pull/2750) Remove card specific theme variable definitions 
-
+  * [#2750](https://github.com/sebnitu/vrembem/pull/2750) Remove card specific theme variable definitions
 
 ## v4.0.0-next.38 (2026-04-06)
 
@@ -322,13 +322,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `base`, `button`, `card`, `checkbox`, `core`, `dialog`, `drawer`, `grid`, `icon`, `input`, `menu`, `modal`, `notice`, `popover`, `radio`, `section`, `switch`, `table`, `utility`
   * [#2743](https://github.com/sebnitu/vrembem/pull/2743) Implement stylelint-config-clean-order in place of alphabetical order
 
-
 ## v4.0.0-next.37 (2026-03-23)
 
 ### :bug: Bug Fix
 * `core`, `drawer`, `modal`, `popover`, `vrembem`
   * [#2721](https://github.com/sebnitu/vrembem/pull/2721) Fix order of default root exports
-
 
 ## v4.0.0-next.36 (2026-03-23)
 
@@ -339,7 +337,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 ### :books: Documentation
 * `popover`
   * [#2710](https://github.com/sebnitu/vrembem/pull/2710) Improve documentation UI and general docs bug fixes
-
 
 ## v4.0.0-next.35 (2026-03-20)
 
@@ -419,7 +416,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `core`, `drawer`, `modal`, `popover`
   * [#2606](https://github.com/sebnitu/vrembem/pull/2606) General core refactors and idiomatic improvements
 
-
 ## v4.0.0-next.34 (2026-01-02)
 
 ### :house: Refactor
@@ -440,7 +436,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 ### :hammer: Chore
 * [#2605](https://github.com/sebnitu/vrembem/pull/2605) Bump year to 2026
 
-
 ## v4.0.0-next.33 (2025-11-24)
 
 ### :bug: Bug Fix
@@ -456,7 +451,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `base`, `button`, `card`, `checkbox`, `core`, `dialog`, `drawer`, `flex`, `grid`, `icon`, `input`, `menu`, `modal`, `notice`, `popover`, `radio`, `section`, `switch`, `table`, `utility`, `vrembem`
   * [#2553](https://github.com/sebnitu/vrembem/pull/2553) Create component demo pages for each package
 
-
 ## v4.0.0-next.32 (2025-07-17)
 
 ### :tada: New Feature
@@ -470,7 +464,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 
 ### :hammer: Chore
 * [#2376](https://github.com/sebnitu/vrembem/pull/2376) Remove lerna-changelog as a package dependency
-
 
 ## v4.0.0-next.31 (2025-05-14)
 
@@ -530,7 +523,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * Other
   * [#2166](https://github.com/sebnitu/vrembem/pull/2166) Bump year to 2025
 
-
 ## v4.0.0-next.30 (2024-09-30)
 
 ### :house: Refactor
@@ -540,20 +532,17 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 ### :white_check_mark: Testing
 * [#2050](https://github.com/sebnitu/vrembem/pull/2050) Create page for better testing of Vrembem usage and CSS output
 
-
 ## v4.0.0-next.29 (2024-09-27)
 
 ### :bug: Bug Fix
 * `drawer`, `modal`
   * [#2049](https://github.com/sebnitu/vrembem/pull/2049) Use custom property refs when applying screen variables
 
-
 ## v4.0.0-next.28 (2024-09-27)
 
 ### :bug: Bug Fix
 * `core`
   * [#2048](https://github.com/sebnitu/vrembem/pull/2048) Add missing space argument in get-hs function
-
 
 ## v4.0.0-next.27 (2024-09-27)
 
@@ -562,7 +551,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
   * [#2047](https://github.com/sebnitu/vrembem/pull/2047) Enable Sass modern API and fix legacy color function calls
 * `core`, `drawer`, `modal`, `popover`
   * [#2046](https://github.com/sebnitu/vrembem/pull/2046) Create new CollectionEntry class and add lifecycle hooks to Collections API
-
 
 ## v4.0.0-next.26 (2024-09-22)
 
@@ -601,13 +589,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 ### :books: Documentation
 * [#2019](https://github.com/sebnitu/vrembem/pull/2019) Fix code block copy button popover
 
-
 ## v4.0.0-next.25 (2024-08-24)
 
 ### :tada: New Feature
 * `popover`
   * [#1992](https://github.com/sebnitu/vrembem/pull/1992) Add and apply handleTooltipClick to focus event popovers
-
 
 ## v4.0.0-next.24 (2024-08-24)
 
@@ -617,13 +603,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `core`, `popover`, `vrembem`
   * [#1990](https://github.com/sebnitu/vrembem/pull/1990) Improve support for multiple popovers on a single trigger
 
-
 ## v4.0.0-next.23 (2024-08-04)
 
 ### :bug: Bug Fix
 * `popover`
   * [#1969](https://github.com/sebnitu/vrembem/pull/1969) Apply inert attribute on popovers when they're closed
-
 
 ## v4.0.0-next.22 (2024-08-04)
 
@@ -631,13 +615,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `popover`
   * [#1968](https://github.com/sebnitu/vrembem/pull/1968) Update popover check to avoid false positive with empty object
 
-
 ## v4.0.0-next.21 (2024-08-03)
 
 ### :bug: Bug Fix
 * `popover`
   * [#1967](https://github.com/sebnitu/vrembem/pull/1967) Fix bug where popover tries to open when it no longer exists
-
 
 ## v4.0.0-next.20 (2024-08-03)
 
@@ -647,13 +629,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `button`, `core`, `input`, `menu`
   * [#1965](https://github.com/sebnitu/vrembem/pull/1965) Add focus-ring variables and apply to form-controls
 
-
 ## v4.0.0-next.19 (2024-08-01)
 
 ### :house: Refactor
 * `button`, `checkbox`, `core`, `menu`, `radio`, `switch`
   * [#1964](https://github.com/sebnitu/vrembem/pull/1964) Refactor how form-controls handle size calculations
-
 
 ## v4.0.0-next.18 (2024-07-31)
 
@@ -661,13 +641,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `drawer`, `modal`, `popover`
   * [#1963](https://github.com/sebnitu/vrembem/pull/1963) Add missing root.scss value in package.json "files" property
 
-
 ## v4.0.0-next.17 (2024-07-31)
 
 ### :tada: New Feature
 * `checkbox`, `core`, `radio`, `switch`
   * [#1962](https://github.com/sebnitu/vrembem/pull/1962) Add css.defer function to better manage dependent custom property values and output
-
 
 ## v4.0.0-next.16 (2024-07-30)
 
@@ -679,13 +657,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `base`, `button`, `card`, `checkbox`, `core`, `dialog`, `input`, `menu`, `notice`, `radio`, `switch`, `utility`, `vrembem`
   * [#1950](https://github.com/sebnitu/vrembem/pull/1950) Apply form-control variables to create consistent scaling
 
-
 ## v4.0.0-next.15 (2024-07-13)
 
 ### :house: Refactor
 * `base`, `button`, `card`, `checkbox`, `core`, `dialog`, `drawer`, `flex`, `grid`, `icon`, `input`, `menu`, `modal`, `notice`, `popover`, `radio`, `section`, `switch`, `table`, `utility`, `vrembem`
   * [#1928](https://github.com/sebnitu/vrembem/pull/1928) Refactor theme module as an extension of the css module
-
 
 ## v4.0.0-next.14 (2024-07-11)
 
@@ -704,7 +680,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 ### :books: Documentation
 * [#1923](https://github.com/sebnitu/vrembem/pull/1923) Fix theme classes not overriding system preference
 
-
 ## v4.0.0-next.13 (2024-07-06)
 
 ### :tada: New Feature
@@ -714,7 +689,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 ### :house: Refactor
 * `base`, `button`, `card`, `checkbox`, `core`, `dialog`, `drawer`, `flex`, `grid`, `icon`, `input`, `menu`, `modal`, `notice`, `popover`, `radio`, `section`, `switch`, `table`, `utility`, `vrembem`
   * [#1918](https://github.com/sebnitu/vrembem/pull/1918) Improve package exports for better entry paths
-
 
 ## v4.0.0-next.12 (2024-07-05)
 
@@ -726,20 +700,17 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `vrembem`
   * [#1915](https://github.com/sebnitu/vrembem/pull/1915) Create better build entries into the Vrembem package
 
-
 ## v4.0.0-next.11 (2024-07-05)
 
 ### :tada: New Feature
 * `core`, `drawer`, `modal`
   * [#1914](https://github.com/sebnitu/vrembem/pull/1914) Add usage flags and conditional output
 
-
 ## v4.0.0-next.10 (2024-07-04)
 
 ### :tada: New Feature
 * `base`, `button`, `card`, `checkbox`, `core`, `dialog`, `drawer`, `flex`, `grid`, `icon`, `input`, `menu`, `modal`, `notice`, `popover`, `radio`, `section`, `switch`, `table`, `utility`, `vrembem`
   * [#1913](https://github.com/sebnitu/vrembem/pull/1913) Add new usage module and configuration to only output CSS vars when used
-
 
 ## v4.0.0-next.9 (2024-06-25)
 
@@ -792,7 +763,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
   * [#1866](https://github.com/sebnitu/vrembem/pull/1866) Migrate the notice component to custom property methods
 * `base`, `core`, `grid`
   * [#1864](https://github.com/sebnitu/vrembem/pull/1864) Migrate the grid component to custom property methods
-
 
 ## v4.0.0-next.8 (2024-06-06)
 
@@ -864,7 +834,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `modal`
   * [#1768](https://github.com/sebnitu/vrembem/pull/1768) Improve ESlint config
 
-
 ## v4.0.0-next.7 (2024-04-07)
 
 ### :books: Documentation
@@ -874,7 +843,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 ### :hammer: Chore
 * [#1694](https://github.com/sebnitu/vrembem/pull/1694) Correctly update the version of Astro being used
 
-
 ## v4.0.0-next.6 (2024-02-01)
 
 ### :tada: New Feature
@@ -883,7 +851,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 
 ### :hammer: Chore
 * [#1693](https://github.com/sebnitu/vrembem/pull/1693) Bump to current year 2024
-
 
 ## v4.0.0-next.5 (2023-10-03)
 
@@ -895,7 +862,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * [#1484](https://github.com/sebnitu/vrembem/pull/1484) Update code example markup and styles
 * [#1466](https://github.com/sebnitu/vrembem/pull/1466) Add "Suggest changes to this page" link to bottom of content
 * [#1465](https://github.com/sebnitu/vrembem/pull/1465) Add page navigation to docs
-
 
 ## 4.0.0-next.4 (2023-09-09)
 
@@ -944,13 +910,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `core`
   * [#1364](https://github.com/sebnitu/vrembem/pull/1364) Remove deprecated event listeners IE11 support
 
-
 ## 4.0.0-next.3 (2023-07-27)
 
 ### :hammer: Chore
 * `base`, `button`, `card`, `checkbox`, `core`, `dialog`, `drawer`, `grid`, `icon`, `input`, `level`, `media`, `menu`, `modal`, `notice`, `popover`, `radio`, `section`, `switch`, `table`, `utility`, `vrembem`
   * [#1344](https://github.com/sebnitu/vrembem/pull/1344) Add back lerna-changelog and remove changesets
-
 
 ## 4.0.0-next.2 (2023-07-22)
 
@@ -968,20 +932,17 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `core`, `modal`, `drawer`
   * [#1330](https://github.com/sebnitu/vrembem/pull/1330) Fix transition bug when child elements transition event bubbles
 
-
 ## 4.0.0-next.1 (2023-07-20)
 
 ### :hammer: Chore
 * `base`, `button`, `card`, `checkbox`, `core`, `dialog`, `drawer`, `grid`, `icon`, `input`, `level`, `media`, `menu`, `modal`, `notice`, `popover`, `radio`, `section`, `switch`, `table`, `utility`, `vrembem`
   * [#1323](https://github.com/sebnitu/vrembem/pull/1323) Added exports map for SCSS files. These are used when importing SCSS files within the context of JavaScript.
 
-
 ## v4.0.0-next.0 (2023-04-20)
 
 ### :hammer: Chore
 * `base`, `button`, `card`, `checkbox`, `core`, `dialog`, `drawer`, `grid`, `icon`, `input`, `level`, `media`, `menu`, `modal`, `notice`, `popover`, `radio`, `section`, `switch`, `table`, `utility`, `vrembem`
   * [#1192](https://github.com/sebnitu/vrembem/pull/1192) Remove the coveralls dependency
-
 
 ## v4.0.0-alpha.0 (2023-02-17)
 
@@ -1007,16 +968,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `core`
   * [#944](https://github.com/sebnitu/vrembem/pull/944) Add palette, theme and root manifest to npm files field
 
-
-<!-- v3 -->
-
-
 ## v3.0.14 (2023-07-22)
 
 ### :bug: Bug Fix
 * `core`
   * [#1334](https://github.com/sebnitu/vrembem/pull/1334) Fix transition bug when child elements transition event bubbles
-
 
 ## v3.0.13 (2023-07-11)
 
@@ -1024,12 +980,10 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * Dependency bumps
 * [#1193](https://github.com/sebnitu/vrembem/pull/1193) Remove the coveralls dependency
 
-
 ## v3.0.12 (2023-01-02)
 
 ### :hammer: Chore
 * [#1080](https://github.com/sebnitu/vrembem/pull/1080) Bump to current year
-
 
 ## v3.0.11 (2022-12-20)
 
@@ -1037,13 +991,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `base`, `breadcrumb`, `button-group`, `button`, `card`, `checkbox`, `core`, `dialog`, `drawer`, `grid`, `icon-action`, `icon`, `input`, `level`, `media`, `menu`, `modal`, `notice`, `popover`, `radio`, `section`, `switch`, `table`, `tooltip`, `utility`, `vrembem`
   * [#1075](https://github.com/sebnitu/vrembem/pull/1075) Remove touchend events from modal and drawer click handling
 
-
 ## v3.0.10 (2022-07-10)
 
 ### :bug: Bug Fix
 * `core`
   * [#943](https://github.com/sebnitu/vrembem/pull/943) Add core root.scss to the NPM files field
-
 
 ## v3.0.9 (2022-07-10)
 
@@ -1051,13 +1003,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `core`, `vrembem`
   * [#942](https://github.com/sebnitu/vrembem/pull/942) Fix core Sass module order and move root manifest
 
-
 ## v3.0.8 (2022-05-01)
 
 ### :house: Refactor
 * `core`, `drawer`, `modal`
   * [#895](https://github.com/sebnitu/vrembem/pull/895) Remove the use of proxies in favor of modules
-
 
 ## v3.0.7 (2022-04-28)
 
@@ -1065,13 +1015,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `core`
   * [#894](https://github.com/sebnitu/vrembem/pull/894) Remove console log
 
-
 ## v3.0.6 (2022-04-28)
 
 ### :bug: Bug Fix
 * `core`, `drawer`
   * [#893](https://github.com/sebnitu/vrembem/pull/893) Fix support for proxy polyfill and available traps
-
 
 ## v3.0.5 (2022-04-22)
 
@@ -1085,13 +1033,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `drawer`, `grid`, `input`, `modal`, `popover`, `utility`
   * [#889](https://github.com/sebnitu/vrembem/pull/889) Update example templates
 
-
 ## v3.0.4 (2022-04-21)
 
 ### :bug: Bug Fix
 * `popover`
   * [#886](https://github.com/sebnitu/vrembem/pull/886) Fix missing aria-describedby check in close and handler functions
-
 
 ## v3.0.3 (2022-04-21)
 
@@ -1106,7 +1052,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 ### :books: Documentation
 * [#885](https://github.com/sebnitu/vrembem/pull/885) Update docs css dir to scss
 
-
 ## v3.0.2 (2022-04-21)
 
 ### :house: Refactor
@@ -1116,13 +1061,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 ### :hammer: Chore
 * [#882](https://github.com/sebnitu/vrembem/pull/882) Run build on push to main branch
 
-
 ## v3.0.1 (2022-04-21)
 
 ### :bug: Bug Fix
 * `core`, `drawer`, `popover`
   * [#880](https://github.com/sebnitu/vrembem/pull/880) Trim custom property values and create getPrefix module
-
 
 ## v3.0.0 (2022-04-06)
 
@@ -1167,10 +1110,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
     * **Events**
       * `drawer:toDefault` and `drawer:toModal` events have been deprecated in favor of `drawer:switchMode` which is emitted whenever a drawer's mode changes. To check the mode state, use `event.target` and check for the `drawer_modal` class, or get the collection entry and check `entry.mode` property for current state.
 
-
-<!-- v2 -->
-
-
 ## v2.0.0 (2022-03-17)
 
 ### :tada: New Feature
@@ -1194,16 +1133,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
       * `dataRequired` => `selectorRequired`: Takes a valid CSS selector string.
       * `dataFocus` => `selectorFocus`: Takes a valid CSS selector string (defaults to`[data-focus]`).
 
-
-<!-- v1 -->
-
-
 ## v1.42.1 (2022-03-09)
 
 ### :tada: New Feature
 * `modal`
   * [#857](https://github.com/sebnitu/vrembem/pull/857) Allow configuring a modal on a per-modal basis
-
 
 ## v1.42.0 (2022-02-25)
 
@@ -1213,7 +1147,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 
 ### :books: Documentation
 * [#850](https://github.com/sebnitu/vrembem/pull/850) Update docs popover implementation
-
 
 ## v1.41.0 (2022-02-25)
 
@@ -1225,13 +1158,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * [#849](https://github.com/sebnitu/vrembem/pull/849) Add lint, test and coveralls to deploy workflow
 * [#845](https://github.com/sebnitu/vrembem/pull/845) Refactor gh-actions and add new deploy flow
 
-
 ## v1.40.3 (2022-02-25)
 
 ### :bug: Bug Fix
 * `drawer`
   * [#844](https://github.com/sebnitu/vrembem/pull/844) Add IE11 mediaQueryList event listener support
-
 
 ## v1.40.2 (2022-02-21)
 
@@ -1239,20 +1170,17 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `checkbox`, `core`, `drawer`, `modal`, `popover`
   * [#832](https://github.com/sebnitu/vrembem/pull/832) Refactor JS modules
 
-
 ## v1.40.1 (2022-02-18)
 
 ### :bug: Bug Fix
 * `core`, `drawer`
   * [#831](https://github.com/sebnitu/vrembem/pull/831) Add option to disable core root output and update docs for drawer breakpoints
 
-
 ## v1.40.0 (2022-02-18)
 
 ### :tada: New Feature
 * `popover`
   * [#830](https://github.com/sebnitu/vrembem/pull/830) Add trigger memory support for popover component
-
 
 ## v1.39.0 (2022-02-16)
 
@@ -1264,13 +1192,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * [#824](https://github.com/sebnitu/vrembem/pull/824) Bump node js to the most current version
 * [#822](https://github.com/sebnitu/vrembem/pull/822) Update github workflows build node versions to match tool-version
 
-
 ## v1.38.0 (2022-02-05)
 
 ### :tada: New Feature
 * `popover`, `tooltip`, `vrembem`
   * [#788](https://github.com/sebnitu/vrembem/pull/788) Merge tooltip into the popover component as a modifier
-
 
 ## v1.37.0 (2021-11-29)
 
@@ -1280,13 +1206,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `core`
   * [#770](https://github.com/sebnitu/vrembem/pull/770) Add refresh functionality to the focus trap module
 
-
 ## v1.36.1 (2021-09-25)
 
 ### :house: Refactor
 * `core`
   * [#713](https://github.com/sebnitu/vrembem/pull/713) Move focusable selectors into array and join when needed
-
 
 ## v1.36.0 (2021-07-29)
 
@@ -1294,13 +1218,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `grid`, `level`
   * [#684](https://github.com/sebnitu/vrembem/pull/684) Add new level nowrap modifier
 
-
 ## v1.35.2 (2021-07-29)
 
 ### :bug: Bug Fix
 * `level`
   * [#683](https://github.com/sebnitu/vrembem/pull/683) Fix max-width for children elements of the level component
-
 
 ## v1.35.1 (2021-07-27)
 
@@ -1308,13 +1230,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `modal`
   * [#681](https://github.com/sebnitu/vrembem/pull/681) Update modal size scale to more usable values
 
-
 ## v1.35.0 (2021-07-27)
 
 ### :tada: New Feature
 * `modal`
   * [#680](https://github.com/sebnitu/vrembem/pull/680) Add more size modifiers to modal component
-
 
 ## v1.34.2 (2021-07-19)
 
@@ -1322,13 +1242,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `button`, `icon-action`, `input`
   * [#668](https://github.com/sebnitu/vrembem/pull/668) Use box-shadows instead of outline on form control components
 
-
 ## v1.34.1 (2021-07-15)
 
 ### :house: Refactor
 * `button`, `icon-action`
   * [#667](https://github.com/sebnitu/vrembem/pull/667) Update the subtle button and icon-action styles
-
 
 ## v1.34.0 (2021-07-15)
 
@@ -1340,20 +1258,17 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `popover`
   * [#666](https://github.com/sebnitu/vrembem/pull/666) Update popover arrow size default and fix missing docs argument
 
-
 ## v1.33.2 (2021-07-13)
 
 ### :tada: New Feature
 * `base`, `button`, `checkbox`, `core`, `icon-action`, `menu`, `radio`, `switch`
   * [#664](https://github.com/sebnitu/vrembem/pull/664) Improve focus and focus-visible styles of form-control components
 
-
 ## v1.33.1 (2021-07-12)
 
 ### :house: Refactor
 * `button`, `icon-action`
   * [#660](https://github.com/sebnitu/vrembem/pull/660) Update button and icon-action styles and deprecate `button_outline_[value]` modifier
-
 
 ## v1.33.0 (2021-07-10)
 
@@ -1363,13 +1278,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `utility`
   * [#656](https://github.com/sebnitu/vrembem/pull/656) Add the position module to utilities
 
-
 ## v1.32.2 (2021-06-27)
 
 ### :hammer: Chore
 * `base`, `breadcrumb`, `button-group`, `button`, `card`, `checkbox`, `core`, `dialog`, `drawer`, `grid`, `icon-action`, `icon`, `input`, `level`, `media`, `menu`, `modal`, `notice`, `popover`, `radio`, `section`, `switch`, `table`, `tooltip`, `utility`, `vrembem`
   * [#642](https://github.com/sebnitu/vrembem/pull/642) Add homepage value to package json files
-
 
 ## v1.32.1 (2021-06-26)
 
@@ -1381,7 +1294,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `drawer`, `modal`
   * [#641](https://github.com/sebnitu/vrembem/pull/641) Update modal and drawer docs to include missing JS API parameter docs
 
-
 ## v1.32.0 (2021-06-26)
 
 ### :fire: Breaking Changes
@@ -1391,7 +1303,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 ### :tada: New Feature
 * `base`, `core`, `dropdown`, `popover`, `vrembem`
   * [#614](https://github.com/sebnitu/vrembem/pull/614) Refactor dropdown component, rename to popover and implement popper js
-
 
 ## v1.31.2 (2021-06-14)
 
@@ -1403,7 +1314,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `drawer`, `grid`, `input`, `modal`, `utility`, `vrembem`
   * [5be1181](https://github.com/sebnitu/vrembem/commit/5be1181eed118dda6dbfb9156095071febe27e0f) Remove extra `/` from favicon href in example files
 
-
 ## v1.31.1 (2021-06-12)
 
 ### :bug: Bug Fix
@@ -1413,7 +1323,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 ### :house: Refactor
 * `drawer`, `modal`
   * [#621](https://github.com/sebnitu/vrembem/pull/621) Use KeyboardEvent.key instead of the deprecated KeyboardEvent.keyCode
-
 
 ## v1.31.0 (2021-06-01)
 
@@ -1433,13 +1342,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `input`
   * [#613](https://github.com/sebnitu/vrembem/pull/613) Add missing mixin documentation for input component
 
-
 ## v1.30.1 (2021-05-29)
 
 ### :tada: New Feature
 * `button`, `utility`
   * [#606](https://github.com/sebnitu/vrembem/pull/606) Add background-clip-[value] utilities and border-color-transparent
-
 
 ## v1.30.0 (2021-05-29)
 
@@ -1457,7 +1364,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `drawer`
   * [#605](https://github.com/sebnitu/vrembem/pull/605) Update MediaQueryList to use addEventListener instead of the deprecated addListener
 
-
 ## v1.29.0 (2021-05-28)
 
 ### :tada: New Feature
@@ -1465,7 +1371,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
   * [#600](https://github.com/sebnitu/vrembem/pull/600) Add size modifiers to checkbox, radio and switch components
 * `button`, `checkbox`, `core`, `input`, `menu`, `radio`, `switch`
   * [#599](https://github.com/sebnitu/vrembem/pull/599) Add form-control size variables to core that form-control components inherit
-
 
 ## v1.28.0 (2021-05-26)
 
@@ -1481,7 +1386,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `drawer`, `grid`, `modal`, `utility`, `vrembem`
   * [#595](https://github.com/sebnitu/vrembem/pull/595) Update example templates
 
-
 ## v1.27.0 (2021-05-23)
 
 ### :tada: New Feature
@@ -1491,7 +1395,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 ### :books: Documentation
 * `drawer`, `modal`
   * [#579](https://github.com/sebnitu/vrembem/pull/579) Add copy about tabindex -1 to modal and fix typos
-
 
 ## v1.26.0 (2021-05-10)
 
@@ -1513,20 +1416,17 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `checkbox`, `radio`
   * [#555](https://github.com/sebnitu/vrembem/pull/555) Add README docs for radio component
 
-
 ## v1.25.2 (2021-04-17)
 
 ### :books: Documentation
 * `breadcrumb`
   * [#551](https://github.com/sebnitu/vrembem/pull/551) Add breadcrumb component README documentation
 
-
 ## v1.25.1 (2021-04-06)
 
 ### :books: Documentation
 * `button`, `grid`, `media`, `notice`
   * [#544](https://github.com/sebnitu/vrembem/pull/544) Add button readme docs
-
 
 ## v1.25.0 (2021-03-14)
 
@@ -1542,13 +1442,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `button-group`
   * [#522](https://github.com/sebnitu/vrembem/pull/522) Fix reference links in button-group docs
 
-
 ## v1.24.2 (2021-02-08)
 
 ### :hammer: Chore
 * [#476](https://github.com/sebnitu/vrembem/pull/476) Update sink task
 * [#478](https://github.com/sebnitu/vrembem/pull/478) chore: setup initial workflow build and remove travis config
-
 
 ## v1.24.1 (2020-10-23)
 
@@ -1556,13 +1454,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `section`
   * [#434](https://github.com/sebnitu/vrembem/pull/434) Audit and refactor section component
 
-
 ## v1.24.0 (2020-10-19)
 
 ### :tada: New Feature
 * `container`, `utility`, `vrembem`
   * [#432](https://github.com/sebnitu/vrembem/pull/432) Deprecate container component in favor of new max-width and updated margin-auto utilities
-
 
 ## v1.23.0 (2020-09-26)
 
@@ -1570,13 +1466,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `utility`
   * [#409](https://github.com/sebnitu/vrembem/pull/409) Add default direction variants for padding and margin utilities
 
-
 ## v1.22.3 (2020-09-23)
 
 ### :house: Refactor
 * `base`, `breadcrumb`, `button-group`, `button`, `card`, `checkbox`, `container`, `core`, `dialog`, `drawer`, `dropdown`, `grid`, `icon-action`, `icon`, `input`, `level`, `media`, `menu`, `modal`, `notice`, `radio`, `section`, `switch`, `table`, `tooltip`, `utility`, `vrembem`
   * [#401](https://github.com/sebnitu/vrembem/pull/401) Add microbundle to output more optimal bundles
-
 
 ## v1.22.2 (2020-09-14)
 
@@ -1584,13 +1478,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `checkbox`, `core`, `drawer`, `modal`, `vrembem`
   * [#394](https://github.com/sebnitu/vrembem/pull/394) Optimize bundles
 
-
 ## v1.22.1 (2020-09-13)
 
 ### :house: Refactor
 * `checkbox`, `core`, `drawer`, `modal`, `vrembem`
   * [#393](https://github.com/sebnitu/vrembem/pull/393) Add esm bundle and update pkg module fields
-
 
 ## v1.22.0 (2020-09-12)
 
@@ -1598,13 +1490,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `utility`, `vrembem`
   * [#391](https://github.com/sebnitu/vrembem/pull/391) Add more flexbox utilities
 
-
 ## v1.21.0 (2020-09-10)
 
 ### :tada: New Feature
 * `core`, `utility`, `vrembem`
   * [#390](https://github.com/sebnitu/vrembem/pull/390) Split font properties into their own utility module
-
 
 ## v1.20.0 (2020-09-06)
 
@@ -1616,7 +1506,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `grid`, `utility`, `vrembem`
   * [#378](https://github.com/sebnitu/vrembem/pull/378) Move span to the grid component and refactor
 
-
 ## v1.19.0 (2020-09-05)
 
 ### :tada: New Feature
@@ -1627,20 +1516,17 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `icon-action`, `notice`, `vrembem`
   * [#377](https://github.com/sebnitu/vrembem/pull/377) Refactored notice component to remove unneeded complexity
 
-
 ## v1.18.2 (2020-09-03)
 
 ### :tada: New Feature
 * `core`
   * [#372](https://github.com/sebnitu/vrembem/pull/372) Add new gap mixin to core
 
-
 ## v1.18.1 (2020-09-03)
 
 ### :tada: New Feature
 * `core`
   * [#371](https://github.com/sebnitu/vrembem/pull/371) Add the new gap and gap-map variables to core
-
 
 ## v1.18.0 (2020-08-31)
 
@@ -1655,7 +1541,6 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
     * Adds better variable overrides to the base component.
     * Fix core line-height variable values.
     * Fix core padding-lg variable values.
-
 
 ## v1.17.0 (2020-08-28)
 
@@ -1682,13 +1567,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `grid`, `vrembem`
   * [#353](https://github.com/sebnitu/vrembem/pull/353) Refactor grid component break modifier to stack for library consistency
 
-
 ## v1.16.0 (2020-08-26)
 
 ### :tada: New Feature
 * `utility`, `vrembem`
   * [#351](https://github.com/sebnitu/vrembem/pull/351) Add specific side application utilities for radius
-
 
 ## v1.15.5 (2020-08-24)
 
@@ -1696,13 +1579,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `core`, `modal`, `vrembem`
   * [#339](https://github.com/sebnitu/vrembem/pull/339) Change the order or args in moveElement module
 
-
 ## v1.15.4 (2020-08-23)
 
 ### :house: Refactor
 * `arrow`, `base`, `notice`, `vrembem`
   * [#338](https://github.com/sebnitu/vrembem/pull/338) Merge arrow component as a base module
-
 
 ## v1.15.3 (2020-08-22)
 
@@ -1710,13 +1591,11 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `panel`, `vrembem`
   * [#336](https://github.com/sebnitu/vrembem/pull/336) Deprecate the panel component
 
-
 ## v1.15.2 (2020-08-22)
 
 ### :tada: New Feature
 * `base`, `core`, `grid`, `media`, `notice`, `utility`, `vrembem`
   * [#335](https://github.com/sebnitu/vrembem/pull/335) Add ability to pass map key to spacing mixin and update spacing map units from rem to em
-
 
 ## 1.15.1 (2020-08-20)
 
@@ -1730,301 +1609,268 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `checkbox`, `drawer`, `modal`
   * [#323](https://github.com/sebnitu/vrembem/pull/323) Fix autoInit description typo in docs
 
-
 ## v1.15.0 (2020-08-16)
 
 ### :tada: New Feature
 * `media`, `vrembem`
-  * [#321](https://github.com/sebnitu/vrembem/pull/321) Add improved styles for combined media modifiers 
+  * [#321](https://github.com/sebnitu/vrembem/pull/321) Add improved styles for combined media modifiers
 
 ### :bug: Bug Fix
 * `core`, `drawer`, `modal`, `vrembem`
-  * [#322](https://github.com/sebnitu/vrembem/pull/322) Add inner item check before storing and returning scroll position 
+  * [#322](https://github.com/sebnitu/vrembem/pull/322) Add inner item check before storing and returning scroll position
 
 ### :house: Refactor
 * `checkbox`, `core`, `drawer`, `modal`, `vrembem`
-  * [#320](https://github.com/sebnitu/vrembem/pull/320) Modular component scripts 
+  * [#320](https://github.com/sebnitu/vrembem/pull/320) Modular component scripts
 
 ### :books: Documentation
 * `core`, `drawer`, `modal`, `vrembem`
-  * [#322](https://github.com/sebnitu/vrembem/pull/322) Improve styles on documentation website 
-
+  * [#322](https://github.com/sebnitu/vrembem/pull/322) Improve styles on documentation website
 
 ## v1.14.9 (2020-08-15)
 
 ### :bug: Bug Fix
 * `modal`, `vrembem`
-  * [#319](https://github.com/sebnitu/vrembem/pull/319) Change the order of methods run on init 
-
+  * [#319](https://github.com/sebnitu/vrembem/pull/319) Change the order of methods run on init
 
 ## v1.14.8 (2020-08-13)
 
 ### :bug: Bug Fix
 * `checkbox`, `core`, `drawer`, `modal`, `vrembem`
-  * [#312](https://github.com/sebnitu/vrembem/pull/312) Update package entries and bundle output 
-
+  * [#312](https://github.com/sebnitu/vrembem/pull/312) Update package entries and bundle output
 
 ## v1.14.7 (2020-08-12)
 
 ### :bug: Bug Fix
 * `modal`, `vrembem`
-  * [#308](https://github.com/sebnitu/vrembem/pull/308) Retain scroll position when getFocusable is called 
-
+  * [#308](https://github.com/sebnitu/vrembem/pull/308) Retain scroll position when getFocusable is called
 
 ## v1.14.6 (2020-08-11)
 
 ### :bug: Bug Fix
 * `checkbox`, `drawer`, `modal`, `vrembem`
-  * [#302](https://github.com/sebnitu/vrembem/pull/302) Refactor constructors 
-
+  * [#302](https://github.com/sebnitu/vrembem/pull/302) Refactor constructors
 
 ## v1.14.5 (2020-08-11)
 
 ### :bug: Bug Fix
 * `core`, `drawer`, `modal`, `vrembem`
-  * [#301](https://github.com/sebnitu/vrembem/pull/301) Add main field to core package.json 
-
+  * [#301](https://github.com/sebnitu/vrembem/pull/301) Add main field to core package.json
 
 ## v1.14.4 (2020-08-09)
 
 ### :house: Refactor
 * `dismissible`, `vrembem`
-  * [#295](https://github.com/sebnitu/vrembem/pull/295) Deprecate the dismissible component 
-
+  * [#295](https://github.com/sebnitu/vrembem/pull/295) Deprecate the dismissible component
 
 ## v1.14.3 (2020-08-09)
 
 ### :bug: Bug Fix
 * `checkbox`, `dismissible`, `drawer`, `modal`
-  * [#294](https://github.com/sebnitu/vrembem/pull/294) Use consistent namespace for iife bundles 
-
+  * [#294](https://github.com/sebnitu/vrembem/pull/294) Use consistent namespace for iife bundles
 
 ## v1.14.2 (2020-08-09)
 
 ### :bug: Bug Fix
 * `checkbox`, `core`, `dismissible`, `drawer`, `modal`, `vrembem`
-  * [#293](https://github.com/sebnitu/vrembem/pull/293) Fix package exports and bundles 
-
+  * [#293](https://github.com/sebnitu/vrembem/pull/293) Fix package exports and bundles
 
 ## v1.14.1 (2020-08-07)
 
 ### :bug: Bug Fix
 * `drawer`, `modal`, `vrembem`
-  * [#292](https://github.com/sebnitu/vrembem/pull/292) Add touch event for modal screen 
-
+  * [#292](https://github.com/sebnitu/vrembem/pull/292) Add touch event for modal screen
 
 ## v1.14.0 (2020-08-07)
 
 ### :tada: New Feature
 * `drawer`, `modal`, `vrembem`
-  * [#290](https://github.com/sebnitu/vrembem/pull/290) Improve accessibility for drawer component in modal drawer state 
+  * [#290](https://github.com/sebnitu/vrembem/pull/290) Improve accessibility for drawer component in modal drawer state
 * `modal`, `vrembem`
-  * [#289](https://github.com/sebnitu/vrembem/pull/289) Improve modal component error handling 
+  * [#289](https://github.com/sebnitu/vrembem/pull/289) Improve modal component error handling
 * `dialog`, `vrembem`
-  * [#288](https://github.com/sebnitu/vrembem/pull/288) Add spacing for children of header and footer dialog elements 
-
+  * [#288](https://github.com/sebnitu/vrembem/pull/288) Add spacing for children of header and footer dialog elements
 
 ## v1.13.1 (2020-08-02)
 
 ### :bug: Bug Fix
 * `modal`, `vrembem`
-  * [#280](https://github.com/sebnitu/vrembem/pull/280) Fix modal hidden focusable bug 
-
+  * [#280](https://github.com/sebnitu/vrembem/pull/280) Fix modal hidden focusable bug
 
 ## v1.13.0 (2020-08-01)
 
 ### :tada: New Feature
 * `modal`, `vrembem`
-  * [#279](https://github.com/sebnitu/vrembem/pull/279) Add modal focus trap feature 
-
+  * [#279](https://github.com/sebnitu/vrembem/pull/279) Add modal focus trap feature
 
 ## v1.12.0 (2020-07-29)
 
 ### :tada: New Feature
 * `utility`, `vrembem`
-  * [#270](https://github.com/sebnitu/vrembem/pull/270) Adds left and right margin-auto utility classes 
-
+  * [#270](https://github.com/sebnitu/vrembem/pull/270) Adds left and right margin-auto utility classes
 
 ## v1.11.0 (2020-07-26)
 
 ### :tada: New Feature
 * `utility`
-  * [#267](https://github.com/sebnitu/vrembem/pull/267) Add output vars to utility component 
-
+  * [#267](https://github.com/sebnitu/vrembem/pull/267) Add output vars to utility component
 
 ## v1.10.0 (2020-07-25)
 
 ### :tada: New Feature
 * `base`, `breadcrumb`, `button-group`, `button`, `card`, `checkbox`, `core`, `dialog`, `drawer`, `dropdown`, `icon-action`, `input`, `menu`, `modal`, `notice`, `panel`, `radio`, `switch`, `table`, `tooltip`, `utility`, `vrembem`
-  * [#265](https://github.com/sebnitu/vrembem/pull/265) Add output variables to better control base output 
-
+  * [#265](https://github.com/sebnitu/vrembem/pull/265) Add output variables to better control base output
 
 ## v1.9.0 (2020-07-21)
 
 ### :tada: New Feature
 * `drawer`, `vrembem`
-  * [#262](https://github.com/sebnitu/vrembem/pull/262) Add data drawer open 
-
+  * [#262](https://github.com/sebnitu/vrembem/pull/262) Add data drawer open
 
 ## v1.8.4 (2020-07-17)
 
 ### :books: Documentation
-* [#249](https://github.com/sebnitu/vrembem/pull/249) Improve root README with CDN usage documentation 
+* [#249](https://github.com/sebnitu/vrembem/pull/249) Improve root README with CDN usage documentation
 
 ### :tada: New Feature
 * `modal`, `vrembem`
-  * [#255](https://github.com/sebnitu/vrembem/pull/255) Improve modal component by adding toggleOverflow and transition options 
-
+  * [#255](https://github.com/sebnitu/vrembem/pull/255) Improve modal component by adding toggleOverflow and transition options
 
 ## v1.8.3 (2020-07-12)
 
 ### :white_check_mark: Testing
 * `checkbox`, `core`, `dismissible`, `drawer`, `modal`, `vrembem`
-  * [#242](https://github.com/sebnitu/vrembem/pull/242) Improve test coverage 
-
+  * [#242](https://github.com/sebnitu/vrembem/pull/242) Improve test coverage
 
 ## v1.8.2 (2020-07-07)
 
 ### :house: Refactor
 * `drawer`, `vrembem`
-  * [#238](https://github.com/sebnitu/vrembem/pull/238) Refactor drawer breakpoint methods 
-
+  * [#238](https://github.com/sebnitu/vrembem/pull/238) Refactor drawer breakpoint methods
 
 ## v1.8.1 (2020-07-05)
 
 ### :books: Documentation
 * `vrembem`
-  * [#234](https://github.com/sebnitu/vrembem/pull/234) Add scroll-stash to docs and cleanup imports 
-
+  * [#234](https://github.com/sebnitu/vrembem/pull/234) Add scroll-stash to docs and cleanup imports
 
 ## v1.8.0 (2020-06-27)
 
 ### :tada: New Feature
 * `drawer`, `vrembem`
-  * [#228](https://github.com/sebnitu/vrembem/pull/228) Add width and max-width variables to Drawer component 
-
+  * [#228](https://github.com/sebnitu/vrembem/pull/228) Add width and max-width variables to Drawer component
 
 ## v1.7.3 (2020-06-21)
 
 ### :bug: Bug Fix
 * `menu`, `vrembem`
-  * [#211](https://github.com/sebnitu/vrembem/pull/211) Remove relative positioning from menu items 
+  * [#211](https://github.com/sebnitu/vrembem/pull/211) Remove relative positioning from menu items
 
 ### :house: Refactor
 * `arrow`, `base`, `breadcrumb`, `button-group`, `button`, `card`, `checkbox`, `container`, `core`, `dialog`, `dismissible`, `drawer`, `dropdown`, `grid`, `icon-action`, `icon`, `input`, `level`, `media`, `menu`, `modal`, `notice`, `panel`, `radio`, `section`, `switch`, `table`, `tooltip`, `utility`, `vrembem`
-  * [#207](https://github.com/sebnitu/vrembem/pull/207) Update deprecated rollup plugins 
-
+  * [#207](https://github.com/sebnitu/vrembem/pull/207) Update deprecated rollup plugins
 
 ## v1.7.2 (2020-06-16)
 
 ### :tada: New Feature
 * `checkbox`, `core`, `dismissible`, `drawer`, `modal`, `vrembem`
-  * [#206](https://github.com/sebnitu/vrembem/pull/206) New drawer breakpoint API and custom events 
-
+  * [#206](https://github.com/sebnitu/vrembem/pull/206) New drawer breakpoint API and custom events
 
 ## v1.7.1 (2020-06-14)
 
 ### :house: Refactor
 * `grid`, `utility`
-  * [#201](https://github.com/sebnitu/vrembem/pull/201) Add readme docs 
-  * [6d959b6](https://github.com/sebnitu/vrembem/commit/6d959b629de5fec7c5cab87c56a4057b3cd33f3b) imp: remove redundant prefix vars from utility 
-  * [3739fb4](https://github.com/sebnitu/vrembem/commit/3739fb46d041d40460aa9b2d9794a29d8a96e81f) imp: add optional corner variants to radius utility and update docs 
+  * [#201](https://github.com/sebnitu/vrembem/pull/201) Add readme docs
+  * [6d959b6](https://github.com/sebnitu/vrembem/commit/6d959b629de5fec7c5cab87c56a4057b3cd33f3b) imp: remove redundant prefix vars from utility
+  * [3739fb4](https://github.com/sebnitu/vrembem/commit/3739fb46d041d40460aa9b2d9794a29d8a96e81f) imp: add optional corner variants to radius utility and update docs
 
 ### :books: Documentation
 * `grid`, `table`, `utility`, `vrembem`
-  * [#201](https://github.com/sebnitu/vrembem/pull/201) Add readme docs 
-
+  * [#201](https://github.com/sebnitu/vrembem/pull/201) Add readme docs
 
 ## v1.7.0 (2020-06-13)
 
 ### :fire: Breaking Changes
 * `dismissible`, `span`, `utility`, `vrembem`
-  * [#200](https://github.com/sebnitu/vrembem/pull/200) Convert span to a utility and remove span package 
+  * [#200](https://github.com/sebnitu/vrembem/pull/200) Convert span to a utility and remove span package
 * `base`, `dismissible`, `dropdown`, `menu`, `notice`, `span`, `utility`, `vrembem`
-  * [#199](https://github.com/sebnitu/vrembem/pull/199) Remove utility naming convention from utility classes 
+  * [#199](https://github.com/sebnitu/vrembem/pull/199) Remove utility naming convention from utility classes
 
 ### :house: Refactor
 * `dismissible`, `span`, `utility`, `vrembem`
-  * [#200](https://github.com/sebnitu/vrembem/pull/200) Convert span to a utility and remove span package 
+  * [#200](https://github.com/sebnitu/vrembem/pull/200) Convert span to a utility and remove span package
 * `base`, `dismissible`, `dropdown`, `menu`, `notice`, `span`, `utility`, `vrembem`
-  * [#199](https://github.com/sebnitu/vrembem/pull/199) Remove utility naming convention from utility classes 
-
+  * [#199](https://github.com/sebnitu/vrembem/pull/199) Remove utility naming convention from utility classes
 
 ## v1.6.0 (2020-06-12)
 
 ### :fire: Breaking Changes
 * `checkbox`, `dismissible`, `drawer`, `modal`, `vrembem`
-  * [#196](https://github.com/sebnitu/vrembem/pull/196) Add drawer and modal custom events 
+  * [#196](https://github.com/sebnitu/vrembem/pull/196) Add drawer and modal custom events
 
 ### :tada: New Feature
 * `checkbox`, `dismissible`, `drawer`, `modal`, `vrembem`
-  * [#196](https://github.com/sebnitu/vrembem/pull/196) Add drawer and modal custom events 
+  * [#196](https://github.com/sebnitu/vrembem/pull/196) Add drawer and modal custom events
 
 ### :bug: Bug Fix
 * `input`, `vrembem`
-  * [#195](https://github.com/sebnitu/vrembem/pull/195) fix: add appearance none to root input component 
-
+  * [#195](https://github.com/sebnitu/vrembem/pull/195) fix: add appearance none to root input component
 
 ## v1.5.4 (2020-06-10)
 
 ### :books: Documentation
 * Other
-  * [#194](https://github.com/sebnitu/vrembem/pull/194) Improve UX of docs drawer menu 
+  * [#194](https://github.com/sebnitu/vrembem/pull/194) Improve UX of docs drawer menu
 * `core`, `drawer`, `vrembem`
-  * [#191](https://github.com/sebnitu/vrembem/pull/191) Update documentation for drawer component 
+  * [#191](https://github.com/sebnitu/vrembem/pull/191) Update documentation for drawer component
 
 ### :bug: Bug Fix
 * `core`, `drawer`, `vrembem`
-  * [#189](https://github.com/sebnitu/vrembem/pull/189) Use the same variable name for breakpoints in both Sass and JS 
+  * [#189](https://github.com/sebnitu/vrembem/pull/189) Use the same variable name for breakpoints in both Sass and JS
 
 ### :house: Refactor
 * `table`, `vrembem`
-  * [#193](https://github.com/sebnitu/vrembem/pull/193) Make mobile-label styles less heavy 
-
+  * [#193](https://github.com/sebnitu/vrembem/pull/193) Make mobile-label styles less heavy
 
 ## v1.5.3 (2020-06-08)
 
 ### :books: Documentation
 * `arrow`, `base`, `breadcrumb`, `button-group`, `button`, `card`, `checkbox`, `container`, `core`, `dialog`, `dismissible`, `drawer`, `dropdown`, `grid`, `icon-action`, `icon`, `input`, `level`, `media`, `menu`, `modal`, `notice`, `panel`, `radio`, `section`, `span`, `switch`, `table`, `tooltip`, `utility`, `vrembem`
-  * [#185](https://github.com/sebnitu/vrembem/pull/185) Add links between readme and web documentation 
-
+  * [#185](https://github.com/sebnitu/vrembem/pull/185) Add links between readme and web documentation
 
 ## v1.5.2 (2020-06-07)
 
 ### :bug: Bug Fix
 * `vrembem`
-  * [#184](https://github.com/sebnitu/vrembem/pull/184) Fix repository directory value 
-
+  * [#184](https://github.com/sebnitu/vrembem/pull/184) Fix repository directory value
 
 ## v1.5.1 (2020-06-07)
 
 ### :books: Documentation
-* [#176](https://github.com/sebnitu/vrembem/pull/176) Add changelog 
+* [#176](https://github.com/sebnitu/vrembem/pull/176) Add changelog
 
 ### :tada: New Feature
 * `core`, `table`, `vrembem`
-  * [#177](https://github.com/sebnitu/vrembem/pull/177) Add responsive table modifier 
+  * [#177](https://github.com/sebnitu/vrembem/pull/177) Add responsive table modifier
 
 ### :house: Refactor
 * `button-group`, `button`, `core`, `grid`, `media`, `menu`, `span`, `table`, `utility`, `vrembem`
-  * [#182](https://github.com/sebnitu/vrembem/pull/182) Make component breakpoints override-able on a per component basis  
+  * [#182](https://github.com/sebnitu/vrembem/pull/182) Make component breakpoints override-able on a per component basis
 
 ### :house: Refactor
 * `core`
-  * [#181](https://github.com/sebnitu/vrembem/pull/181) Core functions to use built-in modules 
+  * [#181](https://github.com/sebnitu/vrembem/pull/181) Core functions to use built-in modules
 * `base`, `button-group`, `button`, `card`, `checkbox`, `core`, `grid`, `icon-action`, `media`, `menu`, `radio`, `section`, `span`, `switch`, `table`, `utility`, `vrembem`
-  * [#180](https://github.com/sebnitu/vrembem/pull/180) Use sass:map in core mixins 
-
+  * [#180](https://github.com/sebnitu/vrembem/pull/180) Use sass:map in core mixins
 
 ## v1.5.0 (2020-06-06)
 
 ### :tada: New Feature
 * `arrow`, `base`, `breadcrumb`, `button-group`, `button`, `card`, `checkbox`, `container`, `core`, `dialog`, `drawer`, `dropdown`, `grid`, `icon-action`, `icon`, `input`, `level`, `media`, `menu`, `modal`, `notice`, `panel`, `radio`, `section`, `span`, `switch`, `table`, `tooltip`, `utility`, `vrembem`
-  * [#173](https://github.com/sebnitu/vrembem/pull/173) Add custom prefix support to BEM class naming 
-
+  * [#173](https://github.com/sebnitu/vrembem/pull/173) Add custom prefix support to BEM class naming
 
 ## v1.4.0 (2020-06-01)
 
 ### :tada: New Feature
 * `button-group`, `vrembem`
-  * [#167](https://github.com/sebnitu/vrembem/pull/167) Add breakpoint modifiers to button-group component and more other improvements  
+  * [#167](https://github.com/sebnitu/vrembem/pull/167) Add breakpoint modifiers to button-group component and more other improvements
