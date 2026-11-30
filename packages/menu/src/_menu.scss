@@ -76,7 +76,7 @@
   }
 
   &.is-active {
-    color: tokens.get("menu", "active-foreground", tokens.get("foreground-accent"));
+    color: tokens.get("menu", "active-foreground", tokens.get("foreground-action"));
     background-color: tokens.get("menu", "active-background", transparent);
   }
 }

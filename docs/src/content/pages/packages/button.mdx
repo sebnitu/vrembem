@@ -67,7 +67,7 @@ Button uses design token CSS variables in a reference and fallback pattern. Vari
   "--vb-button-color": "var(--vb-foreground)",
   "--vb-button-color-contrast": "var(--vb-background)",
   "--vb-button-color-mix": "transparent",
-  "--vb-button-color-mix-percent": "4%",
+  "--vb-button-color-mix-percent": "6%",
 
   // Form control fallbacks
   "--vb-button-size": "var(--vb-form-control-size)",
@@ -158,9 +158,7 @@ When disabled using the `disabled` attribute, a button will inherit styles to vi
     <div class="flex">
       <button class="button" disabled>Button</button>
       <button class="button button--color-primary" disabled>Button</button>
-      <button class="button button--color-secondary" disabled>Button</button>
-      <button class="button button--color-neutral" disabled>Button</button>
-      <button class="button button--color-important" disabled>Button</button>
+      <button class="button button--color-danger" disabled>Button</button>
     </div>
   </Fragment>
   ```html
@@ -191,31 +189,23 @@ Modifiers for changing the look and feel of a button. These are usually done wit
   <div slot="output" class="spacing">
     <div class="flex">
       <button class="button button--color-primary">Button</button>
-      <button class="button button--color-secondary">Button</button>
-      <button class="button button--color-neutral">Button</button>
-      <button class="button button--color-important">Button</button>
+      <button class="button button--color-danger">Button</button>
     </div>
     <div class="flex">
       <button class="button button--color-primary is-loading">Button</button>
-      <button class="button button--color-secondary is-loading">Button</button>
-      <button class="button button--color-neutral is-loading">Button</button>
-      <button class="button button--color-important is-loading">Button</button>
+      <button class="button button--color-danger is-loading">Button</button>
     </div>
   </div>
   ```html
   <button class="button button--color-primary">Button</button>
-  <button class="button button--color-secondary">Button</button>
-  <button class="button button--color-neutral">Button</button>
-  <button class="button button--color-important">Button</button>
+  <button class="button button--color-danger">Button</button>
   ```
 </CodeExample>
 
 **Available variants**
 
 - `button--color-primary`
-- `button--color-secondary`
-- `button--color-neutral`
-- `button--color-important`
+- `button--color-danger`
 
 ## button--variant-[key]
 
@@ -226,16 +216,12 @@ Variant modifiers change the visual style of a button without affecting its colo
     <div class="flex">
       <button class="button button--variant-outline">Button</button>
       <button class="button button--variant-outline button--color-primary">Primary</button>
-      <button class="button button--variant-outline button--color-secondary">Secondary</button>
-      <button class="button button--variant-outline button--color-neutral">Neutral</button>
-      <button class="button button--variant-outline button--color-important">Important</button>
+      <button class="button button--variant-outline button--color-danger">Danger</button>
     </div>
     <div class="flex">
       <button class="button button--variant-solid">Button</button>
       <button class="button button--variant-solid button--color-primary">Primary</button>
-      <button class="button button--variant-solid button--color-secondary">Secondary</button>
-      <button class="button button--variant-solid button--color-neutral">Neutral</button>
-      <button class="button button--variant-solid button--color-important">Important</button>
+      <button class="button button--variant-solid button--color-danger">Danger</button>
     </div>
   </div>
   ```html
@@ -261,13 +247,7 @@ Adds styles that make icon-only buttons have equal padding. This will result in 
     <button class="button button--color-primary button--icon">
       <Icon name="heart" />
     </button>
-    <button class="button button--color-secondary button--icon">
-      <Icon name="heart" />
-    </button>
-    <button class="button button--color-neutral button--icon">
-      <Icon name="heart" />
-    </button>
-    <button class="button button--color-important button--icon">
+    <button class="button button--color-danger button--icon">
       <Icon name="heart" />
     </button>
   </div>

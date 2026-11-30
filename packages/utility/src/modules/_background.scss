@@ -49,12 +49,6 @@
       background-color: fun.maybe-important(tokens.get("palette", $name));
     }
 
-    @if tokens.has("core", "themes", "light", "#{$name}-background") {
-      #{fun.selector("background", $name, "auto")} {
-        background-color: fun.maybe-important(tokens.get("#{$name}-background"));
-      }
-    }
-
     @each $key in map.keys(config.get("palette-variants")) {
       #{fun.selector("background", $name, $key)} {
         background-color: fun.maybe-important(tokens.get("palette", $name, $key));

@@ -26,12 +26,8 @@
     color: fun.maybe-important(tokens.get("foreground-subtle"));
   }
 
-  #{fun.selector("foreground", "accent")} {
-    color: fun.maybe-important(tokens.get("foreground-accent"));
-  }
-
-  #{fun.selector("foreground", "accent-alt")} {
-    color: fun.maybe-important(tokens.get("foreground-accent-alt"));
+  #{fun.selector("foreground", "action")} {
+    color: fun.maybe-important(tokens.get("foreground-action"));
   }
 
   // Palette CSS variable output
@@ -39,12 +35,6 @@
   @each $name in map.keys(config.get("palette")) {
     #{fun.selector("foreground", $name)} {
       color: fun.maybe-important(tokens.get("palette", $name));
-    }
-
-    @if tokens.has("core", "themes", "light", "#{$name}-foreground") {
-      #{fun.selector("foreground", $name, "auto")} {
-        color: fun.maybe-important(tokens.get("#{$name}-foreground"));
-      }
     }
 
     @each $key in map.keys(config.get("palette-variants")) {

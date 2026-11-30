@@ -12,6 +12,6 @@
 }
 
 .box-alt {
-  color: tokens.get("secondary-foreground");
-  background: tokens.get("secondary-background");
+  color: tokens.get("foreground");
+  background: light-dark(tokens.get("palette", "blue", "75"), tokens.get("palette", "blue", "600"));
 }

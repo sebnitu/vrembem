@@ -27,13 +27,11 @@
 @include tokens.set("core", (
   "forest": tokens.get("palette-remap", (
     "neutral": "pale-green",
-    "primary": "warm-green",
-    "secondary": "orange"
+    "primary": "warm-green"
   )),
   "ocean": tokens.get("palette-remap", (
     "neutral": "pale-blue",
-    "primary": "blue",
-    "secondary": "purple"
+    "primary": "blue"
   )),
 ));
 
