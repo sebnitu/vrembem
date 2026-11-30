@@ -65,4 +65,4 @@ npx lerna publish --canary --preid next --dist-tag next
 
 ## Changelog labels
 
-Changelog entries are grouped by the labels on merged PRs (see the tags table in [CHANGELOG.md](./CHANGELOG.md) and `lerna.json`). PRs without a label (and commits made directly to a branch) are not included, so label PRs before releasing.
+Changelog entries are grouped by the labels on merged PRs (see the tags table in [CHANGELOG.md](./CHANGELOG.md) and `lerna.json`). PRs without a label (and commits made directly to a branch) are not included, so label PRs before releasing. The `Labels` workflow fails PRs into `next` and `main` that are missing a `PR: *` label (or `dep` for dependency updates).
