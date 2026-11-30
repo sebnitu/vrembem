@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "vite",
     "build": "lerna run build --stream",
+    "changelog": "node scripts/changelog.mjs",
     "clean": "lerna run clean --stream",
     "docs": "npm run dev -w docs",
     "fix": "npm-run-all fix:styles fix:scripts",

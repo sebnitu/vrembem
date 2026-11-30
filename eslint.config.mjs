@@ -30,7 +30,7 @@ export default [
   },
   {
     name: "vb/config",
-    files: ["**/*.config.js", "**/*.config.mjs"],
+    files: ["**/*.config.js", "**/*.config.mjs", "scripts/**/*.mjs"],
     languageOptions: {
       globals: {
         ...globals.node

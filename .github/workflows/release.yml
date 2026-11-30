@@ -20,6 +20,19 @@ jobs:
         with:
           node-version: 24.19.0
 
+      # Fail before publishing if the changelog is missing this version
+      - name: Extract release notes
+        run: |
+          awk -v tag="$GITHUB_REF_NAME" '
+            $0 ~ "^## " tag "( |$)" { found = 1; next }
+            found && /^## v/ { exit }
+            found { print }
+          ' CHANGELOG.md > "$RUNNER_TEMP/release-notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/release-notes.md"; then
+            echo "::error::No entry found for $GITHUB_REF_NAME in CHANGELOG.md. Add it before tagging."
+            exit 1
+          fi
+
       - name: Setup
         run: npm ci
 
@@ -40,15 +53,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # Extract this version's section from CHANGELOG.md
-          awk -v tag="$GITHUB_REF_NAME" '
-            $0 ~ "^## " tag "( |$)" { found = 1; next }
-            found && /^## v/ { exit }
-            found { print }
-          ' CHANGELOG.md > release-notes.md
           gh release create "$GITHUB_REF_NAME" \
             --title "$GITHUB_REF_NAME" \
-            --notes-file release-notes.md \
+            --notes-file "$RUNNER_TEMP/release-notes.md" \
             --verify-tag
 
   sync:
