@@ -11,7 +11,7 @@ Vrembem is released monthly from the `next` branch.
 
 1. Open a PR from `next` into `main` and merge it with a merge commit (no squash). Include the version in the PR title (for example `Release v7.0.0`) and the `Release Preview` workflow will comment the draft changelog entry on the PR so you can review it before merging.
 
-2. Run the **Prepare Release** workflow ([Actions → Prepare Release → Run workflow](https://github.com/sebnitu/vrembem/actions/workflows/prepare-release.yml)) from `main` with the version (for example `7.0.0`).
+2. Run the **Prepare Release** workflow ([Actions → Prepare Release → Run workflow](https://github.com/sebnitu/vrembem/actions/workflows/prepare-release.yml)) from `main`. The version is read from the title of the merged release PR, so leave the **version** input blank. Enter one only for a release without a release PR, such as a hotfix (a version that conflicts with an unreleased release PR title fails the run).
 
    It is a dry run by default, so run it once to confirm the checks pass and preview the changelog entry, then run it again with **dry-run** unchecked. Check **force-publish** to bump all packages instead of only the ones with changes.
 

@@ -7,8 +7,8 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Version to release (for example 7.1.0 or 7.1.0-beta.0)
-        required: true
+        description: Leave blank to use the version in the title of the last merged release PR (for example 7.1.0)
+        required: false
         type: string
       dry-run:
         description: Run the checks and preview the changelog without releasing
@@ -32,6 +32,7 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
+      pull-requests: read
     steps:
       # Pushes made with GITHUB_TOKEN don't trigger other workflows, so the
       # deploy key is used to push the tag that starts the Release workflow.
@@ -45,6 +46,36 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24.19.0
+
+      # The release PR title (next into main) is the source of truth for the
+      # version. A PR whose tag already exists was released, so it is ignored
+      # to allow hotfix releases with an explicit version.
+      - name: Resolve version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          title=$(gh pr list --base main --head next --state merged --limit 1 --json title --jq '.[0].title // ""')
+          pr_version=$(echo "$title" | grep -Eo 'v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.]+)?' | head -n 1 | sed 's/^v//' || true)
+          if [ -n "$pr_version" ] && git rev-parse -q --verify "refs/tags/v$pr_version" > /dev/null; then
+            pr_version=""
+          fi
+
+          input_version="${INPUT_VERSION#v}"
+          if [ -n "$input_version" ] && [ -n "$pr_version" ] && [ "$input_version" != "$pr_version" ]; then
+            echo "::error::Input version $input_version doesn't match $pr_version from the release PR title \"$title\". Fix the input or the PR title, or leave the input blank."
+            exit 1
+          fi
+
+          version="${input_version:-$pr_version}"
+          if [ -z "$version" ]; then
+            echo "::error::No version found. Enter one, or include it in the title of the merged release PR (for example \"Release v7.1.0\")."
+            exit 1
+          fi
+
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Releasing **v$version**" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Setup
         run: npm ci
@@ -66,7 +97,7 @@ jobs:
       - name: Prepare release
         env:
           GITHUB_AUTH: ${{ github.token }}
-          VERSION: ${{ inputs.version }}
+          VERSION: ${{ steps.version.outputs.version }}
           DRY_RUN: ${{ inputs.dry-run }}
           FORCE_PUBLISH: ${{ inputs.force-publish }}
         run: |
