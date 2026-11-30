@@ -9,7 +9,8 @@ Vrembem is released monthly from the `next` branch.
 
 ## Monthly release
 
-1. Open a PR from `next` into `main` and merge it with a merge commit (no squash).
+1. Open a PR from `next` into `main` and merge it with a merge commit (no squash). Include the version in the PR title (for example `Release v7.0.0`) and the `Release Preview` workflow will comment the draft changelog entry on the PR so you can review it before merging.
+
 2. Check out and update `main`:
 
    ```sh
