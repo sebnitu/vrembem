@@ -1,0 +1,76 @@
+name: Prepare Release
+
+# Run after merging the release PR (next into main). Adds the changelog entry,
+# bumps the version and pushes the release commit and tag, which triggers the
+# Release workflow to publish. See RELEASING.md.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to release (for example 7.1.0 or 7.1.0-beta.0)
+        required: true
+        type: string
+      dry-run:
+        description: Run the checks and preview the changelog without releasing
+        type: boolean
+        default: true
+      force-publish:
+        description: Bump all packages, not only the ones with changes
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      # Pushes made with GITHUB_TOKEN don't trigger other workflows, so the
+      # deploy key is used to push the tag that starts the Release workflow.
+      # It needs write access and must be a bypass actor on the main ruleset.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          fetch-depth: 0
+          ssh-key: ${{ secrets.SYNC_DEPLOY_KEY }}
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24.19.0
+
+      - name: Setup
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm run test
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Prepare release
+        env:
+          GITHUB_AUTH: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          DRY_RUN: ${{ inputs.dry-run }}
+          FORCE_PUBLISH: ${{ inputs.force-publish }}
+        run: |
+          args=("$VERSION")
+          [ "$DRY_RUN" = "true" ] && args+=(--dry-run)
+          [ "$FORCE_PUBLISH" = "true" ] && args+=(--force-publish)
+          npm run release -- "${args[@]}"

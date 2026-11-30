@@ -40,7 +40,7 @@ jobs:
             if [ -z "$version" ]; then
               echo "⚠️ Add the version to the PR title (for example \`Release v7.0.0\`) to generate a changelog preview."
             elif entry=$(npm run --silent changelog -- "$version" --dry-run 2>&1); then
-              echo "Draft \`CHANGELOG.md\` entry for **$version**. Run \`npm run changelog -- $version --commit\` on \`main\` after merging."
+              echo "Draft \`CHANGELOG.md\` entry for **$version**. After merging, run the **Prepare Release** workflow with version \`${version#v}\` to add it and publish."
               echo
               echo "$entry"
             else

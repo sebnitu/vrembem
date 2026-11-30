@@ -11,33 +11,15 @@ Vrembem is released monthly from the `next` branch.
 
 1. Open a PR from `next` into `main` and merge it with a merge commit (no squash). Include the version in the PR title (for example `Release v7.0.0`) and the `Release Preview` workflow will comment the draft changelog entry on the PR so you can review it before merging.
 
-2. Check out and update `main`:
+2. Run the **Prepare Release** workflow ([Actions → Prepare Release → Run workflow](https://github.com/sebnitu/vrembem/actions/workflows/prepare-release.yml)) from `main` with the version (for example `7.0.0`).
 
-   ```sh
-   git checkout main && git pull
-   ```
+   It is a dry run by default, so run it once to confirm the checks pass and preview the changelog entry, then run it again with **dry-run** unchecked. Check **force-publish** to bump all packages instead of only the ones with changes.
 
-3. Verify the build, lint and tests pass:
+   The workflow builds, lints and tests `main`, then runs `npm run release`, which:
 
-   ```sh
-   npm run sink
-   ```
-
-4. Add the new version to `CHANGELOG.md` and commit it:
-
-   ```sh
-   npm run changelog -- <version> --commit
-   ```
-
-   The script runs `lerna-changelog`, formats the output to match the existing entries and inserts it above the latest release. Use `--dry-run` to preview the entry without changing `CHANGELOG.md`, or omit `--commit` to review the changes before committing them yourself. Authentication uses `GITHUB_AUTH` if set, otherwise the GitHub CLI token (`gh auth token`). If you see "Bad credentials", unset or update a stale `GITHUB_AUTH` ([create a token](https://github.com/settings/tokens)).
-
-5. Bump the version, tag and push:
-
-   ```sh
-   npx lerna version
-   ```
-
-   Use `--force-publish` to force a bump on all packages. This is only allowed on `main` and pushes the version commit and tag.
+   - Checks that you are on an up to date `main`, the tag doesn't exist yet and the version is higher than the current one
+   - Adds the new version to `CHANGELOG.md` and commits it (`npm run changelog`)
+   - Bumps the version, tags and pushes using `lerna version <version> --yes`
 
 Pushing the tag triggers `.github/workflows/release.yml`, which:
 
@@ -50,6 +32,25 @@ If the sync job fails (merge conflict), sync manually:
 ```sh
 git checkout next && git merge main && git push
 ```
+
+## Releasing locally
+
+The workflow is the preferred path, but the same script can run locally as a fallback (requires push access to `main`, or a bypass of its ruleset):
+
+```sh
+git checkout main && git pull
+npm run sink
+npm run release -- <version> --dry-run
+npm run release -- <version>
+```
+
+`npm run release` accepts `--dry-run` and `--force-publish`. To only add the changelog entry, run `npm run changelog -- <version>` (also supports `--dry-run` and `--commit`). Authentication uses `GITHUB_AUTH` if set, otherwise the GitHub CLI token (`gh auth token`). If you see "Bad credentials", unset or update a stale `GITHUB_AUTH` ([create a token](https://github.com/settings/tokens)).
+
+If the script fails after the changelog commit, discard it with `git reset --hard origin/main` before trying again.
+
+## Release setup
+
+The Prepare Release workflow pushes with the `SYNC_DEPLOY_KEY` deploy key rather than `GITHUB_TOKEN`, because pushes made with `GITHUB_TOKEN` don't trigger the tag-based Release workflow. The key must have write access and be a bypass actor on the rulesets for both `main` and `next`.
 
 ## Prerelease from next (optional)
 
