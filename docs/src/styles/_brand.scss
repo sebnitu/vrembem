@@ -13,7 +13,7 @@
 }
 
 .brand__icon {
-  color: tokens.get("palette", "primary");
+  color: tokens.get("primary");
 }
 
 .brand__name {
@@ -27,7 +27,7 @@
 .brand:hover,
 .brand:focus {
   .brand__version {
-    color: tokens.get("foreground-accent");
+    color: tokens.get("foreground-action");
   }
 }
 

@@ -10,6 +10,8 @@ import Icon from "@/components/Icon.astro";
 import ReferenceBar from "@/components/ReferenceBar.astro";
 import ReferenceCard from "@/components/ReferenceCard.astro";
 import ReferenceTable from "@/components/ReferenceTable.astro";
+import { parseConfig } from "@/modules/parseConfig";
+import configSource from "@vrembem/utility/_config.scss?raw";
 
 export const UtilityProps = {
   filter: false,
@@ -18,136 +20,72 @@ export const UtilityProps = {
   valueLabel: "Styles"
 };
 
-```sh
-npm install @vrembem/utility
-```
+export const range = [50, 75, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
 
-<CodeExample lang="scss">
-  ```scss
-  @use "@vrembem/utility";
-  ```
+export const palette = ["neutral", "green", "blue", "purple", "red", "orange", "yellow", "primary", "danger"];
+
+export const background = ((palette, range) => {
+  return palette.reduce((acc, pal) => {
+    acc[`background-${pal}`] = `background-color: var(--vb-${pal});`
+    range.forEach(val => {
+      acc[`background-${pal}-${val}`] = `background-color: var(--vb-${pal}-${val});`;
+    });
+    return acc;
+  }, {});
+})(palette, range);
+
+export const foreground = (() => {
+  return palette.reduce((acc, pal) => {
+    acc[`foreground-${pal}`] = `color: var(--vb-${pal});`
+    range.forEach(val => {
+      acc[`foreground-${pal}-${val}`] = `color: var(--vb-${pal}-${val});`;
+    });
+    return acc;
+  }, {});
+})(palette, range);
+
+<CodeExample tabs tabsSyncKey="config-import" tabsLabel="Select your preferred import method">
+  <TabsPanel label="Package">
+    ```sh
+    npm install @vrembem/utility
+    ```
+  </TabsPanel>
+  <TabsPanel label="Library">
+    ```sh
+    npm install vrembem
+    ```
+  </TabsPanel>
+</CodeExample>
+
+<CodeExample tabs tabsSyncKey="entry" tabsLabel="Select your preferred entry">
+  <TabsPanel label="SCSS">
+    ```scss
+    @use "@vrembem/utility";
+    ```
+  </TabsPanel>
+  <TabsPanel label="CSS">
+    ```css
+    @import "@vrembem/utility";
+    ```
+  </TabsPanel>
 </CodeExample>
 
 ## Options
 
 Utility comes with the following Sass configuration options that can be set using either the [config module](/packages/core/config#using-config-module) or [Sass `with` clause](/packages/core/config#using-with-clause) methods.
 
-<CodeExample lang="scss" expandable>
-```scss
-@use "@vrembem/utility" with (
-  $config: (
-    // Controls whether module styles are output. This can be overridden on a per 
-    // module basis using the `utility-output-exceptions` config option.
-    // @type boolean
-    "output": true,
+export const config = parseConfig(configSource, "utility");
 
-    // Modules to exclude from the output rule set in `utility-output`
-    // @type list
-    "output-exceptions": (),
-
-    // A map containing module names as keys and their preferred class selectors
-    // @type map
-    "classes": (),
-
-    // A prefix to apply to utility class selectors. Provided value is 
-    // automatically suffixed with a "-" character when applied.
-    // @type string
-    "prefix": "",
-
-    // Whether or not utility styles should be output with the !important flag
-    // @type boolean
-    "important": false,
-
-    // A map of border-radius utilities to output
-    // @type map
-    "border-radius": (
-      "": tokens.get("border-radius"),
-      "lg": tokens.get("border-radius-lg"),
-      "circle": tokens.get("border-radius-circle"),
-      "square": 0
-    ),
-
-    // A list of display value properties to output
-    // @type list
-    "display": (
-      "breakpoints": true,
-      "inline": inline,
-      "flex": flex,
-      "inline-flex": inline-flex,
-      "grid": grid,
-      "inline-grid": inline-grid,
-      "block": block,
-      "inline-block": inline-block,
-      "none": none
-    ),
-
-    // A spacing scale used to output margin, padding, and spacing utilities
-    // @type map
-    "spacing": (
-      "0": 0,
-      "xs": tokens.get("spacing-xs"),
-      "sm": tokens.get("spacing-sm"),
-      "": tokens.get("spacing"),
-      "lg": tokens.get("spacing-lg"),
-      "xl": tokens.get("spacing-xl")
-    ),
-
-    // A spacing scale used to output em based spacing utilities
-    // @type map
-    "em-spacing": (
-      "xs": tokens.get("em-spacing-xs"),
-      "sm": tokens.get("em-spacing-sm"),
-      "": tokens.get("em-spacing"),
-      "lg": tokens.get("em-spacing-lg"),
-      "xl": tokens.get("em-spacing-xl")
-    ),
-
-    // A map of gap utilities to output
-    // @type map
-    "gap": (
-      "0": 0,
-      "xs": tokens.get("spacing-xs"),
-      "sm": tokens.get("spacing-sm"),
-      "": tokens.get("spacing"),
-      "lg": tokens.get("spacing-lg"),
-      "xl": tokens.get("spacing-xl")
-    ),
-
-    // A map of max-width utilities to output
-    // @type map
-    "max-width": (
-      "none": none,
-      "xs": 45rem,
-      "sm": 60rem,
-      "": 70rem,
-      "lg": 80rem,
-      "xl": 90rem,
-      "full": 100%
-    ),
-
-    // A map of font-weight keys and values to output
-    // @type map
-    "font-weight": (
-      "thin": 100,
-      "extra-light": 200,
-      "light": 300,
-      "regular": 400,
-      "medium": 500,
-      "semi-bold": 600,
-      "bold": 700,
-      "extra-bold": 800,
-      "black": 900,
-      "lighter": lighter,
-      "bolder": bolder
-    ),
-
-    // The range of flex-grow and flex-shrink utilities to output
-    // @type number
-    "flex-range": 6
-  )
-);
-```
-</CodeExample>
+<CodeExample
+  lang="scss"
+  expandable
+  tabsSyncKey="config-import"
+  tabsLabel="Select your preferred import method"
+  tabs={[
+    { label: "Package", code: config.package },
+    { label: "Library", code: config.library }
+  ]}
+/>
 
 ## Output
 
@@ -248,22 +186,10 @@ Below is a list of each utility module, their available variants and intended us
 
 Utilities for setting the background-color property of an element. Variants are built from both the core `palette` as well as the `palette-variants` configuration options.
 
-export const background = (() => {
-  const range = [50, 75, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
-  const palette = ["primary", "secondary", "neutral", "important"];
-  return palette.reduce((acc, pal) => {
-    acc[`background-${pal}`] = `background-color: var(--vb-${pal});`
-    acc[`background-${pal}-auto`] = `background-color: var(--vb-${pal}-background);`
-    range.forEach(val => {
-      acc[`background-${pal}-${val}`] = `background-color: var(--vb-${pal}-${val});`;
-    });
-    return acc;
-  }, {});
-})();
-
 <ReferenceTable 
   id="background-color" 
   {...UtilityProps}
+  filter={true}
   data={{
   // Miscellaneous
   "background-black": "background-color: black;",
@@ -283,13 +209,13 @@ export const background = (() => {
   <Fragment slot="output">
     <div class="flex gap">
       <button class="button foreground-white background-primary">Button 1</button>
-      <button class="button foreground-black background-secondary-100">Button 2</button>
+      <button class="button foreground-black background-neutral-100">Button 2</button>
       <button class="button foreground-white background-neutral-600">Button 3</button>
     </div>
   </Fragment>
 ```html
 <button class="background-primary ...">Button 1</button>
-<button class="background-secondary-100 ...">Button 2</button>
+<button class="background-neutral-100 ...">Button 2</button>
 <button class="background-neutral-600 ...">Button 3</button>
 ```
 </CodeExample>
@@ -307,22 +233,10 @@ The background utility module also includes options for setting the background-c
 
 Utilities for setting the color property of an element. Variants are built from both the core `palette` as well as the `palette-variants` configuration options.
 
-export const foreground = (() => {
-  const range = [50, 75, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
-  const palette = ["primary", "secondary", "neutral", "important"];
-  return palette.reduce((acc, pal) => {
-    acc[`foreground-${pal}`] = `color: var(--vb-${pal});`
-    acc[`foreground-${pal}-auto`] = `color: var(--vb-${pal}-foreground);`
-    range.forEach(val => {
-      acc[`foreground-${pal}-${val}`] = `color: var(--vb-${pal}-${val});`;
-    });
-    return acc;
-  }, {});
-})();
-
 <ReferenceTable 
   id="foreground-color"
   {...UtilityProps}
+  filter={true}
   data={{
   // Miscellaneous
   "foreground-black": "color: black;",
@@ -332,8 +246,7 @@ export const foreground = (() => {
   // Theme utilities
   "foreground": "color: var(--vb-foreground);",
   "foreground-subtle": "color: var(--vb-foreground-subtle);",
-  "foreground-accent": "color: var(--vb-foreground-accent);",
-  "foreground-accent-alt": "color: var(--vb-foreground-accent-alt);",
+  "foreground-action": "color: var(--vb-foreground-action);",
 
   // Palette utilities
   ...foreground
@@ -343,16 +256,14 @@ export const foreground = (() => {
   <Fragment slot="output">
     <div class="flex gap">
       <button class="button border-color-current foreground-primary">Button 1</button>
-      <button class="button border-color-current foreground-secondary">Button 2</button>
-      <button class="button border-color-current foreground-neutral">Button 3</button>
-      <button class="button border-color-current foreground-important">Button 4</button>
+      <button class="button border-color-current foreground-neutral">Button 2</button>
+      <button class="button border-color-current foreground-danger">Button 3</button>
     </div>
   </Fragment>
 ```html
 <button class="foreground-primary ...">Button 1</button>
-<button class="foreground-secondary ...">Button 2</button>
-<button class="foreground-neutral ...">Button 3</button>
-<button class="foreground-important ...">Button 4</button>
+<button class="foreground-neutral ...">Button 2</button>
+<button class="foreground-danger ...">Button 3</button>
 ```
 </CodeExample>
 
@@ -373,8 +284,8 @@ Utilities for setting the border property with optional sides variants of an ele
   "border-left-none": "border-left: 0;",
   "border-right-none": "border-right: 0;",
 
-  "border-color-dark": "border-color: var(--vb-border-color-dark);",
-  "border-color-darker": "border-color: var(--vb-border-color-darker);",
+  "border-color-strong": "border-color: var(--vb-border-color-strong);",
+  "border-color-stronger": "border-color: var(--vb-border-color-stronger);",
   "border-color-transparent": "border-color: transparent;",
   "border-color-current": "border-color: currentcolor;",
 
@@ -533,7 +444,7 @@ Display utilities also come with breakpoint modifiers. These can be used by pref
       <p>This is only visible for mobile users</p>
     </div>
   </div>
-  <div class="notice notice--color-secondary display-none md:display-block">
+  <div class="notice notice--color-primary display-none md:display-block">
     <div class="flex gap align-items-center">
       <Icon name="monitor" />
       <p>This is only visible for desktop users</p>

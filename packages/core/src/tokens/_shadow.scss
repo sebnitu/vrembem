@@ -10,9 +10,9 @@
     ),
     "dark": (
       "type": "mode",
-      "shadow-color": tokens.get("palette", "neutral", "950", $a: 80%),
-      "box-shadow-outline-color": tokens.get("palette", "neutral", "50", $a: 8%),
-      "drop-shadow-outline-color": tokens.get("palette", "neutral", "50", $a: 32%)
+      "shadow-color": color-mix(in oklch, black 8%, transparent),
+      "box-shadow-outline-color": color-mix(in oklch, black 16%, transparent),
+      "drop-shadow-outline-color": color-mix(in oklch, black 32%, transparent)
     )
   )
 );

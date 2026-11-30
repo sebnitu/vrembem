@@ -46,18 +46,19 @@
 
         // Build the variant markup
         this.innerHTML = `
-          <div class="background-${color}-50"></div>
-          <div class="background-${color}-75"></div>
-          <div class="background-${color}-100"></div>
-          <div class="background-${color}-200"></div>
-          <div class="background-${color}-300"></div>
-          <div class="background-${color}-400"></div>
-          <div class="background-${color}-500"></div>
-          <div class="background-${color}-600"></div>
-          <div class="background-${color}-700"></div>
-          <div class="background-${color}-800"></div>
-          <div class="background-${color}-900"></div>
+          <div class="background-${color}"></div>
           <div class="background-${color}-950"></div>
+          <div class="background-${color}-900"></div>
+          <div class="background-${color}-800"></div>
+          <div class="background-${color}-700"></div>
+          <div class="background-${color}-600"></div>
+          <div class="background-${color}-500"></div>
+          <div class="background-${color}-400"></div>
+          <div class="background-${color}-300"></div>
+          <div class="background-${color}-200"></div>
+          <div class="background-${color}-100"></div>
+          <div class="background-${color}-75"></div>
+          <div class="background-${color}-50"></div>
         `;
       }
     });
@@ -65,10 +66,11 @@
     customElements.define("vb-swatch-content", class extends HTMLElement {
       connectedCallback() {
         this.innerHTML = `
-          <p class="foreground">foreground</p>
-          <p class="foreground-subtle">foreground-subtle</p>
-          <p class="foreground-accent">foreground-accent</p>
-          <p class="foreground-accent-alt">foreground-accent-alt</p>
+          <div class="foreground">
+            <p>foreground</p>
+            <p class="foreground-subtle">foreground-subtle</p>
+            <p class="foreground-action">foreground-action</p>
+          </div>
         `;
       }
     });
@@ -128,11 +130,23 @@
   <section class="padding-lg">
     <div class="margin-auto max-width-xs spacing">
 
-      <vb-palette-variants color="primary"></vb-palette-variants>
-      <vb-palette-variants color="secondary"></vb-palette-variants>
-      <vb-palette-variants color="neutral"></vb-palette-variants>
-      <vb-palette-variants color="important"></vb-palette-variants>
+      <h2>Palette Tokens</h2>
 
+      <vb-palette-variants color="neutral"></vb-palette-variants>
+      <vb-palette-variants color="green"></vb-palette-variants>
+      <vb-palette-variants color="blue"></vb-palette-variants>
+      <vb-palette-variants color="purple"></vb-palette-variants>
+      <vb-palette-variants color="red"></vb-palette-variants>
+      <vb-palette-variants color="orange"></vb-palette-variants>
+      <vb-palette-variants color="yellow"></vb-palette-variants>
+
+      <h2>Semantic Tokens</h2>
+
+      <vb-palette-variants color="primary"></vb-palette-variants>
+      <vb-palette-variants color="danger"></vb-palette-variants>
+
+      <h2>Token Usage</h2>
+      
       <div class="grid grid--cols-2 grid--gap-0">
         <div data-mode="light">
           <div class="padding-lg background">
@@ -163,9 +177,7 @@
       </div>
 
       <vb-palette-theme color="primary"></vb-palette-theme>
-      <vb-palette-theme color="secondary"></vb-palette-theme>
-      <vb-palette-theme color="neutral"></vb-palette-theme>
-      <vb-palette-theme color="important"></vb-palette-theme>
+      <vb-palette-theme color="danger"></vb-palette-theme>
 
     </div>
   </section>

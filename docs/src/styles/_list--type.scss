@@ -26,11 +26,11 @@
 }
 
 .list--type-pros li::before {
-  background-color: tokens.get("palette", "primary");
+  background-color: tokens.get("primary");
   mask-image: url("/src/assets/icons/check-bold.svg");
 }
 
 .list--type-cons li::before {
-  background-color: tokens.get("palette", "important");
+  background-color: tokens.get("danger");
   mask-image: url("/src/assets/icons/x-bold.svg");
 }

@@ -1,0 +1,26 @@
+name: Labels
+
+on:
+  pull_request:
+    branches: [next, main]
+    types: [opened, reopened, synchronize, labeled, unlabeled]
+
+permissions: {}
+
+jobs:
+  changelog-label:
+    # The release PR (next into main) doesn't need a changelog label
+    if: github.head_ref != 'next'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require a changelog label
+        env:
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, '|') }}
+        run: |
+          # `PR: *` labels are used by lerna-changelog (see lerna.json) and `dep` is for dependency updates
+          if echo "$LABELS" | tr '|' '\n' | grep -Eq '^(PR: .+|dep)$'; then
+            echo "Found changelog label: $LABELS"
+          else
+            echo "::error::Add a changelog label (PR: breaking, feat, fix, refactor, test, docs or chore) so this PR is included in the changelog. Dependency updates use the dep label."
+            exit 1
+          fi

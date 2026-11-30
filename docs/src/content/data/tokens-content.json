@@ -10,8 +10,8 @@
   "--vb-headings-font-weight": "var(--vb-font-weight-semi-bold)",
   "--vb-headings-line-height": "inherit",
 
-  "--vb-link-foreground": "var(--vb-foreground-accent)",
-  "--vb-link-foreground-hover": "light-dark(oklch(from var(--vb-foreground-accent) calc(l - 0.1) c h), var(--vb-foreground-accent) calc(l + 0.1) c h)))",
+  "--vb-link-foreground": "var(--vb-foreground-action)",
+  "--vb-link-foreground-hover": "light-dark(oklch(from var(--vb-foreground-action) calc(l - 0.1) c h), var(--vb-foreground-action) calc(l + 0.1) c h)))",
   "--vb-link-decoration": "underline",
   "--vb-link-decoration-hover": "none",
   "--vb-link-decoration-thickness": "1px",
@@ -23,7 +23,7 @@
   "--vb-list-spacing": "var(--vb-spacing-sm)",
 
   "--vb-code-background": "color-mix(in oklch, currentcolor 10%, transparent)",
-  "--vb-code-foreground": "var(--vb-foreground-accent-alt)",
+  "--vb-code-foreground": "inherit",
   "--vb-code-border": "var(--vb-border)",
   "--vb-code-border-radius": "var(--vb-border-radius)",
   "--vb-code-font-size": "var(--vb-font-size-sm)",

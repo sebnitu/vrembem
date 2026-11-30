@@ -22,7 +22,7 @@ vb-popover {
   font-size: tokens.get("popover", "font-size", inherit);
   line-height: tokens.get("popover", "line-height", inherit);
   color: tokens.get("popover", "foreground", tokens.get("foreground"));
-  background: tokens.get("popover", "background", tokens.get("background"));
+  background: tokens.get("popover", "background", light-dark(tokens.get("background"), tokens.get("background-shift")));
   background-clip: padding-box;
   box-shadow: tokens.get("popover", "box-shadow", tokens.get("box-shadow-md"));
   transition-timing-function: tokens.get("popover", "transition-timing-function", tokens.get("transition-timing-function"));

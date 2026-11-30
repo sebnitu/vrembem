@@ -20,7 +20,7 @@
   transition-duration: tokens.get("form-control-transition-duration");
   transition-property: tokens.get("form-control-transition-property");
 
-  @if $component == "input" {
+  @if $component == "input" or $component == "select" {
     padding: tokens.get($component, "padding", tokens.get("form-control-padding-y"));
   } @else {
     padding: tokens.get($component, "padding-y", tokens.get("form-control-padding-y")) tokens.get($component, "padding-x", tokens.get("form-control-padding-x"));
@@ -75,14 +75,14 @@
   &:user-invalid,
   &[aria-invalid="true"],
   &.is-invalid {
-    @include tokens.override($component, "accent", tokens.get("palette", "important"));
+    @include tokens.override($component, "accent", tokens.get("palette", "danger"));
 
     @if $component == "input" or $component == "select" {
-      @include tokens.override($component, "border-color", tokens.get("palette", "important"));
+      @include tokens.override($component, "border-color", tokens.get("palette", "danger"));
     }
 
     @if $component == "checkbox" or $component == "radio" or $component == "switch" {
-      @include tokens.override($component, "color", tokens.get("palette", "important"));
+      @include tokens.override($component, "color", tokens.get("palette", "danger"));
     }
   }
 }

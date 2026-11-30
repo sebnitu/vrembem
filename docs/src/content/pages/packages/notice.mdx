@@ -10,21 +10,37 @@ import ReferenceTable from "@/components/ReferenceTable.astro";
 import Icon from "@/components/Icon.astro";
 import ResetExampleButton from "@/components/ResetExampleButton.astro";
 
-```sh
-npm install @vrembem/notice
-```
+<CodeExample tabs tabsSyncKey="config-import" tabsLabel="Select your preferred import method">
+  <TabsPanel label="Package">
+    ```sh
+    npm install @vrembem/notice
+    ```
+  </TabsPanel>
+  <TabsPanel label="Library">
+    ```sh
+    npm install vrembem
+    ```
+  </TabsPanel>
+</CodeExample>
 
-<CodeExample lang="scss">
-  ```scss
-  @use "@vrembem/notice";
-  ```
+<CodeExample tabs tabsSyncKey="entry" tabsLabel="Select your preferred entry">
+  <TabsPanel label="SCSS">
+    ```scss
+    @use "@vrembem/notice";
+    ```
+  </TabsPanel>
+  <TabsPanel label="CSS">
+    ```css
+    @import "@vrembem/notice";
+    ```
+  </TabsPanel>
 </CodeExample>
 
 ## Options
 
 Notice uses design token CSS variables in a reference and fallback pattern. Variables are referenced in the component's styles but are not directly defined; instead, they are provided with sensible fallbacks.
 
-### Design tokens
+### Tokens
 
 Notice uses design token CSS variables in a reference and fallback pattern. Variables are referenced in the component's styles but are not directly defined; instead, they are provided with sensible fallbacks.
 
@@ -81,7 +97,7 @@ For cases where a notice message should be displayed alongside an icon or image,
 
 <CodeExample>
   <div slot="output" class="spacing">
-    <div class="notice notice--color-important">
+    <div class="notice notice--color-danger">
       <div class="flex flex--wrap-no">
         <div class="flex-item-none">
           <Icon name="warning" />
@@ -91,7 +107,7 @@ For cases where a notice message should be displayed alongside an icon or image,
         </div>
       </div>
     </div>
-    <div class="notice notice--color-secondary">
+    <div class="notice notice--color-primary">
       <div class="flex flex--wrap-no">
         <div class="flex-item-auto">
           This is an example notice using the flex component for layout.
@@ -177,18 +193,12 @@ Applies a color theme to the notice, useful for conveying different states such 
     <div class="notice notice--color-primary">
       <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus libero est, fermentum ac risus et.</p>
     </div>
-    <div class="notice notice--color-secondary">
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus libero est, fermentum ac risus et.</p>
-    </div>
-    <div class="notice notice--color-neutral">
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus libero est, fermentum ac risus et.</p>
-    </div>
-    <div class="notice notice--color-important">
+    <div class="notice notice--color-danger">
       <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus libero est, fermentum ac risus et.</p>
     </div>
   </div>
   ```html
-  <div class="notice notice--color-important">
+  <div class="notice notice--color-danger">
     <p>An error has occurred!</p>
   </div>
   ```
@@ -197,6 +207,4 @@ Applies a color theme to the notice, useful for conveying different states such 
 **Available variants**
 
 - `notice--color-primary`
-- `notice--color-secondary`
-- `notice--color-neutral`
-- `notice--color-important`
+- `notice--color-danger`

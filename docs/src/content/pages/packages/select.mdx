@@ -11,14 +11,30 @@ import ReferenceBar from "@/components/ReferenceBar.astro";
 import ReferenceCard from "@/components/ReferenceCard.astro";
 import ReferenceTable from "@/components/ReferenceTable.astro";
 
-```sh
-npm install @vrembem/select
-```
+<CodeExample tabs tabsSyncKey="config-import" tabsLabel="Select your preferred import method">
+  <TabsPanel label="Package">
+    ```sh
+    npm install @vrembem/select
+    ```
+  </TabsPanel>
+  <TabsPanel label="Library">
+    ```sh
+    npm install vrembem
+    ```
+  </TabsPanel>
+</CodeExample>
 
-<CodeExample lang="scss">
-  ```scss
-  @use "@vrembem/select";
-  ```
+<CodeExample tabs tabsSyncKey="entry" tabsLabel="Select your preferred entry">
+  <TabsPanel label="SCSS">
+    ```scss
+    @use "@vrembem/select";
+    ```
+  </TabsPanel>
+  <TabsPanel label="CSS">
+    ```css
+    @import "@vrembem/select";
+    ```
+  </TabsPanel>
 </CodeExample>
 
 ## Options
@@ -66,7 +82,7 @@ Select uses design token CSS variables in a reference and fallback pattern. Vari
   "--vb-select-picker-box-shadow": "var(--vb-box-shadow-md)",
 
   // Options
-  "--vb-select-option-padding": "0.25em 1em 0.25em 0.5em",
+  "--vb-select-option-padding": "0.5em 1em 0.5em 0.5em",
   "--vb-select-option-border-radius": "0",
   "--vb-select-option-gap": "1px",
   "--vb-select-option-background-hover": "color-mix(in oklch, currentcolor 4%, transparent)",
