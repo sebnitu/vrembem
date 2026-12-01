@@ -5,10 +5,42 @@ on:
     branches: [main]
     types: [opened, reopened, synchronize, edited]
 
+permissions: {}
+
+concurrency:
+  group: release-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
-  changelog:
-    if: github.head_ref == 'next'
+  # Required status check. Merging the release PR releases automatically, so
+  # a title without a valid version must block the merge.
+  release-title:
+    if: github.head_ref == 'next' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-tags: true
+          persist-credentials: false
+
+      - name: Validate the release PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if ! version=$(node scripts/release-title.mjs "$PR_TITLE" 2>&1); then
+            echo "::error::$version"
+            exit 1
+          fi
+          echo "Merging will release v$version" >> "$GITHUB_STEP_SUMMARY"
+
+  changelog:
+    if: github.head_ref == 'next' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
       pull-requests: write
@@ -18,38 +50,52 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
+          persist-credentials: false
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24.19.0
 
-      - name: Setup
-        run: npm ci
-
-      - name: Generate changelog preview
+      - name: Update the changelog preview in the PR description
         env:
           GH_TOKEN: ${{ github.token }}
-          GITHUB_AUTH: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
           {
+            echo "<!-- release-preview:start -->"
             echo "## Release preview"
             echo
-            version=$(echo "$PR_TITLE" | grep -Eo 'v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.]+)?' | head -n 1 || true)
-            if [ -z "$version" ]; then
-              echo "⚠️ Add the version to the PR title (for example \`Release v7.0.0\`) to generate a changelog preview."
-            elif entry=$(npm run --silent changelog -- "$version" --dry-run 2>&1); then
-              echo "Draft \`CHANGELOG.md\` entry for **$version**. After merging, run the **Prepare Release** workflow to add it and publish. It reads \`${version#v}\` from this PR title."
+            if ! version=$(node scripts/release-title.mjs "$PR_TITLE" 2>&1); then
+              echo "⚠️ $version"
+            elif entry=$(node scripts/changelog.mjs "v$version" --dry-run 2> "$RUNNER_TEMP/warnings.txt"); then
+              echo "Draft \`CHANGELOG.md\` entry for **v$version**. Merging this PR releases it automatically: the changelog and version are committed, tagged, published to NPM and added to GitHub releases."
               echo
               echo "$entry"
+              if [ -s "$RUNNER_TEMP/warnings.txt" ]; then
+                echo
+                echo "**Warnings**"
+                echo
+                sed 's/^/- /' "$RUNNER_TEMP/warnings.txt"
+              fi
             else
-              echo "⚠️ Failed to generate the changelog entry for $version:"
+              echo "⚠️ Failed to generate the changelog entry for v$version:"
               echo
               echo '```'
-              echo "$entry"
+              cat "$RUNNER_TEMP/warnings.txt"
               echo '```'
             fi
-          } > preview.md
-          cat preview.md
-          gh pr comment "$PR_NUMBER" --body-file preview.md --edit-last --create-if-none
+            echo "<!-- release-preview:end -->"
+          } > "$RUNNER_TEMP/preview.md"
+          cat "$RUNNER_TEMP/preview.md"
+
+          # Replace the preview block and keep anything else in the description.
+          # Command substitution strips trailing blank lines so none accumulate.
+          current=$(gh pr view "$PR_NUMBER" --json body --jq .body | awk '
+            /<!-- release-preview:start -->/ { skip = 1 }
+            !skip { print }
+            /<!-- release-preview:end -->/ { skip = 0 }
+          ')
+          preview=$(cat "$RUNNER_TEMP/preview.md")
+          printf '%s\n' "${current:+$current$'\n\n'}$preview" > "$RUNNER_TEMP/body.md"
+          gh api --method PATCH "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" -F body=@"$RUNNER_TEMP/body.md" > /dev/null

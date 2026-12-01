@@ -17,10 +17,10 @@ jobs:
         env:
           LABELS: ${{ join(github.event.pull_request.labels.*.name, '|') }}
         run: |
-          # `PR: *` labels are used by lerna-changelog (see lerna.json) and `dep` is for dependency updates
-          if echo "$LABELS" | tr '|' '\n' | grep -Eq '^(PR: .+|dep)$'; then
+          # `PR: *` labels are read by scripts/changelog.mjs. `PR: dep` is for dependency updates and is left out of the changelog.
+          if echo "$LABELS" | tr '|' '\n' | grep -Eq '^PR: .+$'; then
             echo "Found changelog label: $LABELS"
           else
-            echo "::error::Add a changelog label (PR: breaking, feat, fix, refactor, test, docs or chore) so this PR is included in the changelog. Dependency updates use the dep label."
+            echo "::error::Add a changelog label (PR: breaking, feat, fix, refactor, test, docs or chore) so this PR is included in the changelog. Dependency updates use the PR: dep label."
             exit 1
           fi

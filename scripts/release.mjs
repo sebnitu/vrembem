@@ -2,11 +2,8 @@
 
 /**
  * Prepares a release from `main`: adds the changelog entry, then bumps the
- * version, tags and pushes using lerna. Pushing the tag triggers the Release
- * workflow, which publishes to NPM and creates the GitHub release.
- *
- * This is the same script the "Prepare Release" workflow runs, so a release
- * can be made from GitHub Actions or locally.
+ * version, tags and pushes using lerna. The Release workflow runs this after a
+ * release PR is merged, and it can be run locally as a fallback.
  *
  * Usage:
  *   npm run release -- <version> [--dry-run] [--force-publish]
@@ -19,6 +16,7 @@
 
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { compare, fail, versionPattern } from "./lib.mjs";
 
 const usage =
   "Usage: npm run release -- <version> [--dry-run] [--force-publish]";
@@ -40,7 +38,7 @@ if (!input) fail(usage);
 
 const version = input.replace(/^v/, "");
 const tag = `v${version}`;
-if (!/^\d+\.\d+\.\d+(-[\w.]+)?$/.test(version)) {
+if (!versionPattern.test(version)) {
   fail(`Invalid version "${input}". Expected a format like 7.1.0 or v7.1.0.`);
 }
 
@@ -93,23 +91,7 @@ run("npx", [
   "--yes",
   ...(forcePublish ? ["--force-publish"] : [])
 ]);
-console.log(`\nPushed ${tag}. The Release workflow will publish it to NPM.`);
-
-// Compares two versions by number, ranking a prerelease below its release
-function compare(a, b) {
-  const parse = (v) => {
-    const [core, pre] = v.split(/-(.*)/s);
-    return { core: core.split(".").map(Number), pre };
-  };
-  const [x, y] = [parse(a), parse(b)];
-  for (let i = 0; i < 3; i++) {
-    if (x.core[i] !== y.core[i]) return x.core[i] - y.core[i];
-  }
-  if (x.pre === y.pre) return 0;
-  if (!x.pre) return 1;
-  if (!y.pre) return -1;
-  return x.pre.localeCompare(y.pre, "en", { numeric: true });
-}
+console.log(`\nPushed ${tag}.`);
 
 function capture(command, args) {
   const result = spawnSync(command, args, { encoding: "utf8" });
@@ -126,9 +108,4 @@ function run(command, args) {
   if (result.status !== 0) {
     fail(`Command failed: ${command} ${args.join(" ")}`);
   }
-}
-
-function fail(message) {
-  console.error(message);
-  process.exit(1);
 }
