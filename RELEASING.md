@@ -27,16 +27,14 @@ flowchart LR
 
 3. **Merge with a merge commit** (no squash). This starts the `Release` workflow, which runs these jobs in order:
 
-   | Job              | What it does                                                                                                 |
-   | :--------------- | :----------------------------------------------------------------------------------------------------------- |
-   | `prepare`        | Reads the version from the PR title and validates it                                                         |
-   | `verify`         | Builds, lints and tests `main`                                                                               |
-   | `release`        | Adds the changelog entry, bumps the version, tags and pushes to `main` (`npm run release`)                   |
-   | `publish`        | Publishes the packages to NPM (prereleases use the `next` dist-tag)                                          |
-   | `github-release` | Creates the GitHub release from the matching `## <version>` section in `CHANGELOG.md`                        |
-   | `sync`           | Merges `main` back into `next`                                                                               |
+   - `prepare` reads the version from the PR title and validates it
+   - `verify` builds, lints and tests `main`
+   - `release` adds the changelog entry, bumps the version, tags and pushes to `main` (`npm run release`)
+   - `publish` publishes the packages to NPM (prereleases use the `next` dist-tag)
+   - `github-release` creates the GitHub release from the matching `## <version>` section in `CHANGELOG.md`
+   - `sync` merges `main` back into `next`
 
-4. **Check the result.** Confirm the run is green and the release shows up on [GitHub](https://github.com/sebnitu/vrembem/releases) and [NPM](https://www.npmjs.com/package/vrembem).
+4. **Check the result.** Confirm the run is green and the release shows up on [GitHub](https://github.com/sebnitu/vrembem/releases) and [NPM](https://www.npmjs.com/package/vrembem). The tag pushed by the `release` job also triggers the `Deploy` workflow, which deploys the docs once per stable release (prereleases don't deploy). To redeploy after a docs-only change on `main`, run **Actions → Deploy → Run workflow** from `main`.
 
 If the `sync` job fails (merge conflict), sync manually:
 
