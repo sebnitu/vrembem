@@ -3,7 +3,7 @@ name: Release Preview
 on:
   pull_request:
     branches: [main]
-    types: [opened, reopened, synchronize, edited]
+    types: [opened, reopened, synchronize, edited, labeled, unlabeled]
 
 permissions: {}
 
@@ -61,6 +61,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_TITLE: ${{ github.event.pull_request.title }}
+          ALL_PACKAGES: "${{ contains(github.event.pull_request.labels.*.name, 'Release: force-publish') }}"
         run: |
           {
             echo "<!-- release-preview:start -->"
@@ -70,6 +71,12 @@ jobs:
               echo "⚠️ $version"
             elif entry=$(node scripts/changelog.mjs "v$version" --dry-run 2> "$RUNNER_TEMP/warnings.txt"); then
               echo "Draft \`CHANGELOG.md\` entry for **v$version**. Merging this PR releases it automatically: the changelog and version are committed, tagged, published to NPM and added to GitHub releases."
+              echo
+              if [ "$ALL_PACKAGES" = "true" ]; then
+                echo "📦 **All packages will be bumped** (\`Release: force-publish\` label). Remove the label to bump only the packages with changes."
+              else
+                echo "Only packages with changes will be bumped. Add the \`Release: force-publish\` label to bump all of them."
+              fi
               echo
               echo "$entry"
               if [ -s "$RUNNER_TEMP/warnings.txt" ]; then
