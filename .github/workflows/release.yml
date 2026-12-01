@@ -136,7 +136,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.prepare.outputs.version }}
-          FORCE_PUBLISH: ${{ inputs.force-publish }}
+          # Manual runs use the input, release PRs use the label
+          FORCE_PUBLISH: "${{ inputs.force-publish || contains(github.event.pull_request.labels.*.name, 'Release: force-publish') }}"
         run: |
           if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" > /dev/null; then
             echo "v$VERSION is already tagged, skipping."
