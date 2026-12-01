@@ -26,6 +26,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Lint packages
+        run: npm run lint:packages
+
       - name: Test
         run: npm run test:coverage
 

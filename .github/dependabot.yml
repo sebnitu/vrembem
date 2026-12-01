@@ -11,7 +11,7 @@ updates:
     open-pull-requests-limit: 20
     versioning-strategy: increase
     labels:
-      - "dep"
+      - "PR: dep"
     groups:
       astro:
         patterns:
@@ -45,7 +45,7 @@ updates:
     schedule:
       interval: monthly
     labels:
-      - "dep"
+      - "PR: dep"
     groups:
       actions:
         patterns:
