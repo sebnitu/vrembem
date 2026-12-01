@@ -16,9 +16,9 @@
   "style": "./dist/index.css",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "sass": "./index.scss",
       "style": "./dist/index.css",
-      "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
     "./define": {
