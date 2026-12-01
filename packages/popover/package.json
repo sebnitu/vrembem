@@ -1,7 +1,7 @@
 {
   "name": "@vrembem/popover",
   "description": "An initially hidden component that is revealed upon user interaction.",
-  "version": "7.0.0",
+  "version": "7.0.1",
   "license": "MIT",
   "keywords": [
     "BEM",

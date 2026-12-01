@@ -14,7 +14,7 @@
     "@types/node": "^26.6.11",
     "astro": "^7.4.13",
     "esbuild": "^0.28.1",
-    "vrembem": "^7.0.0"
+    "vrembem": "^7.0.1"
   },
-  "version": "7.0.0"
+  "version": "7.0.1"
 }
