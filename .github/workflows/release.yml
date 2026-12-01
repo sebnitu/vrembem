@@ -1,37 +1,93 @@
 name: Release
 
+# Merging a release PR (next into main) titled `Release v<version>` releases
+# automatically: the changelog and version are committed, tagged and pushed,
+# then the packages are published to NPM and the GitHub release is created.
+#
+# A manual run from `main` with a version releases a hotfix, and a manual run
+# from `next` publishes a canary. NPM trusted publishing is bound to this
+# workflow file, so every publish path must stay in it. See RELEASING.md.
 on:
-  push:
-    tags: ["v*"]
+  pull_request:
+    branches: [main]
+    types: [closed]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Hotfix version to release from main (for example 7.0.1). Leave blank for a canary from next.
+        required: false
+        type: string
+      force-publish:
+        description: Bump all packages, not only the ones with changes
+        type: boolean
+        default: false
 
 permissions:
-  contents: write
-  id-token: write
+  contents: read
+
+# Releases run one at a time and are never cancelled midway. Unrelated PRs
+# closed into main get their own group so they can't replace a queued release.
+concurrency:
+  group: ${{ (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.ref == 'next') && 'release' || format('ignored-{0}', github.run_id) }}
+  cancel-in-progress: false
 
 jobs:
-  release:
+  # Validates the version before anything is changed
+  prepare:
+    if: >-
+      (github.event_name == 'pull_request'
+        && github.event.pull_request.merged
+        && github.event.pull_request.head.ref == 'next'
+        && github.event.pull_request.head.repo.full_name == github.repository
+        && startsWith(github.event.pull_request.title, 'Release v'))
+      || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      prerelease: ${{ steps.version.outputs.prerelease }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          fetch-depth: 0
+          ref: main
+          fetch-tags: true
+          persist-credentials: false
 
-      - uses: actions/setup-node@v7
+      - name: Resolve version
+        id: version
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            if [ -z "$INPUT_VERSION" ]; then
+              echo "::error::Enter the version to release. Canaries are run from the next branch."
+              exit 1
+            fi
+            title="Release v${INPUT_VERSION#v}"
+          else
+            title="$PR_TITLE"
+          fi
+
+          version=$(node scripts/release-title.mjs "$title")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "prerelease=$([[ "$version" == *-* ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "Releasing **v$version**" >> "$GITHUB_STEP_SUMMARY"
+
+  verify:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24.19.0
-
-      # Fail before publishing if the changelog is missing this version
-      - name: Extract release notes
-        run: |
-          awk -v tag="$GITHUB_REF_NAME" '
-            $0 ~ "^## " tag "( |$)" { found = 1; next }
-            found && /^## v/ { exit }
-            found { print }
-          ' CHANGELOG.md > "$RUNNER_TEMP/release-notes.md"
-          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/release-notes.md"; then
-            echo "::error::No entry found for $GITHUB_REF_NAME in CHANGELOG.md. Add it before tagging."
-            exit 1
-          fi
 
       - name: Setup
         run: npm ci
@@ -45,25 +101,126 @@ jobs:
       - name: Test
         run: npm run test
 
+  # Commits the changelog and version bump to main, then tags and pushes
+  release:
+    needs: [prepare, verify]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      # The deploy key is a bypass actor on the main ruleset, which allows
+      # pushing the release commits and tag directly to main
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          fetch-depth: 0
+          ssh-key: ${{ secrets.SYNC_DEPLOY_KEY }}
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24.19.0
+
+      - name: Setup
+        run: npm ci
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      # Skipped when a previous run already pushed the tag, so failed runs can
+      # be re-run safely
+      - name: Update changelog, bump version, tag and push
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+          FORCE_PUBLISH: ${{ inputs.force-publish }}
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" > /dev/null; then
+            echo "v$VERSION is already tagged, skipping."
+            exit 0
+          fi
+          args=("$VERSION")
+          [ "$FORCE_PUBLISH" = "true" ] && args+=(--force-publish)
+          npm run release -- "${args[@]}"
+
+  # Only this job and canary authenticate to NPM
+  publish:
+    needs: [prepare, release]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      # Prereleases publish to the `next` dist-tag so they never become `latest`
+      PUBLISH_ARGS: ${{ needs.prepare.outputs.prerelease == 'true' && '--dist-tag next' || '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: refs/tags/v${{ needs.prepare.outputs.version }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24.19.0
+
+      - name: Setup
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
       # Authenticates via npm trusted publishing (OIDC) and adds provenance
       - name: Publish to npm
-        run: npx lerna publish from-package --yes
+        run: npx lerna publish from-package --yes $PUBLISH_ARGS
+
+  github-release:
+    needs: [prepare, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: refs/tags/v${{ needs.prepare.outputs.version }}
+          persist-credentials: false
 
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: v${{ needs.prepare.outputs.version }}
+          PRERELEASE: ${{ needs.prepare.outputs.prerelease }}
         run: |
-          gh release create "$GITHUB_REF_NAME" \
-            --title "$GITHUB_REF_NAME" \
+          awk -v tag="$TAG" '
+            $0 ~ "^## " tag "( |$)" { found = 1; next }
+            found && /^## v/ { exit }
+            found { print }
+          ' CHANGELOG.md > "$RUNNER_TEMP/release-notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/release-notes.md"; then
+            echo "::error::No entry found for $TAG in CHANGELOG.md."
+            exit 1
+          fi
+
+          args=()
+          [ "$PRERELEASE" = "true" ] && args+=(--prerelease)
+          gh release create "$TAG" \
+            --title "$TAG" \
             --notes-file "$RUNNER_TEMP/release-notes.md" \
-            --verify-tag
+            --verify-tag \
+            "${args[@]}"
 
   sync:
-    needs: release
+    needs: github-release
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       # Deploy key is a bypass actor on the next ruleset
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: next
           fetch-depth: 0
@@ -76,3 +233,38 @@ jobs:
           git fetch origin main
           git merge --no-edit origin/main
           git push origin next
+
+  # Publishes the current `next` branch as a canary (for example
+  # 7.1.0-next.0+abc1234) to the `next` dist-tag. Doesn't tag or commit.
+  canary:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/next'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24.19.0
+
+      - name: Setup
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm run test
+
+      # lerna.json only allows versioning on main, so allow next for canaries
+      - name: Publish canary to npm
+        run: npx lerna publish --canary --preid next --dist-tag next --allow-branch next --yes

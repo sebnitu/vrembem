@@ -14,6 +14,8 @@ This document logs all notable changes to the Vrembem project.
 | `PR: docs`     | :books: Documentation      |
 | `PR: chore`    | :hammer: Chore             |
 
+Dependency updates (`PR: dep`) are not listed.
+
 <!-- Release process: see RELEASING.md -->
 
 ## v7.0.0 (2026-11-30)

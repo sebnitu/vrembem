@@ -3,35 +3,75 @@
 /**
  * Generates the changelog entry for a release and adds it to CHANGELOG.md.
  *
+ * The entry lists the merged PRs with a `PR: *` label since the last stable
+ * release, grouped by label and by the packages each PR touched. Commits pushed
+ * straight to a branch are included when they use a conventional prefix such
+ * as `fix:` or `feat:`. `PR: dep` PRs and unlabeled PRs are left out.
+ *
  * Usage:
- *   npm run changelog -- <version> [--dry-run] [--commit]
+ *   npm run changelog -- <version> [--dry-run] [--commit] [--from <ref>] [--to <ref>]
  *
  * Options:
  *   --dry-run  Print the generated entry without modifying CHANGELOG.md
  *   --commit   Commit CHANGELOG.md using the release commit message template
+ *   --from     Start of the range, exclusive (default: the last stable tag)
+ *   --to       End of the range (default: HEAD)
  *
- * Authentication uses `GITHUB_AUTH` if set (a stale token will fail with
- * "Bad credentials"), otherwise falls back to the GitHub CLI token.
+ * Requires the GitHub CLI, authenticated with `gh auth login` or `GH_TOKEN`.
  */
 
-import { execFileSync } from "node:child_process";
+import { execFile } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
+import { parseArgs, promisify } from "node:util";
+import { fail, run } from "./lib.mjs";
 
+const execFileAsync = promisify(execFile);
 const changelogPath = new URL("../CHANGELOG.md", import.meta.url);
-const usage = "Usage: npm run changelog -- <version> [--dry-run] [--commit]";
+const usage =
+  "Usage: npm run changelog -- <version> [--dry-run] [--commit] [--from <ref>] [--to <ref>]";
 
-const args = process.argv.slice(2);
-const flags = args.filter((arg) => arg.startsWith("--"));
-const [input] = args.filter((arg) => !arg.startsWith("--"));
-const dryRun = flags.includes("--dry-run");
-const commit = flags.includes("--commit");
+// Section order and headings. Keep in sync with the tags table in CHANGELOG.md
+const sections = {
+  "PR: breaking": ":fire: Breaking Changes",
+  "PR: feat": ":tada: New Feature",
+  "PR: fix": ":bug: Bug Fix",
+  "PR: refactor": ":house: Refactor",
+  "PR: test": ":white_check_mark: Testing",
+  "PR: docs": ":books: Documentation",
+  "PR: chore": ":hammer: Chore"
+};
 
-const unknown = flags.filter(
-  (flag) => !["--dry-run", "--commit"].includes(flag)
-);
-if (unknown.length) fail(`Unknown option: ${unknown.join(", ")}\n${usage}`);
+// Maps the type of a conventional commit to a section
+const commitTypes = {
+  feat: "PR: feat",
+  fix: "PR: fix",
+  refactor: "PR: refactor",
+  test: "PR: test",
+  docs: "PR: docs",
+  chore: "PR: chore"
+};
+
+let options, positionals;
+try {
+  ({ values: options, positionals } = parseArgs({
+    allowPositionals: true,
+    options: {
+      "dry-run": { type: "boolean" },
+      commit: { type: "boolean" },
+      from: { type: "string" },
+      to: { type: "string" }
+    }
+  }));
+} catch (error) {
+  fail(`${error.message}\n${usage}`);
+}
+
+const [input] = positionals;
+const dryRun = options["dry-run"];
 if (!input) fail(usage);
-if (dryRun && commit) fail("--dry-run and --commit cannot be used together.");
+if (dryRun && options.commit) {
+  fail("--dry-run and --commit cannot be used together.");
+}
 
 const version = input.startsWith("v") ? input : `v${input}`;
 if (!/^v\d+\.\d+\.\d+(-[\w.]+)?$/.test(version)) {
@@ -43,12 +83,7 @@ if (new RegExp(`^## ${escapeRegExp(version)}( |$)`, "m").test(changelog)) {
   fail(`CHANGELOG.md already contains an entry for ${version}.`);
 }
 
-const entry = format(generate(version));
-if (!entry.includes("\n### ")) {
-  fail(
-    "No changelog entries were generated. Check that the latest tag is reachable and PRs are labeled."
-  );
-}
+const entry = render(version, await collect());
 
 if (dryRun) {
   console.log(entry);
@@ -64,7 +99,7 @@ writeFileSync(
 );
 console.log(`Added ${version} to CHANGELOG.md`);
 
-if (commit) {
+if (options.commit) {
   run("git", ["add", "CHANGELOG.md"]);
   run("git", [
     "commit",
@@ -73,41 +108,188 @@ if (commit) {
   ]);
 }
 
-function generate(version) {
-  const token = process.env.GITHUB_AUTH || run("gh", ["auth", "token"]).trim();
-  return run("npx", ["lerna-changelog", "--next-version", version], {
-    env: { ...process.env, GITHUB_AUTH: token }
-  });
-}
+// Finds the PRs and direct commits in the release range
+async function collect() {
+  const repo =
+    process.env.GITHUB_REPOSITORY ||
+    run("gh", [
+      "repo",
+      "view",
+      "--json",
+      "nameWithOwner",
+      "--jq",
+      ".nameWithOwner"
+    ]).trim();
 
-// Match the existing changelog style: `###` headings, no author attribution
-// and no committers list.
-function format(output) {
-  return output
-    .replace(/^#### Committers:[\s\S]*$/m, "")
-    .replace(/^#### /gm, "### ")
-    .replace(/ \(\[@[\w-]+\]\(https:\/\/github\.com\/[\w-]+\)\)$/gm, "")
-    .trim();
-}
+  // Entries cover everything since the last stable release, so a release that
+  // follows a prerelease includes the changes already in that prerelease.
+  const from = options.from ?? latestStableTag();
+  if (!from) fail("Could not find a previous stable release tag.");
+  const range = `${from}..${options.to ?? "HEAD"}`;
 
-function run(command, args, options = {}) {
-  try {
-    return execFileSync(command, args, {
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "pipe"],
-      ...options
+  const commits = run("git", ["log", "--no-merges", "--format=%H\t%s", range])
+    .split("\n")
+    .filter(Boolean)
+    .map((line) => {
+      const [sha, ...subject] = line.split("\t");
+      return { sha, subject: subject.join("\t") };
     });
-  } catch (error) {
-    const output = `${error.stdout ?? ""}${error.stderr ?? ""}`.trim();
-    fail(`Command failed: ${command} ${args.join(" ")}\n${output}`);
+
+  // Squash merged commits belong to their PR. The release PR itself (next into
+  // main) also lists every commit it carries, so it is ignored.
+  const prs = new Map();
+  const direct = [];
+  await mapLimit(commits, 8, async (commit) => {
+    // Commits that aren't on GitHub yet (local dry runs) have no PR
+    const output = await gh(
+      [
+        "api",
+        `repos/${repo}/commits/${commit.sha}/pulls`,
+        "--jq",
+        "[.[] | { number, title, merged: (.merged_at != null), base: .base.ref, head: .head.ref, labels: [.labels[].name] }]"
+      ],
+      /No commit found/
+    );
+    const found = JSON.parse(output || "[]").filter(
+      (pr) =>
+        pr.merged &&
+        ["next", "main"].includes(pr.base) &&
+        !(pr.base === "main" && pr.head === "next")
+    );
+    if (found.length) found.forEach((pr) => prs.set(pr.number, pr));
+    else direct.push(commit);
+  });
+
+  const entries = [];
+
+  // Newest PRs first, matching the existing entries
+  const sorted = [...prs.values()].sort((a, b) => b.number - a.number);
+  await mapLimit(sorted, 8, async (pr) => {
+    const label = Object.keys(sections).find((name) =>
+      pr.labels.includes(name)
+    );
+    if (!label) {
+      // Dependency updates are intentionally left out of the changelog
+      if (!pr.labels.some((name) => ["PR: dep", "dep"].includes(name))) {
+        console.error(`Skipped #${pr.number}: no changelog label.`);
+      }
+      return;
+    }
+    const files = await gh([
+      "api",
+      `repos/${repo}/pulls/${pr.number}/files`,
+      "--paginate",
+      "--jq",
+      ".[].filename"
+    ]);
+    entries.push({
+      order: pr.number,
+      label,
+      packages: packages(files.split("\n")),
+      line: `[#${pr.number}](https://github.com/${repo}/pull/${pr.number}) ${pr.title}`
+    });
+  });
+  entries.sort((a, b) => b.order - a.order);
+
+  // Direct commits follow the PRs, newest first
+  for (const commit of direct) {
+    const label = commitLabel(commit.subject);
+    if (!label) continue;
+    const files = run("git", [
+      "show",
+      "--name-only",
+      "--format=",
+      commit.sha
+    ]).split("\n");
+    entries.push({
+      label,
+      packages: packages(files),
+      line: `[${commit.sha.slice(0, 7)}](https://github.com/${repo}/commit/${commit.sha}) ${commit.subject}`
+    });
   }
+
+  return entries;
+}
+
+function render(version, entries) {
+  const date = new Date().toISOString().slice(0, 10);
+  const lines = [`## ${version} (${date})`];
+
+  for (const [label, heading] of Object.entries(sections)) {
+    const items = entries.filter((item) => item.label === label);
+    if (!items.length) continue;
+
+    // Entries that touched the same packages share a group
+    const groups = new Map();
+    for (const item of items) {
+      const key = item.packages.map((name) => `\`${name}\``).join(", ");
+      groups.set(key, [...(groups.get(key) ?? []), item]);
+    }
+
+    lines.push("", `### ${heading}`);
+    for (const [key, group] of groups) {
+      if (key) {
+        lines.push(`* ${key}`, ...group.map((item) => `  * ${item.line}`));
+      } else {
+        lines.push(...group.map((item) => `* ${item.line}`));
+      }
+    }
+  }
+
+  if (lines.length === 1) lines.push("", "No notable changes.");
+  return lines.join("\n");
+}
+
+// Direct commits are only included for conventional types. Release and
+// dependency commits are skipped, and `!` marks a breaking change.
+function commitLabel(subject) {
+  const match = subject.match(/^(\w+)(?:\(([^)]*)\))?(!)?: /);
+  if (!match) return null;
+  const [, type, scope, breaking] = match;
+  if (!commitTypes[type] || ["release", "deps", "deps-dev"].includes(scope)) {
+    return null;
+  }
+  return breaking ? "PR: breaking" : commitTypes[type];
+}
+
+// Sorted names of the packages touched by a list of file paths
+function packages(files) {
+  const names = files
+    .map((file) => file.match(/^packages\/([^/]+)\//)?.[1])
+    .filter(Boolean);
+  return [...new Set(names)].sort();
+}
+
+function latestStableTag() {
+  return run("git", ["tag", "--list", "v*", "--sort=-v:refname"])
+    .split("\n")
+    .find((tag) => tag && !tag.includes("-"));
+}
+
+// Runs the GitHub CLI. An error matching `tolerate` returns an empty string.
+async function gh(args, tolerate) {
+  try {
+    const { stdout } = await execFileAsync("gh", args, {
+      encoding: "utf8",
+      maxBuffer: 32 * 1024 * 1024
+    });
+    return stdout.trim();
+  } catch (error) {
+    if (tolerate?.test(error.stderr ?? "")) return "";
+    fail(`Command failed: gh ${args.join(" ")}\n${error.stderr ?? error}`);
+  }
+}
+
+async function mapLimit(items, limit, fn) {
+  let index = 0;
+  const worker = async () => {
+    while (index < items.length) await fn(items[index++]);
+  };
+  await Promise.all(
+    Array.from({ length: Math.min(limit, items.length) }, worker)
+  );
 }
 
 function escapeRegExp(string) {
   return string.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
-function fail(message) {
-  console.error(message);
-  process.exit(1);
 }
