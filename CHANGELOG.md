@@ -18,6 +18,16 @@ Dependency updates (`PR: dep`) are not listed.
 
 <!-- Release process: see RELEASING.md -->
 
+## v7.0.1 (2026-12-01)
+
+### :bug: Bug Fix
+* `drawer`, `popover`, `vrembem`
+  * [#3084](https://github.com/sebnitu/vrembem/pull/3084) Fix type entry order
+
+### :hammer: Chore
+* [#3086](https://github.com/sebnitu/vrembem/pull/3086) Release automatically when the release PR is merged
+* [#3082](https://github.com/sebnitu/vrembem/pull/3082) Improve security of github workflows
+
 ## v7.0.0 (2026-11-30)
 
 ### :fire: Breaking Changes
