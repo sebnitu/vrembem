@@ -52,12 +52,12 @@
     "background-glass": oklch(from tokens.get("background") l c h / 70%),
     "padding-dynamic": clamp(1.25rem, 3vw + 0.5rem, 3rem),
     "light": (
-      "type": "theme",
+      "type": "mode",
       "fold-shadow-start": tokens.get("palette", "neutral", $a: 12%),
       "fold-shadow-end": tokens.get("palette", "neutral", $a: 0%)
     ),
     "dark": (
-      "type": "theme",
+      "type": "mode",
       "fold-shadow-start": tokens.get("palette", "neutral", "950", $a: 12%),
       "fold-shadow-end": tokens.get("palette", "neutral", "950", $a: 0%)
     )
@@ -116,7 +116,7 @@
     "code-token-comment": tokens.get("foreground-subtle"),
     "code-token-keyword": tokens.get("foreground"),
     "light": (
-      "type": "theme",
+      "type": "mode",
       "code-token-constant": #1b6bc6,
       "code-token-string": #1b6bc6,
       "code-token-parameter": #df7a32,
@@ -126,7 +126,7 @@
       "code-token-link": #ce3b4a
     ),
     "dark": (
-      "type": "theme",
+      "type": "mode",
       "code-token-constant": #79b8ff,
       "code-token-string": #79b8ff,
       "code-token-parameter": #ffab70,
