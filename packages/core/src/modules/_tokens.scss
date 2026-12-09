@@ -505,7 +505,7 @@ $-events: ();
 ///   );
 ///
 @mixin set($component, $prop: null, $value: null) {
-  // Run set recursevly if the components argument is passed a map
+  // Run set recursively if the component argument is passed a map
   @if meta.type-of($component) == "map" {
     @each $key, $value in $component {
       @include set($key, $value);

@@ -221,7 +221,9 @@ $-flags: ("breakpoints", "defaults", "variants");
 
 /// Merges a map value of the configuration object with a provided map value.
 /// Pass a map of key/map pairs to merge multiple properties at once. All keys
-/// are merged before any watchers run, matching the behavior of `set`.
+/// are merged before any watchers run, matching the behavior of `set`. If the
+/// existing value or the provided value isn't a map, the existing value is
+/// replaced instead, and a provided non-map value also replaces any default.
 ///
 /// @param {string|map} $key
 ///   The name of the property to merge maps with. Can be passed a map of

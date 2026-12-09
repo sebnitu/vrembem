@@ -239,7 +239,7 @@ When the `core/themes` plugin is loaded, tokens can be themed by setting a value
   </TabsPanel>
 </CodeExample>
 
-To create a theme using palette aliasing, import the palette plugin module and remap aliases in the desired theme namespace. The `tokens.get("palette-remap", ())` getter will automatically inject `"type": "theme"` on the returned palette map.
+To create a theme using palette aliasing, import the palette plugin module and remap aliases in the desired theme namespace. The `tokens.get("palette-remap", ())` getter will automatically inject `"type": "theme"` on the returned palette map. Remapping an alias points its base color along with its lightness, chroma and hue tokens to the provided palette color.
 
 <CodeExample tabs>
   <TabsPanel label="SCSS">
@@ -272,12 +272,14 @@ To create a theme using palette aliasing, import the palette plugin module and r
       --vb-primary-l: var(--vb-green-l);
       --vb-primary-c: var(--vb-green-c);
       --vb-primary-h: var(--vb-green-h);
+      --vb-primary: var(--vb-green);
     }
 
     [data-theme=ocean] {
       --vb-primary-l: var(--vb-blue-l);
       --vb-primary-c: var(--vb-blue-c);
       --vb-primary-h: var(--vb-blue-h);
+      --vb-primary: var(--vb-blue);
     }
     ```
   </TabsPanel>
@@ -299,19 +301,19 @@ Tokens provides a straightforward API for managing design tokens. Define, refere
 
 <ReferenceBar type="mixin" />
 
-Mixin to store custom properties for later definition and reference. Can also update the entire custom properties map or a stored component map by passing `"*"` value to `$component` or `$prop` respectively.
+Mixin to store custom properties for later definition and reference. Can also update the entire custom properties map or a stored component map by passing `"*"` value to `$component` or `$prop` respectively. Pass a single map of component/property pairs to store multiple components at once.
 
 #### Arguments
 
-<ReferenceCard name="$component" type="string">
-  The component name to store the custom property under.
+<ReferenceCard name="$component" type="string | map">
+  The component name to store the custom property under. Can be a map of component/property pairs, in which case `$prop` and `$value` are omitted.
 </ReferenceCard>
 
-<ReferenceCard name="$prop" type="string | map">
+<ReferenceCard name="$prop" type="string | map" defaults="null">
   The custom property name to store. Can be a map containing property and value pairs.
 </ReferenceCard>
 
-<ReferenceCard name="$value" type="any">
+<ReferenceCard name="$value" type="any" defaults="null">
   The custom property value to store.
 </ReferenceCard>
 
@@ -326,6 +328,16 @@ Mixin to store custom properties for later definition and reference. Can also up
 @include tokens.set("block", (
   "background": darkGreen,
   "foreground": lightPink
+));
+
+// Set multiple components at once
+@include tokens.set((
+  "block": (
+    "background": darkGreen
+  ),
+  "button": (
+    "color": #000
+  )
 ));
 ```
 </CodeExample>
