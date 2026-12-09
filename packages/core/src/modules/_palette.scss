@@ -100,7 +100,16 @@
     $map: map.set($map, "#{$alias}-l", tokens.get("palette", "#{$base}-l"));
     $map: map.set($map, "#{$alias}-c", tokens.get("palette", "#{$base}-c"));
     $map: map.set($map, "#{$alias}-h", tokens.get("palette", "#{$base}-h"));
-    $map: map.set($map, $alias, tokens.get("palette", $base));
+
+    // Core and palette tokens share the same custom property names. Only remap
+    // the alias's base color if core doesn't define it, either directly or in
+    // the default theme. Otherwise it would override core's value, e.g. the
+    // shade a mode sets for "primary". Core tokens must be set before remapping.
+    $core-defines: tokens.has("core", $alias) or tokens.has("core", "themes", config.get(li("theme-default"), "light"), $alias);
+
+    @if not $core-defines {
+      $map: map.set($map, $alias, tokens.get("palette", $base));
+    }
   }
 
   @return $map;
