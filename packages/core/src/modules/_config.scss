@@ -216,22 +216,30 @@ $-flags: ("breakpoints", "defaults", "variants");
 
 /// Merges a map value of the configuration object with a provided map value.
 ///
-/// @param {string} $key
-///   The name of the property to merge maps with.
-/// @param {map} $map
+/// @param {string|map} $key
+///   The name of the property to merge maps with. Can be passed a map of
+///   key/map pairs to merge several properties at once.
+/// @param {map} $map (null)
 ///   The map to be merged with the existing map value.
 ///
 @mixin merge($key, $map) {
-  // Ensure that the key exists before trying to merge
-  @if map.has-key($-config, $key) {
-    $map: map.merge(map.get($-config, $key), $map);
+  // If key is a map, loop through and call merge recursively
+  @if meta.type-of($key) == "map" and not $map {
+    @each $k, $v in $key {
+      @include merge($k, $v);
+    }
+  } @else {
+    // Ensure that the key exists before trying to merge
+    @if map.has-key($-config, $key) {
+      $map: map.merge(map.get($-config, $key), $map);
+    }
+
+    // Add the map to the config key
+    $-config: map.set($-config, $key, $map) !global;
+
+    // Run the merge watchers
+    @include -run-watchers($key, "merge");
   }
-
-  // Add the map to the config key
-  $-config: map.set($-config, $key, $map) !global;
-
-  // Run the merge watchers
-  @include -run-watchers($key, "merge");
 }
 
 /// Merges a configuration map to the config module based on the values in a
