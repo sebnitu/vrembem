@@ -106,18 +106,22 @@ $-flags: ("breakpoints", "defaults", "variants");
   $-watchers: map.deep-remove($-watchers, $prop, $id) !global;
 }
 
-/// Function to returns the value of an option in the configuration map.
+/// Function to return the value of an option in the configuration map.
 ///
 /// @param {string} $keys...
-///   A key or list of keys to follow in the configuration map and return.
+///   A key or list of keys to follow in the configuration map and return. To
+///   provide a fallback, pass the key as a list followed by the fallback value:
+///   `get(li("key"), $fallback)`
 ///
 @function get($keys...) {
   // Initialize the fallback value
   $fallback: null;
+  $has-fallback: false;
 
   // If $keys shape is "($list...), $fallback" extract parts before processing
   @if list.length($keys) == 2 and meta.type-of(list.nth($keys, 1)) == "list" {
     $fallback: list.nth($keys, 2);
+    $has-fallback: true;
     $keys: list.nth($keys, 1);
   }
 
@@ -171,8 +175,9 @@ $-flags: ("breakpoints", "defaults", "variants");
     // Return the final result
     @return $result;
   } @else {
-    // Return the fallback if provided, otherwise throw
-    @if $fallback {
+    // Return the fallback if provided, otherwise throw. Checked with a flag so
+    // falsy fallbacks like `false` and `null` are still returned.
+    @if $has-fallback {
       @return $fallback;
     } @else {
       @error "Config option has not been set: #{$keys}";
@@ -215,23 +220,43 @@ $-flags: ("breakpoints", "defaults", "variants");
 }
 
 /// Merges a map value of the configuration object with a provided map value.
+/// Pass a map of key/map pairs to merge multiple properties at once. All keys
+/// are merged before any watchers run, matching the behavior of `set`.
 ///
-/// @param {string} $key
-///   The name of the property to merge maps with.
-/// @param {map} $map
+/// @param {string|map} $key
+///   The name of the property to merge maps with. Can be passed a map of
+///   key/map pairs to merge several properties at once.
+/// @param {map} $map (null)
 ///   The map to be merged with the existing map value.
 ///
-@mixin merge($key, $map) {
-  // Ensure that the key exists before trying to merge
-  @if map.has-key($-config, $key) {
-    $map: map.merge(map.get($-config, $key), $map);
+@mixin merge($key, $map: null) {
+  // Normalize to a map of key/map pairs
+  $pairs: (
+    $key: $map
+  );
+
+  @if meta.type-of($key) == "map" and not $map {
+    $pairs: $key;
   }
 
-  // Add the map to the config key
-  $-config: map.set($-config, $key, $map) !global;
+  // Merge every pair into the result before it's stored
+  $result: $-config;
 
-  // Run the merge watchers
-  @include -run-watchers($key, "merge");
+  @each $k, $v in $pairs {
+    // Ensure that the key exists before trying to merge
+    @if map.has-key($result, $k) {
+      $v: map.merge(map.get($result, $k), $v);
+    }
+
+    $result: map.set($result, $k, $v);
+  }
+
+  $-config: $result !global;
+
+  // Run the merge watchers once the config reflects all merged keys
+  @each $k in map.keys($pairs) {
+    @include -run-watchers($k, "merge");
+  }
 }
 
 /// Merges a configuration map to the config module based on the values in a
@@ -302,6 +327,12 @@ $-flags: ("breakpoints", "defaults", "variants");
 ///
 @mixin remove($key, $keys...) {
   $-config: map.deep-remove($-config, $key, $keys...) !global;
+
+  // Removing the whole option also clears its replace flag so a later `merge`
+  // or `merge-with-default` treats it like an option that was never set
+  @if list.length($keys) == 0 {
+    $-config-replace: map.remove($-config-replace, $key) !global;
+  }
 
   @include -run-watchers($key, "remove");
 }
