@@ -33,13 +33,13 @@
       @include tokens.set("palette", "#{$name}-l", tokens.get("palette", "#{$value}-l"));
       @include tokens.set("palette", "#{$name}-c", tokens.get("palette", "#{$value}-c"));
       @include tokens.set("palette", "#{$name}-h", tokens.get("palette", "#{$value}-h"));
-      @include tokens.set("palette", $name, tokens.get("palette", $value));
     } @else {
       @include tokens.set("palette", "#{$name}-l", round-to(color.channel($value, "lightness", $space: oklch), $decimal));
       @include tokens.set("palette", "#{$name}-c", round-to(color.channel($value, "chroma", $space: oklch), $decimal));
       @include tokens.set("palette", "#{$name}-h", round-to(color.channel($value, "hue", $space: oklch), $decimal));
-      @include tokens.set("palette", $name, oklch(tokens.reference("palette", "#{$name}-l") tokens.reference("palette", "#{$name}-c") tokens.reference("palette", "#{$name}-h")));
     }
+
+    @include tokens.set("palette", $name, oklch(tokens.reference("palette", "#{$name}-l") tokens.reference("palette", "#{$name}-c") tokens.reference("palette", "#{$name}-h")));
 
     // Set the variants
     @each $key in $variants {
@@ -50,9 +50,10 @@
 
 /// Generates a theme-compatible map that remaps one or more palette aliases to
 /// different base colors. The returned map includes the `"type": "theme"` key
-/// and all necessary token overrides (base color, lightness, chroma and hue)
-/// for each alias to reference its provided base color. Accepts either a single
-/// alias/base pair or a map of alias/base pairs.
+/// and all necessary token overrides (lightness, chroma and hue) for each alias
+/// to reference its provided base color. The alias's own color token is built
+/// from these, so it follows the remap. Accepts either a single alias/base pair
+/// or a map of alias/base pairs.
 ///
 /// @param {string | map} $alias
 ///   The palette alias name to remap (e.g., "primary", "secondary"), or a map
@@ -100,16 +101,6 @@
     $map: map.set($map, "#{$alias}-l", tokens.get("palette", "#{$base}-l"));
     $map: map.set($map, "#{$alias}-c", tokens.get("palette", "#{$base}-c"));
     $map: map.set($map, "#{$alias}-h", tokens.get("palette", "#{$base}-h"));
-
-    // Core and palette tokens share the same custom property names. Only remap
-    // the alias's base color if core doesn't define it, either directly or in
-    // the default theme. Otherwise it would override core's value, e.g. the
-    // shade a mode sets for "primary". Core tokens must be set before remapping.
-    $core-defines: tokens.has("core", $alias) or tokens.has("core", "themes", config.get(li("theme-default"), "light"), $alias);
-
-    @if not $core-defines {
-      $map: map.set($map, $alias, tokens.get("palette", $base));
-    }
   }
 
   @return $map;
@@ -166,8 +157,9 @@
   // Initialize the color var
   $color: null;
 
-  // Set color as the theme's token if lightness or chroma are not provided. This is
-  // intentionally not a fallback to the seed, a theme is expected to define it.
+  // Set color as the palette's color token if lightness or chroma are not
+  // provided. This token is built from the color's own lightness, chroma and
+  // hue tokens, so themes that remap those tokens are followed.
   @if not $l and not $c {
     $color: tokens.reference("palette", $name);
   }

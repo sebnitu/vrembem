@@ -169,6 +169,8 @@ You can also define primitive palette colors (such as "green", "blue", etc) that
 ```
 </CodeExample>
 
+Each palette color, including aliases, also gets a color token built from its own lightness, chroma and hue tokens, e.g. `--vb-primary`. Because it's built from those tokens, a theme that remaps them (see below) also changes the color token. Core and palette tokens share the same custom property names, so if the `core` component defines a token with the same name, such as `primary` set by a mode, the `core` value is output instead of the palette's.
+
 ### Themes
 
 When the `core/themes` plugin is loaded, tokens can be themed by setting a value map with `"type": "mode"` or `"type": "theme"`. The map key is used as the mode or theme name. All other key/value pairs in the provided map are used as their tokens.
@@ -239,7 +241,7 @@ When the `core/themes` plugin is loaded, tokens can be themed by setting a value
   </TabsPanel>
 </CodeExample>
 
-To create a theme using palette aliasing, import the palette plugin module and remap aliases in the desired theme namespace. The `tokens.get("palette-remap", ())` getter will automatically inject `"type": "theme"` on the returned palette map. Remapping an alias points its lightness, chroma and hue tokens to the provided palette color. The alias's base color token is also remapped unless the `core` component already defines a token with the same name, such as the `primary` and `danger` tokens set by the default light and dark modes.
+To create a theme using palette aliasing, import the palette plugin module and remap aliases in the desired theme namespace. The `tokens.get("palette-remap", ())` getter will automatically inject `"type": "theme"` on the returned palette map. Remapping an alias points its lightness, chroma and hue tokens to the provided palette color.
 
 <CodeExample tabs>
   <TabsPanel label="SCSS">
@@ -272,14 +274,12 @@ To create a theme using palette aliasing, import the palette plugin module and r
       --vb-primary-l: var(--vb-green-l);
       --vb-primary-c: var(--vb-green-c);
       --vb-primary-h: var(--vb-green-h);
-      --vb-primary: var(--vb-green);
     }
 
     [data-theme=ocean] {
       --vb-primary-l: var(--vb-blue-l);
       --vb-primary-c: var(--vb-blue-c);
       --vb-primary-h: var(--vb-blue-h);
-      --vb-primary: var(--vb-blue);
     }
     ```
   </TabsPanel>
