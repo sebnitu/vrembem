@@ -85,12 +85,12 @@ This reference details the available configuration API, their arguments, and usa
 
 <ReferenceBar type="function" />
 
-Function to returns the value of an option in the configuration map.
+Function to return the value of an option in the configuration map.
 
 #### Arguments
 
 <ReferenceCard name="$keys..." type="string">
-  A key or list of keys to follow in the configuration map and return.
+  A key or list of keys to follow in the configuration map and return. To provide a fallback for an option that may not be set, pass the key as a list followed by the fallback value, e.g.: `get(li("key"), $fallback)`. Without a fallback, getting an option that has not been set throws an error.
 </ReferenceCard>
 
 #### Example
@@ -102,6 +102,14 @@ Function to returns the value of an option in the configuration map.
 
 @debug config.get("prefix-tokens");
 // Debug: vb
+
+// Get a nested value by following multiple keys
+@debug config.get("palette", "primary");
+// Debug: green
+
+// Return a fallback if the option has not been set
+@debug config.get(li("not-set"), "fallback");
+// Debug: fallback
 ```
 </CodeExample>
 
@@ -235,9 +243,13 @@ $default: (
 
 <ReferenceBar type="mixin" />
 
-Remove an option from the configuration map.
+Remove an option from the configuration map, or a nested value within it by providing additional keys to follow.
 
 #### Arguments
+
+<ReferenceCard name="$key" type="string">
+  The first key to follow or remove if no other keys are provided.
+</ReferenceCard>
 
 <ReferenceCard name="$keys..." type="string">
   The list of keys to follow and remove from the configuration map.
@@ -249,6 +261,9 @@ Remove an option from the configuration map.
 ```scss
 // Remove the theme default option
 @include config.remove("theme-default");
+
+// Remove a nested value
+@include config.remove("palette", "warm-green");
 ```
 </CodeExample>
 
@@ -269,7 +284,7 @@ Set a watcher to a specific property of the configuration object.
 </ReferenceCard>
 
 <ReferenceCard name="$mixin" type="mixin">
-  The mixin reference to run when the watched property has changed.
+  The mixin reference to run when the watched property has changed. It is passed the name of the action that changed the property as its only argument: `"set"`, `"merge"` or `"remove"`.
 </ReferenceCard>
 
 ### unwatch
@@ -292,7 +307,7 @@ Remove a watcher to a specific property of the configuration object.
 
 <ReferenceBar type="mixin" />
 
-Log to console the entire or a specific value in the configuration map.
+Log to console the entire configuration map or a specific value.
 
 #### Arguments
 
