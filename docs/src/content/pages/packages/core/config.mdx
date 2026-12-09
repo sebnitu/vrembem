@@ -140,17 +140,39 @@ Set an option in the configuration map by providing a key and value to store, or
 
 <ReferenceBar type="mixin" />
 
-Merges a map value of the configuration object with a provided map value.
+Merges a map value of the configuration object with a provided map value, keeping the existing entries of the map. Pass a map of key/map pairs to merge multiple options at once.
 
 #### Arguments
 
-<ReferenceCard name="$key" type="string">
-  The name of the property to merge maps with.
+<ReferenceCard name="$key" type="string | map">
+  The name of the property to merge maps with. Can be passed a map of key/map pairs, in which case each key is merged with its existing map value and `$map` is omitted.
 </ReferenceCard>
 
-<ReferenceCard name="$map" type="string">
+<ReferenceCard name="$map" type="map" defaults="null">
   The map to be merged with the existing map value.
 </ReferenceCard>
+
+#### Example
+
+<CodeExample lang="scss">
+```scss
+// Merge a single option
+@include config.merge("breakpoints", (
+  "sidebar": 960px
+));
+
+// Merge multiple options using a map
+@include config.merge((
+  "breakpoints": (
+    "sidebar": 960px,
+    "aside": 1200px
+  ),
+  "palette": (
+    "warm-green": oklch(60% 40% 138deg)
+  )
+));
+```
+</CodeExample>
 
 ### merge-with-default
 
