@@ -422,8 +422,8 @@ $-events: ();
       $prop: list.nth($props, $i);
       $value: map.get($-tokens, $component, $prop);
 
-      // Check if the property exists in the component or its default theme
-      @if map.has-key($-tokens, $component, $prop) or map.has-key($-tokens, $component, "themes", config.get(li("theme-default"), "light"), $prop) {
+      // Check if the property exists in the component, its default theme, or in the palette map
+      @if map.has-key($-tokens, $component, $prop) or map.has-key($-tokens, $component, "themes", config.get(li("theme-default"), "light"), $prop) or ($component == "core" and map.has-key($-tokens, "palette", $prop)) {
         // store the reference in our result
         $result: reference($component, $prop, $result);
       }
