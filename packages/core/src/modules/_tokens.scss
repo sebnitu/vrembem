@@ -451,10 +451,10 @@ $-events: ();
 /// also update the entire custom properties map or a stored component map by
 /// passing "*" value to `$component` or `$prop` respectively.
 ///
-/// @param {string} $component
+/// @param {string|map} $component
 ///   The component name to store the custom property under. Set to "*" to
 ///   replace the entire map with the value of `$prop` (must be a map).
-/// @param {string|map} $prop
+/// @param {string|map} $prop (null)
 ///   The custom property name to store. Can be a map containing property and
 ///   value pairs. Values can also contain map of property/value pairs. Set to
 ///   "*" to merge a component map with the value of `$value` (must be a map).
@@ -504,13 +504,20 @@ $-events: ();
 ///     )
 ///   );
 ///
-@mixin set($component, $prop, $value: null) {
+@mixin set($component, $prop: null, $value: null) {
+  // Run set recursively if the component argument is passed a map
+  @if meta.type-of($component) == "map" {
+    @each $key, $value in $component {
+      @include set($key, $value);
+    }
+  }
+
   // If component is set to "*", update the entire custom properties map
   // This primarily allows other modules to more easily modify the CSS var map
   // by circumventing the limitations of what `set` allows.
   // Example in core/themes:
   // @include tokens.set("*", $result);
-  @if $component == "*" {
+  @else if $component == "*" {
     $-tokens: $prop !global;
   }
 
