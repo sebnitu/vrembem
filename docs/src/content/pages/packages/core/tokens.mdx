@@ -376,10 +376,12 @@ Mixin to store and output custom properties scoped to the current selector. Prop
 
 Function to return a custom property reference that has been stored in the custom properties map using `set()`. Can also return the entire custom properties map or one of the stored component maps.
 
+When getting a property from the `core` component, properties that aren't set in `core` are also looked up in the `palette` component. This works because `core` and `palette` custom properties share the same unprefixed names. If a property is set in both, the `core` value is used.
+
 #### Arguments
 
 <ReferenceCard name="$component" type="string">
-  The component name to get the stored custom property from.
+  The component name to get the stored custom property from. If no properties are provided, this value is used as the property name and the component defaults to `core`.
 </ReferenceCard>
 
 <ReferenceCard name="$props..." type="string">
@@ -395,6 +397,16 @@ Function to return a custom property reference that has been stored in the custo
       background: tokens.get("block", "background");
       color: tokens.get("block", "foreground-hover", "foreground");
     }
+
+    // Omit the component to get a core property
+    .title {
+      color: tokens.get("foreground");
+    }
+
+    // Core properties not set in core fall back to the palette component
+    .link {
+      color: tokens.get("primary");
+    }
     ```
   </TabsPanel>
   <TabsPanel label="CSS">
@@ -402,6 +414,14 @@ Function to return a custom property reference that has been stored in the custo
     .block {
       background: var(--vb-block-background);
       color: var(--vb-block-foreground-hover, var(--vb-block-foreground));
+    }
+
+    .title {
+      color: var(--vb-foreground);
+    }
+
+    .link {
+      color: var(--vb-primary);
     }
     ```
   </TabsPanel>

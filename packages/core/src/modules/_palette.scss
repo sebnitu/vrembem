@@ -33,6 +33,7 @@
       @include tokens.set("palette", "#{$name}-l", tokens.get("palette", "#{$value}-l"));
       @include tokens.set("palette", "#{$name}-c", tokens.get("palette", "#{$value}-c"));
       @include tokens.set("palette", "#{$name}-h", tokens.get("palette", "#{$value}-h"));
+      @include tokens.set("palette", $name, tokens.get("palette", $value));
     } @else {
       @include tokens.set("palette", "#{$name}-l", round-to(color.channel($value, "lightness", $space: oklch), $decimal));
       @include tokens.set("palette", "#{$name}-c", round-to(color.channel($value, "chroma", $space: oklch), $decimal));

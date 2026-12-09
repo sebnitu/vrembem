@@ -293,7 +293,7 @@
     "dark": "oklch(80% calc(var(--vb-primary-c) * 0.8) var(--vb-primary-h))"
   },
   "--vb-danger": {
-    "light": "oklch(70% var(--vb-danger-c) var(--vb-danger-h))",
+    "light": "oklch(60% var(--vb-danger-c) var(--vb-danger-h))",
     "dark": "oklch(80% calc(var(--vb-danger-c) * 0.8) var(--vb-danger-h))"
   },
   "--vb-danger-contrast": {
