@@ -222,7 +222,7 @@ $-flags: ("breakpoints", "defaults", "variants");
 /// @param {map} $map (null)
 ///   The map to be merged with the existing map value.
 ///
-@mixin merge($key, $map) {
+@mixin merge($key, $map: null) {
   // If key is a map, loop through and call merge recursively
   @if meta.type-of($key) == "map" and not $map {
     @each $k, $v in $key {
