@@ -5,18 +5,13 @@
 @use "@vrembem/core/config";
 @use "@vrembem/core/tokens";
 
-// Set config options
-@include config.set(
-  "prefix-tokens",
-  (
-    "default": "vb",
-    "astro": ""
-  )
-);
-
 // Add custom palette values
 // prettier-ignore
 @include config.merge((
+  "prefix-tokens": (
+    "default": "vb",
+    "astro": ""
+  ),
   "palette": (
     "warm-green": oklch(60% 40% 138deg),
     "pale-green": oklch(74% 8% 156deg),

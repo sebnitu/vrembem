@@ -245,7 +245,17 @@ $-flags: ("breakpoints", "defaults", "variants");
   @each $k, $v in $pairs {
     // Ensure that the key exists before trying to merge
     @if map.has-key($result, $k) {
-      $v: map.merge(map.get($result, $k), $v);
+      $current-value: map.get($result, $k);
+
+      // Only merge if both the current value and provided value are both maps
+      @if meta.type-of($current-value) == "map" and meta.type-of($v) == "map" {
+        $v: map.merge($current-value, $v);
+      }
+    }
+
+    // A non-map can't extend a map default, so it replaces it
+    @if meta.type-of($v) != "map" {
+      $-config-replace: map.set($-config-replace, $k, true) !global;
     }
 
     $result: map.set($result, $k, $v);
