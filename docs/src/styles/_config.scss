@@ -16,39 +16,22 @@
 
 // Add custom palette values
 // prettier-ignore
-@include config.merge("palette", (
-  "warm-green": oklch(60% 40% 138deg),
-  "pale-green": oklch(74% 8% 156deg),
-  "pale-blue": oklch(62% 12% 244deg),
-));
-
-// Add custom site themes
-// prettier-ignore
-@include tokens.set("core", (
-  "forest": tokens.get("palette-remap", (
-    "neutral": "pale-green",
-    "primary": "warm-green"
-  )),
-  "ocean": tokens.get("palette-remap", (
-    "neutral": "pale-blue",
-    "primary": "blue"
-  )),
-));
-
-// Set custom breakpoints
-@include config.merge(
-  "breakpoints",
-  (
+@include config.merge((
+  "palette": (
+    "warm-green": oklch(60% 40% 138deg),
+    "pale-green": oklch(74% 8% 156deg),
+    "pale-blue": oklch(62% 12% 244deg),
+  ),
+  "breakpoints": (
     "sidebar": 960px,
     "aside": 1200px
   )
-);
+));
 
-// Set custom core tokens
+// Set custom tokens
 // prettier-ignore
-@include tokens.set(
-  "core", 
-  (
+@include tokens.set((
+  "core": (
     "background-glass": oklch(from tokens.get("background") l c h / 70%),
     "padding-dynamic": clamp(1.25rem, 3vw + 0.5rem, 3rem),
     "light": (
@@ -60,21 +43,21 @@
       "type": "mode",
       "fold-shadow-start": tokens.get("palette", "neutral", "950", $a: 12%),
       "fold-shadow-end": tokens.get("palette", "neutral", "950", $a: 0%)
-    )
-  )
-);
-
-// Set custom components tokens
-@include tokens.set(
-  "content",
-  (
+    ),
+    "forest": tokens.get("palette-remap", (
+      "neutral": "pale-green",
+      "primary": "warm-green"
+    )),
+    "ocean": tokens.get("palette-remap", (
+      "neutral": "pale-blue",
+      "primary": "blue"
+    )),
+  ),
+  "content": (
     "font-size": tokens.get("font-size-lg"),
     "line-height": 1.7778
-  )
-);
-@include tokens.set(
-  "layout",
-  (
+  ),
+  "layout": (
     "width": 80rem,
     "padding": (
       "type": "breakpoints",
@@ -87,11 +70,8 @@
       "initial": 74px,
       "sidebar": 90px
     )
-  )
-);
-@include tokens.set(
-  "main",
-  (
+  ),
+  "main": (
     "content-width": 42rem,
     "content-padding-x": (
       "type": "breakpoints",
@@ -105,11 +85,8 @@
     ),
     "aside-width": 14rem,
     "aside-padding": 1rem
-  )
-);
-@include tokens.set(
-  "astro",
-  (
+  ),
+  "astro": (
     "code-background": tokens.get("background-alt"),
     "code-foreground": tokens.get("foreground"),
     "code-color-text": tokens.get("foreground"),
@@ -136,4 +113,4 @@
       "code-token-link": #f97583
     )
   )
-);
+));
