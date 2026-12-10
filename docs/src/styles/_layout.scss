@@ -88,4 +88,13 @@
       content: none;
     }
   }
+
+  @media (prefers-color-scheme: dark) {
+    :root,
+    [data-mode="auto"] {
+      .layout__sidebar::after {
+        content: none;
+      }
+    }
+  }
 }

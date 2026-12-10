@@ -7,11 +7,19 @@
   width: 100%;
   height: 2rem;
   background: linear-gradient(178deg, tokens.get("fold-shadow-start") 0, tokens.get("fold-shadow-end") 2rem);
-  
 }
 
 [data-mode="dark"] {
   .fold-shadow::after {
     content: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root,
+  [data-mode="auto"] {
+    .fold-shadow::after {
+      content: none;
+    }
   }
 }
