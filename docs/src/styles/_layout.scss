@@ -82,4 +82,10 @@
       padding: 0;
     }
   }
+
+  [data-mode="dark"] {
+    .layout__sidebar::after {
+      content: none;
+    }
+  }
 }
