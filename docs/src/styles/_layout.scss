@@ -82,4 +82,19 @@
       padding: 0;
     }
   }
+
+  [data-mode="dark"] {
+    .layout__sidebar::after {
+      content: none;
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root,
+    [data-mode="auto"] {
+      .layout__sidebar::after {
+        content: none;
+      }
+    }
+  }
 }

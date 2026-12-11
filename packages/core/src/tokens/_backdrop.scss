@@ -2,14 +2,15 @@
 @include tokens.set(
   "core",
   (
+    "backdrop-filter": blur(4px),
     "light": (
       "type": "mode",
-      "backdrop-color": tokens.get("palette", "neutral", "900"),
+      "backdrop-color": tokens.get("palette", "neutral", "950"),
       "backdrop-opacity": 80%
     ),
     "dark": (
       "type": "mode",
-      "backdrop-color": black,
+      "backdrop-color": tokens.get("palette", "neutral", 8%),
       "backdrop-opacity": 72%
     )
   )

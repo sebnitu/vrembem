@@ -4,15 +4,15 @@
   (
     "light": (
       "type": "mode",
-      "shadow-color": tokens.get("palette", "neutral", "600", $a: 8%),
-      "box-shadow-outline-color": tokens.get("palette", "neutral", "600", $a: 8%),
-      "drop-shadow-outline-color": tokens.get("palette", "neutral", "600", $a: 32%)
+      "shadow-color": tokens.get("palette", "neutral", "950", $a: 8%),
+      "box-shadow-outline-color": tokens.get("palette", "neutral", "950", $a: 16%),
+      "drop-shadow-outline-color": tokens.get("palette", "neutral", "950", $a: 32%)
     ),
     "dark": (
       "type": "mode",
-      "shadow-color": color-mix(in oklch, black 8%, transparent),
-      "box-shadow-outline-color": color-mix(in oklch, black 16%, transparent),
-      "drop-shadow-outline-color": color-mix(in oklch, black 32%, transparent)
+      "shadow-color": color-mix(in oklch, black 16%, transparent),
+      "box-shadow-outline-color": color-mix(in oklch, white 16%, transparent),
+      "drop-shadow-outline-color": color-mix(in oklch, white 32%, transparent)
     )
   )
 );

@@ -23,8 +23,8 @@ dialog#{core.bem("modal")} {
   transition-behavior: allow-discrete;
 
   &::backdrop {
-    opacity: tokens.get("modal", "backdrop-opacity", tokens.get("backdrop-opacity"));
-    background-color: tokens.get("modal", "backdrop-color", tokens.get("backdrop-color"));
+    background-color: oklch(from tokens.get("modal", "backdrop-color", tokens.get("backdrop-color")) l c h / tokens.get("modal", "backdrop-opacity", tokens.get("backdrop-opacity")));
+    backdrop-filter: tokens.get("modal", "backdrop-filter", tokens.get("backdrop-filter"));
     transition-timing-function: tokens.get("modal", "transition-timing-function", tokens.get("transition-timing-function"));
     transition-duration: tokens.get("modal", "transition-duration", tokens.get("transition-duration"));
     transition-property: tokens.get("modal", "transition-property", (opacity, display, transform, overlay));
