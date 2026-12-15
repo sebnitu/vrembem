@@ -422,8 +422,8 @@ $-events: ();
       $prop: list.nth($props, $i);
       $value: map.get($-tokens, $component, $prop);
 
-      // Check if the property exists in the component or its default theme
-      @if map.has-key($-tokens, $component, $prop) or map.has-key($-tokens, $component, "themes", config.get(li("theme-default"), "light"), $prop) {
+      // Check if the property exists in the component, its default theme, or in the palette map
+      @if map.has-key($-tokens, $component, $prop) or map.has-key($-tokens, $component, "themes", config.get(li("theme-default"), "light"), $prop) or ($component == "core" and map.has-key($-tokens, "palette", $prop)) {
         // store the reference in our result
         $result: reference($component, $prop, $result);
       }
@@ -451,10 +451,10 @@ $-events: ();
 /// also update the entire custom properties map or a stored component map by
 /// passing "*" value to `$component` or `$prop` respectively.
 ///
-/// @param {string} $component
+/// @param {string|map} $component
 ///   The component name to store the custom property under. Set to "*" to
 ///   replace the entire map with the value of `$prop` (must be a map).
-/// @param {string|map} $prop
+/// @param {string|map} $prop (null)
 ///   The custom property name to store. Can be a map containing property and
 ///   value pairs. Values can also contain map of property/value pairs. Set to
 ///   "*" to merge a component map with the value of `$value` (must be a map).
@@ -504,13 +504,20 @@ $-events: ();
 ///     )
 ///   );
 ///
-@mixin set($component, $prop, $value: null) {
+@mixin set($component, $prop: null, $value: null) {
+  // Run set recursively if the component argument is passed a map
+  @if meta.type-of($component) == "map" {
+    @each $key, $value in $component {
+      @include set($key, $value);
+    }
+  }
+
   // If component is set to "*", update the entire custom properties map
   // This primarily allows other modules to more easily modify the CSS var map
   // by circumventing the limitations of what `set` allows.
   // Example in core/themes:
   // @include tokens.set("*", $result);
-  @if $component == "*" {
+  @else if $component == "*" {
     $-tokens: $prop !global;
   }
 
@@ -648,6 +655,22 @@ $-events: ();
   }
 }
 
+/// Checks whether a prop is defined by the core component, either directly or
+/// in the default theme. Other themes are not checked because they override a
+/// base definition instead of replacing it. For example, a theme that remaps
+/// `primary-l` still relies on the palette's default `primary-l`.
+///
+/// @param {string} $prop
+///   The prop name to check for in the core component.
+///
+/// @return {boolean}
+///
+/// @access private
+///
+@function -core-defines($prop) {
+  @return map.has-key($-tokens, "core", $prop) or map.has-key($-tokens, "core", "themes", config.get(li("theme-default"), "light"), $prop);
+}
+
 /// Output all custom properties of a provided component.
 ///
 /// @param {string} $component
@@ -662,7 +685,11 @@ $-events: ();
 
     // Loop through the property map
     @each $prop, $value in $property-map {
-      @if not map.has-key($-scoped, $component, $prop) {
+      // The core and palette components share the same unprefixed custom
+      // property names, so a palette prop is skipped if core defines it
+      $is-overridden: $component == "palette" and -core-defines($prop);
+
+      @if not map.has-key($-scoped, $component, $prop) and not $is-overridden {
         @include define($component, $prop, $value);
       }
     }

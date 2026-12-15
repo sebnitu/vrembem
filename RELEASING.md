@@ -19,7 +19,7 @@ flowchart LR
 
 ## Monthly release
 
-1. **Open the release PR** from `next` into `main`, titled `Release v<version>` (for example `Release v7.1.0`). Choose the version by the highest label of the PRs being released: `PR: breaking` is a major bump, `PR: feat` a minor bump and anything else a patch.
+1. **Open the release PR** from `next` into `main`, titled `Release v<version>` (for example `Release v7.1.0`). Choose the version by the highest label of the PRs being released: `PR: breaking` is a major bump, `PR: feat` a minor bump and anything else a patch. Only packages with changes are bumped by default. Add the `Release: force-publish` label to bump every package instead (the preview in the description shows which mode is active).
 
 2. **Review the PR.** The `Release Preview` workflow writes the draft changelog entry into the PR description and refreshes it whenever new PRs are merged into `next` or the title changes. It only replaces its own block (between `<!-- release-preview:start -->` and `<!-- release-preview:end -->`), so anything else you write in the description is kept. Two checks must pass before merging:
    - `release-title` fails unless the title is exactly `Release v<version>`, the version is higher than the current one and its tag doesn't exist yet.

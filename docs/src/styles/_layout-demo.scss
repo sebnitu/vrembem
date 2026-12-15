@@ -3,12 +3,12 @@
   "layout",
   (
     "light": (
-      "type": "theme",
+      "type": "mode",
       "background-color": oklch(from magenta l c h / 5%),
       "background-stripe": oklch(from magenta l c h / 10%)
     ),
     "dark": (
-      "type": "theme",
+      "type": "mode",
       "background-color": oklch(from magenta l c h / 10%),
       "background-stripe": oklch(from magenta l c h / 20%)
     )

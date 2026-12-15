@@ -4,12 +4,12 @@
   "menu",
   (
     "light": (
-      "type": "theme",
+      "type": "mode",
       "collection-active-foreground": tokens.get("foreground-action"),
       "collection-active-background": tokens.get("background")
     ),
     "dark": (
-      "type": "theme",
+      "type": "mode",
       "collection-active-foreground": tokens.get("background"),
       "collection-active-background": tokens.get("foreground-action")
     )
