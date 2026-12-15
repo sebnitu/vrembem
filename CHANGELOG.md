@@ -18,6 +18,22 @@ Dependency updates (`PR: dep`) are not listed.
 
 <!-- Release process: see RELEASING.md -->
 
+## v7.1.0 (2026-12-15)
+
+### :tada: New Feature
+* `core`, `modal`
+  * [#3097](https://github.com/sebnitu/vrembem/pull/3097) Enhance dark mode styles and improve backdrop visibility
+* `core`
+  * [#3096](https://github.com/sebnitu/vrembem/pull/3096) Allow passing a single map to tokens.set instead of requiring individual component scoped calls
+  * [#3094](https://github.com/sebnitu/vrembem/pull/3094) Allow passing a single map argument to config merge calls
+
+### :house: Refactor
+* `core`
+  * [#3095](https://github.com/sebnitu/vrembem/pull/3095) Resolve core tokens from the palette and skip duplicate palette output
+
+### :hammer: Chore
+* [#3093](https://github.com/sebnitu/vrembem/pull/3093) Allow to bumping all packages in a release PR using label
+
 ## v7.0.1 (2026-12-01)
 
 ### :bug: Bug Fix
