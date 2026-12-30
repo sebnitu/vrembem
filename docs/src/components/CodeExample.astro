@@ -55,43 +55,35 @@ function getTabCode(tab: TabFile) {
 ---
 
 <div class={`code-example ${classes.join(" ")}`.trim()} {style}>
-  {
-    Astro.slots.has("demo") && (
-      <div class="code-example__demo">
-        <slot name="demo" />
+  {Astro.slots.has("demo") && (
+    <div class="code-example__demo">
+      <slot name="demo" />
+    </div>
+  )}
+  {Astro.slots.has("output") && (
+    <div id={`code-example-output-${uid}`} class="code-example__output">
+      <div class={`code-example__inner ${flush ? "padding-0" : ""}`.trim()}>
+        <slot name="output" />
       </div>
-    )
-  }
-  {
-    Astro.slots.has("output") && (
-      <div id={`code-example-output-${uid}`} class="code-example__output">
-        <div class={`code-example__inner ${flush ? "padding-0" : ""}`.trim()}>
-          <slot name="output" />
-        </div>
-      </div>
-    )
-  }
-  {
-    iframe && (
-      <div class="code-example__output">
-        <iframe src={iframe} />
-      </div>
-    )
-  }
-  {
-    !tabs && (
-      <div class="code-example__toolbar">
-        <div class="flex-grow">{label || lang?.toUpperCase()}</div>
-        {resettable && (
-          <ResetExampleButton target={`code-example-output-${uid}`} />
-        )}
-      </div>
-    )
-  }
-  {
-    (tabs || Astro.slots.has("default")) && (
-      <div class="code-example__input">
-        {expandable && (
+    </div>
+  )}
+  {iframe && (
+    <div class="code-example__output">
+      <iframe src={iframe} />
+    </div>
+  )}
+  {!tabs && (
+    <div class="code-example__toolbar">
+      <div class="flex-grow">{label || lang?.toUpperCase()}</div>
+      {resettable && (
+        <ResetExampleButton target={`code-example-output-${uid}`} />
+      )}
+    </div>
+  )}
+  {(tabs || Astro.slots.has("default")) && (
+    <div class="code-example__input">
+      {expandable && (
+        <>
           <div class="code-example__actions">
             <span class="button button--size-sm background scroll-lock-hint">
               <Icon name="lock-simple-open-bold" size="sm" />
@@ -106,46 +98,44 @@ function getTabCode(tab: TabFile) {
             </button>
           </div>
           <div class="scroll-lock-screen"></div>
-        )}
-        {!tabs && <slot />}
-        {tabs === true && (
-          <Tabs syncKey={tabsSyncKey} label={tabsLabel}>
-            <slot />
-          </Tabs>
-        )}
-        {Array.isArray(tabs) && (
-          <Tabs syncKey={tabsSyncKey} label={tabsLabel}>
-            {tabs.map((tab: TabFile) => (
-              <TabsPanel label={tab.label}>
-                <CodeBlock nopre>
-                  <Code
-                    code={getTabCode(tab)}
-                    lang={lang as any}
-                    theme="css-variables"
-                    class="pre"
-                  />
-                </CodeBlock>
-              </TabsPanel>
-            ))}
-          </Tabs>
-        )}
-      </div>
-    )
-  }
-  {
-    iframe && (
-      <div class="code-example__input">
-        <CodeBlock nopre>
-          <Code
-            code={getFileContent(path.join("public", iframe))}
-            lang="html"
-            theme="css-variables"
-            class="pre"
-          />
-        </CodeBlock>
-      </div>
-    )
-  }
+        </>
+      )}
+      {!tabs && <slot />}
+      {tabs === true && (
+        <Tabs syncKey={tabsSyncKey} label={tabsLabel}>
+          <slot />
+        </Tabs>
+      )}
+      {Array.isArray(tabs) && (
+        <Tabs syncKey={tabsSyncKey} label={tabsLabel}>
+          {tabs.map((tab: TabFile) => (
+            <TabsPanel label={tab.label}>
+              <CodeBlock nopre>
+                <Code
+                  code={getTabCode(tab)}
+                  lang={lang as any}
+                  theme="css-variables"
+                  class="pre"
+                />
+              </CodeBlock>
+            </TabsPanel>
+          ))}
+        </Tabs>
+      )}
+    </div>
+  )}
+  {iframe && (
+    <div class="code-example__input">
+      <CodeBlock nopre>
+        <Code
+          code={getFileContent(path.join("public", iframe))}
+          lang="html"
+          theme="css-variables"
+          class="pre"
+        />
+      </CodeBlock>
+    </div>
+  )}
 </div>
 
 <script>
