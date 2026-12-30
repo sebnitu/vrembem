@@ -15,24 +15,20 @@ if (icon) classes.push("has-icon");
 ---
 
 <div class={classes.join(" ")}>
-  {
-    icon && (
-      <span class="code-block__icon">
-        <Icon name={icon} size="sm" />
-      </span>
-    )
-  }
-  {
-    nopre ? (
-      <slot />
-    ) : inline ? (
-      // prettier-ignore
-      <pre tabindex="0" class="pre"><code set:html={inline} /></pre>
-    ) : (
-      // prettier-ignore
-      <pre tabindex="0" class="pre"><slot /></pre>
-    )
-  }
+  {icon && (
+    <span class="code-block__icon">
+      <Icon name={icon} size="sm" />
+    </span>
+  )}
+  {nopre ? (
+    <slot />
+  ) : inline ? (
+    // prettier-ignore
+    <pre tabindex="0" class="pre"><code set:html={inline} /></pre>
+  ) : (
+    // prettier-ignore
+    <pre tabindex="0" class="pre"><slot /></pre>
+  )}
   <button
     type="button"
     popovertarget={`popover-${uid}`}
