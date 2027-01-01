@@ -31,7 +31,7 @@ flowchart LR
    - `verify` builds, lints and tests `main`
    - `release` adds the changelog entry, bumps the version, tags and pushes to `main` (`npm run release`)
    - `publish` publishes the packages to NPM (prereleases use the `next` dist-tag)
-   - `github-release` creates the GitHub release from the matching `## <version>` section in `CHANGELOG.md`
+   - `github-release` creates the GitHub release from the matching `## v<version>` section in `CHANGELOG.md`
    - `sync-next.yml` triggers automatically on the push to `main` and merges `main` back into `next` (opening a PR if there are conflicts)
 
 4. **Check the result.** Confirm the run is green and the release shows up on [GitHub](https://github.com/sebnitu/vrembem/releases) and [NPM](https://www.npmjs.com/package/vrembem). The tag pushed by the `release` job also triggers the `Deploy` workflow, which deploys the docs once per stable release (prereleases don't deploy). To redeploy after a docs-only change on `main`, run **Actions → Deploy → Run workflow** from `main`.
