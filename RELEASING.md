@@ -67,10 +67,6 @@ Merging a hotfix PR into `main` doesn't release it. The fix is released with the
 
 Prereleases use a hyphenated version such as `Release v7.1.0-beta.0`. The `publish` job publishes them to the `next` dist-tag instead of `latest`, and the GitHub release is marked as a prerelease. The changelog for the stable release that follows includes everything since the last stable tag, so changes from earlier prereleases are not lost.
 
-## Canary from next
-
-To publish the current state of `next` for testing, run **Actions → Release → Run workflow** with **Use workflow from** set to `next` and leave **version** blank. This builds, lints and tests, then publishes a canary version (for example `7.1.0-next.0+abc1234`) to the `next` dist-tag without tagging or committing. Install it with `npm install vrembem@next`.
-
 ## Release setup
 
 The automation depends on these repository settings:
