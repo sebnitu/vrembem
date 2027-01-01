@@ -6,28 +6,23 @@
  * release PR is merged, and it can be run locally as a fallback.
  *
  * Usage:
- *   npm run release -- <version> [--dry-run] [--force-publish]
+ *   npm run release -- <version> [--dry-run]
  *
  * Options:
- *   --dry-run        Run all checks and preview the changelog entry without
- *                    changing anything
- *   --force-publish  Bump all packages, not only the ones with changes
+ *   --dry-run  Run all checks and preview the changelog entry without
+ *              changing anything
  */
 
 import { compare, fail, latestVersion, run, versionPattern } from "./lib.mjs";
 
-const usage =
-  "Usage: npm run release -- <version> [--dry-run] [--force-publish]";
+const usage = "Usage: npm run release -- <version> [--dry-run]";
 
 const args = process.argv.slice(2);
 const flags = args.filter((arg) => arg.startsWith("--"));
 const [input] = args.filter((arg) => !arg.startsWith("--"));
 const dryRun = flags.includes("--dry-run");
-const forcePublish = flags.includes("--force-publish");
 
-const unknown = flags.filter(
-  (flag) => !["--dry-run", "--force-publish"].includes(flag)
-);
+const unknown = flags.filter((flag) => flag !== "--dry-run");
 if (unknown.length) fail(`Unknown option: ${unknown.join(", ")}\n${usage}`);
 if (!input) fail(usage);
 
@@ -84,15 +79,7 @@ if (dryRun) {
 // A failure after this point can leave a local changelog commit. Discard it
 // with `git reset --hard origin/main` before trying again.
 run("node", ["scripts/changelog.mjs", tag, "--commit"], { stdio: "inherit" });
-run(
-  "npx",
-  [
-    "lerna",
-    "version",
-    version,
-    "--yes",
-    ...(forcePublish ? ["--force-publish"] : [])
-  ],
-  { stdio: "inherit" }
-);
+run("npx", ["lerna", "version", version, "--force-publish", "--yes"], {
+  stdio: "inherit"
+});
 console.log(`\nPushed ${tag}.`);

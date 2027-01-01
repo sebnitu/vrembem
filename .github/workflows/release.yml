@@ -17,10 +17,6 @@ on:
         description: Hotfix version to release from main (for example 7.0.1)
         required: true
         type: string
-      force-publish:
-        description: Bump all packages, not only the ones with changes
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -132,16 +128,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.prepare.outputs.version }}
-          # Manual runs use the input, release PRs use the label
-          FORCE_PUBLISH: "${{ inputs.force-publish || contains(github.event.pull_request.labels.*.name, 'Release: force-publish') }}"
         run: |
           if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" > /dev/null; then
             echo "v$VERSION is already tagged, skipping."
             exit 0
           fi
-          args=("$VERSION")
-          [ "$FORCE_PUBLISH" = "true" ] && args+=(--force-publish)
-          npm run release -- "${args[@]}"
+          npm run release -- "$VERSION"
 
   # Only this job authenticates to NPM
   publish:
