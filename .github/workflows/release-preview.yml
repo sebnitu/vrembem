@@ -98,7 +98,7 @@ jobs:
             if ! version=$(node scripts/release-title.mjs "$PR_TITLE" 2>&1); then
               echo "⚠️ $version"
             elif entry=$(node scripts/changelog.mjs "v$version" --dry-run 2> "$RUNNER_TEMP/warnings.txt"); then
-              echo "Draft \`CHANGELOG.md\` entry for **v$version**. Merging this PR releases it automatically: the changelog and version are committed, tagged, published to NPM and added to GitHub releases."
+              echo "Draft \`CHANGELOG.md\` entry for **v$version**. Merging this PR releases it automatically: the changelog and version are committed, tagged, shipped and added to GitHub releases."
               echo
               echo "$entry"
               if [ -s "$RUNNER_TEMP/warnings.txt" ]; then

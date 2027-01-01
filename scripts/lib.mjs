@@ -3,6 +3,7 @@
  */
 
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 
 export const versionPattern = /^\d+\.\d+\.\d+(-[\w.]+)?$/;
 
@@ -52,4 +53,17 @@ export function latestVersion({ stable = false, prefix = "" } = {}) {
     .sort(compare)
     .at(-1);
   return version ? `${prefix}${version}` : null;
+}
+
+// Returns glob workspace roots from package.json (e.g. ["packages"] from ["packages/*", "docs"])
+export function workspaceRoots() {
+  const pkg = JSON.parse(
+    readFileSync(new URL("../package.json", import.meta.url), "utf8")
+  );
+  const list = Array.isArray(pkg.workspaces)
+    ? pkg.workspaces
+    : (pkg.workspaces?.packages ?? []);
+  return list
+    .filter((entry) => entry.endsWith("/*"))
+    .map((entry) => entry.slice(0, -2));
 }

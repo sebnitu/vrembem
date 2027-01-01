@@ -2,7 +2,7 @@
 
 /**
  * Prepares a release from `main`: adds the changelog entry, then bumps the
- * version, tags and pushes using lerna. The Release workflow runs this after a
+ * version, commits, tags and pushes. The Release workflow runs this after a
  * release PR is merged, and it can be run locally as a fallback.
  *
  * Usage:
@@ -13,6 +13,7 @@
  *              changing anything
  */
 
+import { existsSync } from "node:fs";
 import { compare, fail, latestVersion, run, versionPattern } from "./lib.mjs";
 
 const usage = "Usage: npm run release -- <version> [--dry-run]";
@@ -29,7 +30,7 @@ if (!input) fail(usage);
 const version = input.replace(/^v/, "");
 const tag = `v${version}`;
 if (!versionPattern.test(version)) {
-  fail(`Invalid version "${input}". Expected a format like 7.1.0 or v7.1.0.`);
+  fail(`Invalid version "${input}". Expected a format like 1.0.0 or v1.0.0.`);
 }
 
 // Preflight checks
@@ -76,10 +77,19 @@ if (dryRun) {
   process.exit(0);
 }
 
-// A failure after this point can leave a local changelog commit. Discard it
-// with `git reset --hard origin/main` before trying again.
+// A failure after this point can leave local commits. Discard them with
+// `git reset --hard origin/main` before trying again.
 run("node", ["scripts/changelog.mjs", tag, "--commit"], { stdio: "inherit" });
-run("npx", ["lerna", "version", version, "--force-publish", "--yes"], {
-  stdio: "inherit"
-});
+if (existsSync(new URL("../lerna.json", import.meta.url))) {
+  run("npx", ["lerna", "version", version, "--force-publish", "--yes"], {
+    stdio: "inherit"
+  });
+} else {
+  run("npm", ["pkg", "set", `version=${version}`]);
+  run("npm", ["install", "--package-lock-only"]);
+  run("git", ["add", "package.json", "package-lock.json"]);
+  run("git", ["commit", "-m", `chore(release): ${tag}`]);
+  run("git", ["tag", "-a", tag, "-m", tag]);
+  run("git", ["push", "origin", "main", "--follow-tags"]);
+}
 console.log(`\nPushed ${tag}.`);

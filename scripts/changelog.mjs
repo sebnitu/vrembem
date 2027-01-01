@@ -4,9 +4,9 @@
  * Generates the changelog entry for a release and adds it to CHANGELOG.md.
  *
  * The entry lists the merged PRs with a `PR: *` label since the last stable
- * release, grouped by label and by the packages each PR touched. Commits pushed
- * straight to a branch are included when they use a conventional prefix such
- * as `fix:` or `feat:`. `PR: dep` PRs and unlabeled PRs are left out.
+ * release, grouped by label (and by workspace package in monorepos). Commits
+ * pushed straight to a branch are included when they use a conventional prefix
+ * such as `fix:` or `feat:`. `PR: dep` PRs and unlabeled PRs are left out.
  *
  * Usage:
  *   npm run changelog -- <version> [--dry-run] [--commit] [--from <ref>] [--to <ref>]
@@ -25,7 +25,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs, promisify } from "node:util";
-import { fail, latestVersion, run } from "./lib.mjs";
+import { fail, latestVersion, run, workspaceRoots } from "./lib.mjs";
 
 const execFileAsync = promisify(execFile);
 const changelogPath = new URL("../CHANGELOG.md", import.meta.url);
@@ -78,7 +78,7 @@ async function main() {
 
   const version = input.startsWith("v") ? input : `v${input}`;
   if (!/^v\d+\.\d+\.\d+(-[\w.]+)?$/.test(version)) {
-    fail(`Invalid version "${input}". Expected a format like 7.0.0 or v7.0.0.`);
+    fail(`Invalid version "${input}". Expected a format like 1.0.0 or v1.0.0.`);
   }
 
   const changelog = readFileSync(changelogPath, "utf8");
@@ -122,6 +122,9 @@ export async function collect({
   to: toRef,
   includePackages = true
 } = {}) {
+  const roots = includePackages ? workspaceRoots() : [];
+  const hasPackages = roots.length > 0;
+
   const repo =
     process.env.GITHUB_REPOSITORY ||
     run("gh", [
@@ -187,7 +190,7 @@ export async function collect({
       }
       return;
     }
-    const files = includePackages
+    const files = hasPackages
       ? await gh([
           "api",
           `repos/${repo}/pulls/${pr.number}/files`,
@@ -199,7 +202,7 @@ export async function collect({
     entries.push({
       order: pr.number,
       label,
-      packages: includePackages ? packages(files.split("\n")) : [],
+      packages: hasPackages ? packages(files.split("\n"), roots) : [],
       line: `[#${pr.number}](https://github.com/${repo}/pull/${pr.number}) ${pr.title}`
     });
   });
@@ -209,12 +212,12 @@ export async function collect({
   for (const commit of direct) {
     const label = commitLabel(commit.subject);
     if (!label) continue;
-    const files = includePackages
+    const files = hasPackages
       ? run("git", ["show", "--name-only", "--format=", commit.sha]).split("\n")
       : [];
     entries.push({
       label,
-      packages: includePackages ? packages(files) : [],
+      packages: hasPackages ? packages(files, roots) : [],
       line: `[${commit.sha.slice(0, 7)}](https://github.com/${repo}/commit/${commit.sha}) ${commit.subject}`
     });
   }
@@ -263,11 +266,12 @@ function commitLabel(subject) {
   return breaking ? "PR: breaking" : commitTypes[type];
 }
 
-// Sorted names of the packages touched by a list of file paths
-function packages(files) {
-  const names = files
-    .map((file) => file.match(/^packages\/([^/]+)\//)?.[1])
-    .filter(Boolean);
+// Sorted names of the workspace packages touched by a list of file paths
+function packages(files, roots) {
+  const pattern = new RegExp(
+    `^(?:${roots.map(escapeRegExp).join("|")})/([^/]+)/`
+  );
+  const names = files.map((file) => file.match(pattern)?.[1]).filter(Boolean);
   return [...new Set(names)].sort();
 }
 
