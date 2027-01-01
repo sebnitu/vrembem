@@ -44,13 +44,12 @@ export function compare(a, b) {
 }
 
 // Returns the highest semver version from existing `v*` tags, or null if none
-export function latestVersion() {
-  return (
-    run("git", ["tag", "--list", "v*"])
-      .split("\n")
-      .map((tag) => tag.slice(1))
-      .filter((version) => versionPattern.test(version))
-      .sort(compare)
-      .at(-1) ?? null
-  );
+export function latestVersion({ stable = false, prefix = "" } = {}) {
+  const version = run("git", ["tag", "--list", "v*"])
+    .split("\n")
+    .map((tag) => tag.slice(1))
+    .filter((v) => versionPattern.test(v) && (!stable || !v.includes("-")))
+    .sort(compare)
+    .at(-1);
+  return version ? `${prefix}${version}` : null;
 }

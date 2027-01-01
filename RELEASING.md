@@ -19,10 +19,10 @@ flowchart LR
 
 ## Monthly release
 
-1. **Open the release PR** from `next` into `main`, titled `Release v<version>` (for example `Release v7.1.0`). Choose the version by the highest label of the PRs being released: `PR: breaking` is a major bump, `PR: feat` a minor bump and anything else a patch.
+1. **Open the release PR** from `next` into `main`, titled `Release`. The `Release Preview` workflow automatically calculates the next version from the PRs being released (`PR: breaking` is a major bump, `PR: feat` a minor bump and anything else a patch) and updates the title to `Release v<version>`. To override the version (for example for a prerelease), set the title to `Release v<version>` directly—an explicit version is never overwritten. Change the title back to `Release` at any time to recalculate it.
 
 2. **Review the PR.** The `Release Preview` workflow writes the draft changelog entry into the PR description and refreshes it whenever new PRs are merged into `next` or the title changes. It only replaces its own block (between `<!-- release-preview:start -->` and `<!-- release-preview:end -->`), so anything else you write in the description is kept. Two checks must pass before merging:
-   - `release-title` fails unless the title is exactly `Release v<version>`, the version is higher than the current one and its tag doesn't exist yet.
+   - `release-title` infers and sets `Release v<version>` when the title is `Release`, and fails unless the resulting title is `Release v<version>`, the version is higher than the current one and its tag doesn't exist yet.
    - `build` runs the build, lint, package checks and tests.
 
 3. **Merge with a merge commit** (no squash). This starts the `Release` workflow, which runs these jobs in order:
