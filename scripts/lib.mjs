@@ -42,3 +42,15 @@ export function compare(a, b) {
   if (!y.pre) return -1;
   return x.pre.localeCompare(y.pre, "en", { numeric: true });
 }
+
+// Returns the highest semver version from existing `v*` tags, or null if none
+export function latestVersion() {
+  return (
+    run("git", ["tag", "--list", "v*"])
+      .split("\n")
+      .map((tag) => tag.slice(1))
+      .filter((version) => versionPattern.test(version))
+      .sort(compare)
+      .at(-1) ?? null
+  );
+}

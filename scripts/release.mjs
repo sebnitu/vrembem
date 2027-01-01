@@ -14,14 +14,10 @@
  *   --force-publish  Bump all packages, not only the ones with changes
  */
 
-import { readFileSync } from "node:fs";
-import { compare, fail, run, versionPattern } from "./lib.mjs";
+import { compare, fail, latestVersion, run, versionPattern } from "./lib.mjs";
 
 const usage =
   "Usage: npm run release -- <version> [--dry-run] [--force-publish]";
-const lernaConfig = JSON.parse(
-  readFileSync(new URL("../lerna.json", import.meta.url), "utf8")
-);
 
 const args = process.argv.slice(2);
 const flags = args.filter((arg) => arg.startsWith("--"));
@@ -67,14 +63,17 @@ if (behind || ahead) {
 
 if (run("git", ["tag", "--list", tag])) fail(`Tag ${tag} already exists.`);
 
-if (compare(version, lernaConfig.version) <= 0) {
+const current = latestVersion();
+if (current && compare(version, current) <= 0) {
   fail(
-    `Version ${version} must be greater than the current version ${lernaConfig.version}.`
+    `Version ${version} must be greater than the current version ${current}.`
   );
 }
 
 if (dryRun) {
-  console.log(`Previewing ${tag} (current version ${lernaConfig.version})\n`);
+  console.log(
+    `Previewing ${tag}${current ? ` (current version ${current})` : ""}\n`
+  );
   run("node", ["scripts/changelog.mjs", tag, "--dry-run"], {
     stdio: "inherit"
   });
