@@ -9,11 +9,13 @@ export const versionPattern = /^\d+\.\d+\.\d+(-[\w.]+)?$/;
 // Runs a command and returns its trimmed output, failing the script on error
 export function run(command, args, options = {}) {
   try {
-    return execFileSync(command, args, {
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "pipe"],
-      ...options
-    }).trim();
+    return (
+      execFileSync(command, args, {
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "pipe"],
+        ...options
+      }) ?? ""
+    ).trim();
   } catch (error) {
     const output = `${error.stdout ?? ""}${error.stderr ?? ""}`.trim();
     fail(`Command failed: ${command} ${args.join(" ")}\n${output}`);

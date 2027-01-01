@@ -14,9 +14,8 @@
  *   --force-publish  Bump all packages, not only the ones with changes
  */
 
-import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-import { compare, fail, versionPattern } from "./lib.mjs";
+import { compare, fail, run, versionPattern } from "./lib.mjs";
 
 const usage =
   "Usage: npm run release -- <version> [--dry-run] [--force-publish]";
@@ -43,16 +42,16 @@ if (!versionPattern.test(version)) {
 }
 
 // Preflight checks
-const branch = capture("git", ["branch", "--show-current"]);
+const branch = run("git", ["branch", "--show-current"]);
 if (branch !== "main")
   fail(`Releases must be made from main (on "${branch}").`);
 
-if (capture("git", ["status", "--porcelain"])) {
+if (run("git", ["status", "--porcelain"])) {
   fail("The working tree has uncommitted changes.");
 }
 
-capture("git", ["fetch", "--tags", "--force", "origin", "main"]);
-const [behind, ahead] = capture("git", [
+run("git", ["fetch", "--tags", "--force", "origin", "main"]);
+const [behind, ahead] = run("git", [
   "rev-list",
   "--left-right",
   "--count",
@@ -66,7 +65,7 @@ if (behind || ahead) {
   );
 }
 
-if (capture("git", ["tag", "--list", tag])) fail(`Tag ${tag} already exists.`);
+if (run("git", ["tag", "--list", tag])) fail(`Tag ${tag} already exists.`);
 
 if (compare(version, lernaConfig.version) <= 0) {
   fail(
@@ -76,36 +75,25 @@ if (compare(version, lernaConfig.version) <= 0) {
 
 if (dryRun) {
   console.log(`Previewing ${tag} (current version ${lernaConfig.version})\n`);
-  run("node", ["scripts/changelog.mjs", tag, "--dry-run"]);
+  run("node", ["scripts/changelog.mjs", tag, "--dry-run"], {
+    stdio: "inherit"
+  });
   console.log(`\nDry run complete. Nothing was changed.`);
   process.exit(0);
 }
 
 // A failure after this point can leave a local changelog commit. Discard it
 // with `git reset --hard origin/main` before trying again.
-run("node", ["scripts/changelog.mjs", tag, "--commit"]);
-run("npx", [
-  "lerna",
-  "version",
-  version,
-  "--yes",
-  ...(forcePublish ? ["--force-publish"] : [])
-]);
+run("node", ["scripts/changelog.mjs", tag, "--commit"], { stdio: "inherit" });
+run(
+  "npx",
+  [
+    "lerna",
+    "version",
+    version,
+    "--yes",
+    ...(forcePublish ? ["--force-publish"] : [])
+  ],
+  { stdio: "inherit" }
+);
 console.log(`\nPushed ${tag}.`);
-
-function capture(command, args) {
-  const result = spawnSync(command, args, { encoding: "utf8" });
-  if (result.status !== 0) {
-    fail(
-      `Command failed: ${command} ${args.join(" ")}\n${result.stderr}`.trim()
-    );
-  }
-  return result.stdout.trim();
-}
-
-function run(command, args) {
-  const result = spawnSync(command, args, { stdio: "inherit" });
-  if (result.status !== 0) {
-    fail(`Command failed: ${command} ${args.join(" ")}`);
-  }
-}
