@@ -1,0 +1,42 @@
+name: Sync next with main
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: sync-next
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Deploy key is a bypass actor on the next ruleset
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: next
+          fetch-depth: 0
+          ssh-key: ${{ secrets.SYNC_DEPLOY_KEY }}
+
+      - name: Merge main into next
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          if git merge --ff-only origin/main || git merge --no-edit origin/main; then
+            git push origin next
+          else
+            # Conflicts need a human, so open a PR instead
+            git merge --abort
+            gh pr create --base next --head main \
+              --title "Sync main into next" \
+              --body "Automatic back-merge failed due to conflicts."
+          fi

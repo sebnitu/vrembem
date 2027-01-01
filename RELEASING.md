@@ -32,11 +32,11 @@ flowchart LR
    - `release` adds the changelog entry, bumps the version, tags and pushes to `main` (`npm run release`)
    - `publish` publishes the packages to NPM (prereleases use the `next` dist-tag)
    - `github-release` creates the GitHub release from the matching `## <version>` section in `CHANGELOG.md`
-   - `sync` merges `main` back into `next`
+   - `sync-next.yml` triggers automatically on the push to `main` and merges `main` back into `next` (opening a PR if there are conflicts)
 
 4. **Check the result.** Confirm the run is green and the release shows up on [GitHub](https://github.com/sebnitu/vrembem/releases) and [NPM](https://www.npmjs.com/package/vrembem). The tag pushed by the `release` job also triggers the `Deploy` workflow, which deploys the docs once per stable release (prereleases don't deploy). To redeploy after a docs-only change on `main`, run **Actions → Deploy → Run workflow** from `main`.
 
-If the `sync` job fails (merge conflict), sync manually:
+If `sync-next.yml` fails (merge conflict), sync manually:
 
 ```sh
 git checkout next && git merge main && git push
@@ -75,7 +75,7 @@ To publish the current state of `next` for testing, run **Actions → Release �
 
 The automation depends on these repository settings:
 
-- **Deploy key.** The `SYNC_DEPLOY_KEY` secret holds a write deploy key, which must be a bypass actor on the rulesets for both `main` and `next`. The `release` job uses it to push the changelog and version commits to `main`, and the `sync` job uses it to push to `next`.
+- **Deploy key.** The `SYNC_DEPLOY_KEY` secret holds a write deploy key, which must be a bypass actor on the rulesets for both `main` and `next`. The `release` job uses it to push the changelog and version commits to `main`, and `sync-next.yml` uses it to push to `next`. Because deploy key pushes trigger `on: push` workflows, the release push to `main` automatically triggers `sync-next.yml`.
 - **NPM trusted publishing.** Each published package has a trusted publisher pointing at the `release.yml` workflow. Don't rename the workflow file without updating NPM.
 - **Required checks.** The `main` ruleset requires `build`, `changelog-label` and `release-title`. The title and label checks are skipped (and pass) for PRs they don't apply to.
 - **Labels.** The `PR: *` labels above must exist in the repository, and Dependabot applies `PR: dep` to its PRs.

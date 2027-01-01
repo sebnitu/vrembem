@@ -215,25 +215,9 @@ jobs:
             --verify-tag \
             "${args[@]}"
 
-  sync:
-    needs: github-release
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      # Deploy key is a bypass actor on the next ruleset
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          ref: next
-          fetch-depth: 0
-          ssh-key: ${{ secrets.SYNC_DEPLOY_KEY }}
-
-      - name: Merge main into next
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin main
-          git merge --no-edit origin/main
-          git push origin next
+  # The `release` job pushes to `main` via `SYNC_DEPLOY_KEY`, which (unlike
+  # `GITHUB_TOKEN`) triggers `sync-next.yml` to merge `main` back into `next`
+  # automatically. Keeping sync in one workflow avoids racing both jobs.
 
   # Publishes the current `next` branch as a canary (for example
   # 7.1.0-next.0+abc1234) to the `next` dist-tag. Doesn't tag or commit.
