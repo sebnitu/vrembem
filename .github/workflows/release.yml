@@ -199,7 +199,7 @@ jobs:
         run: |
           awk -v tag="$TAG" '
             $0 ~ "^## " tag "( |$)" { found = 1; next }
-            found && /^## v/ { exit }
+            found && /^## / { exit }
             found { print }
           ' CHANGELOG.md > "$RUNNER_TEMP/release-notes.md"
           if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/release-notes.md"; then
