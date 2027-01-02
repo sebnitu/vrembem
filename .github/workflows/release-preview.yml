@@ -3,7 +3,7 @@ name: Release Preview
 on:
   pull_request:
     branches: [main]
-    types: [opened, reopened, synchronize, edited, labeled, unlabeled]
+    types: [opened, reopened, synchronize, edited]
 
 permissions: {}
 
@@ -13,32 +13,61 @@ concurrency:
 
 jobs:
   # Required status check. Merging the release PR releases automatically, so
-  # a title without a valid version must block the merge.
+  # a title without a valid version must block the merge. Opening the PR as
+  # `Release` (or resetting it to `Release`) infers the next version and
+  # updates the title automatically.
   release-title:
     if: github.head_ref == 'next' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       contents: read
+      pull-requests: write
+    outputs:
+      title: ${{ steps.title.outputs.title }}
     steps:
+      # Full history and tags are needed to infer the version from PRs since the last release
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-          fetch-tags: true
+          fetch-depth: 0
           persist-credentials: false
 
-      - name: Validate the release PR title
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24.19.0
+
+      - name: Validate or infer the release PR title
+        id: title
         env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
-          if ! version=$(node scripts/release-title.mjs "$PR_TITLE" 2>&1); then
+          title="$PR_TITLE"
+          if [ "$title" = "Release" ]; then
+            if ! next=$(node scripts/next-version.mjs); then
+              echo "::error::Failed to infer the next release version."
+              exit 1
+            fi
+            title="Release v$next"
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" -f title="$title" > /dev/null
+            echo "Updated PR title to **$title**" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "title=$title" >> "$GITHUB_OUTPUT"
+
+          if ! version=$(node scripts/release-title.mjs "$title" 2>&1); then
             echo "::error::$version"
             exit 1
           fi
           echo "Merging will release v$version" >> "$GITHUB_STEP_SUMMARY"
 
   changelog:
-    if: github.head_ref == 'next' && github.event.pull_request.head.repo.full_name == github.repository
+    needs: release-title
+    if: >-
+      !cancelled()
+      && github.head_ref == 'next'
+      && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -60,8 +89,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
-          PR_TITLE: ${{ github.event.pull_request.title }}
-          ALL_PACKAGES: "${{ contains(github.event.pull_request.labels.*.name, 'Release: force-publish') }}"
+          PR_TITLE: ${{ needs.release-title.outputs.title || github.event.pull_request.title }}
         run: |
           {
             echo "<!-- release-preview:start -->"
@@ -70,13 +98,7 @@ jobs:
             if ! version=$(node scripts/release-title.mjs "$PR_TITLE" 2>&1); then
               echo "⚠️ $version"
             elif entry=$(node scripts/changelog.mjs "v$version" --dry-run 2> "$RUNNER_TEMP/warnings.txt"); then
-              echo "Draft \`CHANGELOG.md\` entry for **v$version**. Merging this PR releases it automatically: the changelog and version are committed, tagged, published to NPM and added to GitHub releases."
-              echo
-              if [ "$ALL_PACKAGES" = "true" ]; then
-                echo "📦 **All packages will be bumped** (\`Release: force-publish\` label). Remove the label to bump only the packages with changes."
-              else
-                echo "Only packages with changes will be bumped. Add the \`Release: force-publish\` label to bump all of them."
-              fi
+              echo "Draft \`CHANGELOG.md\` entry for **v$version**. Merging this PR releases it automatically: the changelog and version are committed, tagged, shipped and added to GitHub releases."
               echo
               echo "$entry"
               if [ -s "$RUNNER_TEMP/warnings.txt" ]; then

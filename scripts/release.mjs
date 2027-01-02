@@ -2,57 +2,48 @@
 
 /**
  * Prepares a release from `main`: adds the changelog entry, then bumps the
- * version, tags and pushes using lerna. The Release workflow runs this after a
+ * version, commits, tags and pushes. The Release workflow runs this after a
  * release PR is merged, and it can be run locally as a fallback.
  *
  * Usage:
- *   npm run release -- <version> [--dry-run] [--force-publish]
+ *   npm run release -- <version> [--dry-run]
  *
  * Options:
- *   --dry-run        Run all checks and preview the changelog entry without
- *                    changing anything
- *   --force-publish  Bump all packages, not only the ones with changes
+ *   --dry-run  Run all checks and preview the changelog entry without
+ *              changing anything
  */
 
-import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
-import { compare, fail, versionPattern } from "./lib.mjs";
+import { existsSync } from "node:fs";
+import { compare, fail, latestVersion, run, versionPattern } from "./lib.mjs";
 
-const usage =
-  "Usage: npm run release -- <version> [--dry-run] [--force-publish]";
-const lernaConfig = JSON.parse(
-  readFileSync(new URL("../lerna.json", import.meta.url), "utf8")
-);
+const usage = "Usage: npm run release -- <version> [--dry-run]";
 
 const args = process.argv.slice(2);
 const flags = args.filter((arg) => arg.startsWith("--"));
 const [input] = args.filter((arg) => !arg.startsWith("--"));
 const dryRun = flags.includes("--dry-run");
-const forcePublish = flags.includes("--force-publish");
 
-const unknown = flags.filter(
-  (flag) => !["--dry-run", "--force-publish"].includes(flag)
-);
+const unknown = flags.filter((flag) => flag !== "--dry-run");
 if (unknown.length) fail(`Unknown option: ${unknown.join(", ")}\n${usage}`);
 if (!input) fail(usage);
 
 const version = input.replace(/^v/, "");
 const tag = `v${version}`;
 if (!versionPattern.test(version)) {
-  fail(`Invalid version "${input}". Expected a format like 7.1.0 or v7.1.0.`);
+  fail(`Invalid version "${input}". Expected a format like 1.0.0 or v1.0.0.`);
 }
 
 // Preflight checks
-const branch = capture("git", ["branch", "--show-current"]);
+const branch = run("git", ["branch", "--show-current"]);
 if (branch !== "main")
   fail(`Releases must be made from main (on "${branch}").`);
 
-if (capture("git", ["status", "--porcelain"])) {
+if (run("git", ["status", "--porcelain"])) {
   fail("The working tree has uncommitted changes.");
 }
 
-capture("git", ["fetch", "--tags", "--force", "origin", "main"]);
-const [behind, ahead] = capture("git", [
+run("git", ["fetch", "--tags", "--force", "origin", "main"]);
+const [behind, ahead] = run("git", [
   "rev-list",
   "--left-right",
   "--count",
@@ -66,46 +57,39 @@ if (behind || ahead) {
   );
 }
 
-if (capture("git", ["tag", "--list", tag])) fail(`Tag ${tag} already exists.`);
+if (run("git", ["tag", "--list", tag])) fail(`Tag ${tag} already exists.`);
 
-if (compare(version, lernaConfig.version) <= 0) {
+const current = latestVersion();
+if (current && compare(version, current) <= 0) {
   fail(
-    `Version ${version} must be greater than the current version ${lernaConfig.version}.`
+    `Version ${version} must be greater than the current version ${current}.`
   );
 }
 
 if (dryRun) {
-  console.log(`Previewing ${tag} (current version ${lernaConfig.version})\n`);
-  run("node", ["scripts/changelog.mjs", tag, "--dry-run"]);
+  console.log(
+    `Previewing ${tag}${current ? ` (current version ${current})` : ""}\n`
+  );
+  run("node", ["scripts/changelog.mjs", tag, "--dry-run"], {
+    stdio: "inherit"
+  });
   console.log(`\nDry run complete. Nothing was changed.`);
   process.exit(0);
 }
 
-// A failure after this point can leave a local changelog commit. Discard it
-// with `git reset --hard origin/main` before trying again.
-run("node", ["scripts/changelog.mjs", tag, "--commit"]);
-run("npx", [
-  "lerna",
-  "version",
-  version,
-  "--yes",
-  ...(forcePublish ? ["--force-publish"] : [])
-]);
+// A failure after this point can leave local commits. Discard them with
+// `git reset --hard origin/main` before trying again.
+run("node", ["scripts/changelog.mjs", tag, "--commit"], { stdio: "inherit" });
+if (existsSync(new URL("../lerna.json", import.meta.url))) {
+  run("npx", ["lerna", "version", version, "--force-publish", "--yes"], {
+    stdio: "inherit"
+  });
+} else {
+  run("npm", ["pkg", "set", `version=${version}`]);
+  run("npm", ["install", "--package-lock-only"]);
+  run("git", ["add", "package.json", "package-lock.json"]);
+  run("git", ["commit", "-m", `chore(release): ${tag}`]);
+  run("git", ["tag", "-a", tag, "-m", tag]);
+  run("git", ["push", "origin", "main", "--follow-tags"]);
+}
 console.log(`\nPushed ${tag}.`);
-
-function capture(command, args) {
-  const result = spawnSync(command, args, { encoding: "utf8" });
-  if (result.status !== 0) {
-    fail(
-      `Command failed: ${command} ${args.join(" ")}\n${result.stderr}`.trim()
-    );
-  }
-  return result.stdout.trim();
-}
-
-function run(command, args) {
-  const result = spawnSync(command, args, { stdio: "inherit" });
-  if (result.status !== 0) {
-    fail(`Command failed: ${command} ${args.join(" ")}`);
-  }
-}

@@ -891,7 +891,7 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * [#1466](https://github.com/sebnitu/vrembem/pull/1466) Add "Suggest changes to this page" link to bottom of content
 * [#1465](https://github.com/sebnitu/vrembem/pull/1465) Add page navigation to docs
 
-## 4.0.0-next.4 (2023-09-09)
+## v4.0.0-next.4 (2023-09-09)
 
 ### :tada: New Feature
 * `core`, `notice`, `vrembem`
@@ -938,13 +938,13 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `core`
   * [#1364](https://github.com/sebnitu/vrembem/pull/1364) Remove deprecated event listeners IE11 support
 
-## 4.0.0-next.3 (2023-07-27)
+## v4.0.0-next.3 (2023-07-27)
 
 ### :hammer: Chore
 * `base`, `button`, `card`, `checkbox`, `core`, `dialog`, `drawer`, `grid`, `icon`, `input`, `level`, `media`, `menu`, `modal`, `notice`, `popover`, `radio`, `section`, `switch`, `table`, `utility`, `vrembem`
   * [#1344](https://github.com/sebnitu/vrembem/pull/1344) Add back lerna-changelog and remove changesets
 
-## 4.0.0-next.2 (2023-07-22)
+## v4.0.0-next.2 (2023-07-22)
 
 ### :fire: Breaking Changes
 * `checkbox`, `icon-action`
@@ -960,7 +960,7 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `core`, `modal`, `drawer`
   * [#1330](https://github.com/sebnitu/vrembem/pull/1330) Fix transition bug when child elements transition event bubbles
 
-## 4.0.0-next.1 (2023-07-20)
+## v4.0.0-next.1 (2023-07-20)
 
 ### :hammer: Chore
 * `base`, `button`, `card`, `checkbox`, `core`, `dialog`, `drawer`, `grid`, `icon`, `input`, `level`, `media`, `menu`, `modal`, `notice`, `popover`, `radio`, `section`, `switch`, `table`, `utility`, `vrembem`
@@ -1625,7 +1625,7 @@ This release promotes the v4 prerelease cycle into a production-ready major vers
 * `base`, `core`, `grid`, `media`, `notice`, `utility`, `vrembem`
   * [#335](https://github.com/sebnitu/vrembem/pull/335) Add ability to pass map key to spacing mixin and update spacing map units from rem to em
 
-## 1.15.1 (2020-08-20)
+## v1.15.1 (2020-08-20)
 
 ### :tada: New Feature
 * `base`, `drawer`, `modal`, `notice`, `vrembem`
