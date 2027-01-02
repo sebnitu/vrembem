@@ -93,13 +93,6 @@ Re-run failed jobs from the Release run in GitHub Actions. Every job is safe to 
 - **`prepare` failed.** Nothing changed. The title was invalid or the tag already exists. Release with the correct version by running the workflow manually from `main` (see [Hotfixes](#hotfixes)).
 - **`verify` failed.** Nothing changed. Fix the cause on `main` with a hotfix PR, then re-run the failed jobs. The jobs check out the latest `main`.
 - **`release` failed before pushing.** Re-run the failed jobs. If it already pushed the tag, the job skips itself.
-- **`publish` failed partway.** `lerna publish from-package` only publishes versions that aren't on NPM yet, so re-running continues where it stopped.
+- **`publish` failed partway.** `scripts/publish.mjs` skips versions that are already on NPM, so re-running continues where it stopped.
 - **`github-release` failed.** Re-run the failed jobs. If you created the release by hand, delete it first.
 - **A bad version was published.** Don't unpublish. Run `npm deprecate "vrembem@<version>" "<reason>"` (repeat for the affected `@vrembem/*` packages) and release a fixed patch.
-
-## Fixing issues with Lerna
-
-1. Run `npx lerna repair`
-2. Run `npx lerna clean`
-3. Delete `node_modules` and `package-lock.json`
-4. Run `npm install`

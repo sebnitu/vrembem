@@ -13,9 +13,25 @@
  *              changing anything
  */
 
-import { existsSync } from "node:fs";
-import { compare, fail, latestVersion, run, versionPattern } from "./lib.mjs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  compare,
+  fail,
+  latestVersion,
+  run,
+  versionPattern,
+  workspacePackages
+} from "./lib.mjs";
 
+const rootDir = fileURLToPath(new URL("..", import.meta.url));
+const depFields = [
+  "dependencies",
+  "devDependencies",
+  "peerDependencies",
+  "optionalDependencies"
+];
 const usage = "Usage: npm run release -- <version> [--dry-run]";
 
 const args = process.argv.slice(2);
@@ -80,16 +96,64 @@ if (dryRun) {
 // A failure after this point can leave local commits. Discard them with
 // `git reset --hard origin/main` before trying again.
 run("node", ["scripts/changelog.mjs", tag, "--commit"], { stdio: "inherit" });
-if (existsSync(new URL("../lerna.json", import.meta.url))) {
-  run("npx", ["lerna", "version", version, "--force-publish", "--yes"], {
-    stdio: "inherit"
-  });
-} else {
-  run("npm", ["pkg", "set", `version=${version}`]);
-  run("npm", ["install", "--package-lock-only"]);
-  run("git", ["add", "package.json", "package-lock.json"]);
-  run("git", ["commit", "-m", `chore(release): ${tag}`]);
-  run("git", ["tag", "-a", tag, "-m", tag]);
-  run("git", ["push", "origin", "main", "--follow-tags"]);
-}
+
+const filesToStage = bumpVersions(version);
+run("git", ["add", ...filesToStage]);
+run("git", ["commit", "-m", `chore(release): ${tag}`]);
+run("git", ["tag", "-a", tag, "-m", tag]);
+run("git", ["push", "origin", "main", "--follow-tags"]);
 console.log(`\nPushed ${tag}.`);
+
+function bumpVersions(nextVersion) {
+  const workspaces = workspacePackages();
+  const files = [];
+
+  const rootPkgPath = join(rootDir, "package.json");
+  const rootPkg = JSON.parse(readFileSync(rootPkgPath, "utf8"));
+  const rootHasVersion = !workspaces.length || Boolean(rootPkg.version);
+
+  if (rootHasVersion) {
+    rootPkg.version = nextVersion;
+    writeFileSync(rootPkgPath, `${JSON.stringify(rootPkg, null, 2)}\n`);
+    files.push("package.json");
+  }
+
+  const names = new Set(workspaces.map(({ pkg }) => pkg.name));
+  for (const { pkgPath, pkg } of workspaces) {
+    pkg.version = nextVersion;
+    updateInternalDeps(pkg, names, nextVersion);
+    writeFileSync(pkgPath, `${JSON.stringify(pkg, null, 2)}\n`);
+    files.push(relative(rootDir, pkgPath));
+  }
+
+  const lockPath = join(rootDir, "package-lock.json");
+  if (existsSync(lockPath)) {
+    const lock = JSON.parse(readFileSync(lockPath, "utf8"));
+    if (rootHasVersion) {
+      lock.version = nextVersion;
+      if (lock.packages?.[""]) lock.packages[""].version = nextVersion;
+    }
+    if (workspaces.length && lock.packages) {
+      for (const { dir } of workspaces) {
+        const key = relative(rootDir, dir).replaceAll("\\", "/");
+        const entry = lock.packages[key];
+        if (!entry) continue;
+        entry.version = nextVersion;
+        updateInternalDeps(entry, names, nextVersion);
+      }
+    }
+    writeFileSync(lockPath, `${JSON.stringify(lock, null, 2)}\n`);
+    files.push("package-lock.json");
+  }
+
+  return files;
+}
+
+function updateInternalDeps(manifest, names, nextVersion) {
+  for (const field of depFields) {
+    if (!manifest[field]) continue;
+    for (const dep of Object.keys(manifest[field])) {
+      if (names.has(dep)) manifest[field][dep] = `^${nextVersion}`;
+    }
+  }
+}

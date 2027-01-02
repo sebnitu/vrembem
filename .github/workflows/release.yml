@@ -91,6 +91,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Lint packages
+        run: npm run lint:packages
+
       - name: Test
         run: npm run test
 
@@ -147,12 +150,11 @@ jobs:
       id-token: write
     env:
       # Prereleases publish to the `next` dist-tag so they never become `latest`
-      PUBLISH_ARGS: ${{ needs.prepare.outputs.prerelease == 'true' && '--dist-tag next' || '' }}
+      PUBLISH_ARGS: ${{ needs.prepare.outputs.prerelease == 'true' && '--tag next' || '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: refs/tags/v${{ needs.prepare.outputs.version }}
-          fetch-depth: 0
           persist-credentials: false
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
@@ -168,7 +170,7 @@ jobs:
 
       # Authenticates via npm trusted publishing (OIDC) and adds provenance
       - name: Publish to npm
-        run: npx lerna publish from-package --yes $PUBLISH_ARGS
+        run: node scripts/publish.mjs $PUBLISH_ARGS
 
   github-release:
     needs: [prepare, publish]
