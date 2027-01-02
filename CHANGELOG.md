@@ -18,6 +18,15 @@ Dependency updates (`PR: dep`) are not listed.
 
 <!-- Release process: see RELEASING.md -->
 
+## v7.1.1 (2027-01-02)
+
+### :hammer: Chore
+* [#3113](https://github.com/sebnitu/vrembem/pull/3113) Check peer dependencies in verify and drop unused npm ci from release job
+* [#3112](https://github.com/sebnitu/vrembem/pull/3112) Add peer dependency check to CI and roll back Sass to 1.x
+* [#3110](https://github.com/sebnitu/vrembem/pull/3110) Improve release and changelog workflow
+* `button`, `card`, `checkbox`, `content`, `core`, `drawer`, `flex`, `grid`, `input`, `menu`, `modal`, `notice`, `panel`, `popover`, `radio`, `select`, `switch`, `table`, `utility`, `vrembem`
+  * [#3111](https://github.com/sebnitu/vrembem/pull/3111) Replace Lerna with native npm workspaces
+
 ## v7.1.0 (2026-12-15)
 
 ### :tada: New Feature
