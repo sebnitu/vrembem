@@ -3,7 +3,11 @@
  */
 
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const rootDir = fileURLToPath(new URL("..", import.meta.url));
 
 export const versionPattern = /^\d+\.\d+\.\d+(-[\w.]+)?$/;
 
@@ -57,13 +61,42 @@ export function latestVersion({ stable = false, prefix = "" } = {}) {
 
 // Returns glob workspace roots from package.json (e.g. ["packages"] from ["packages/*", "docs"])
 export function workspaceRoots() {
-  const pkg = JSON.parse(
-    readFileSync(new URL("../package.json", import.meta.url), "utf8")
-  );
+  const pkg = JSON.parse(readFileSync(join(rootDir, "package.json"), "utf8"));
   const list = Array.isArray(pkg.workspaces)
     ? pkg.workspaces
     : (pkg.workspaces?.packages ?? []);
   return list
     .filter((entry) => entry.endsWith("/*"))
     .map((entry) => entry.slice(0, -2));
+}
+
+// Returns metadata for every workspace package declared in root package.json
+export function workspacePackages() {
+  const pkg = JSON.parse(readFileSync(join(rootDir, "package.json"), "utf8"));
+  const list = Array.isArray(pkg.workspaces)
+    ? pkg.workspaces
+    : (pkg.workspaces?.packages ?? []);
+
+  const dirs = [];
+  for (const entry of list) {
+    if (entry.endsWith("/*")) {
+      const parent = join(rootDir, entry.slice(0, -2));
+      if (!existsSync(parent)) continue;
+      for (const dirent of readdirSync(parent, { withFileTypes: true })) {
+        if (dirent.isDirectory()) dirs.push(join(parent, dirent.name));
+      }
+    } else {
+      dirs.push(join(rootDir, entry));
+    }
+  }
+
+  return dirs
+    .sort()
+    .map((dir) => ({ dir, pkgPath: join(dir, "package.json") }))
+    .filter(({ pkgPath }) => existsSync(pkgPath))
+    .map(({ dir, pkgPath }) => ({
+      dir,
+      pkgPath,
+      pkg: JSON.parse(readFileSync(pkgPath, "utf8"))
+    }));
 }
