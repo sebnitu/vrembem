@@ -1,7 +1,7 @@
 {
   "name": "@vrembem/core",
   "description": "Manage library wide config, tokens, and base styles.",
-  "version": "7.1.0",
+  "version": "7.1.1",
   "license": "MIT",
   "keywords": [
     "BEM",
